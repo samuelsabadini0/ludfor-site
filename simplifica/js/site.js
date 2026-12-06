@@ -125,8 +125,30 @@
 
   /* ---------- mapa dos escritórios: embutido para usar a fonte do site nos nomes das cidades ---------- */
   document.querySelectorAll('[data-svg]').forEach(el => {
-    fetch(el.dataset.svg).then(r => r.ok ? r.text() : '').then(t => { if (t.startsWith('<svg')) el.innerHTML = t; }).catch(() => {});
+    fetch(el.dataset.svg).then(r => r.ok ? r.text() : '').then(t => {
+      if (!t.startsWith('<svg')) return;
+      el.innerHTML = t;
+      /* pontos dos escritórios ganham uma onda pulsando, cada um no seu tempo */
+      el.querySelectorAll('circle').forEach((c, i) => { const o = c.cloneNode(); o.setAttribute('class', 'onda'); o.style.animationDelay = (i * .35) + 's'; c.before(o); });
+      /* mapa das usinas: cada estado atendido acende na sua vez, do sul para o norte */
+      if (el.classList.contains('acende')) {
+        new IntersectionObserver((es, ob) => es.forEach(e => {
+          if (!e.isIntersecting) return;
+          ob.disconnect();
+          const on = [...el.querySelectorAll('.on,.df')].sort((a, b) => b.getBBox().y - a.getBBox().y);
+          on.forEach((p, i) => p.style.setProperty('--i', i));
+          el.querySelectorAll('text').forEach(t => { const y = +t.getAttribute('y'), x = +t.getAttribute('x'); const k = on.findIndex(p => { const bb = p.getBBox(); return y >= bb.y && y <= bb.y + bb.height && x >= bb.x && x <= bb.x + bb.width; }); t.style.setProperty('--i', k < 0 ? on.length : k); });
+          requestAnimationFrame(() => el.classList.add('in'));
+        }), { threshold: .3 }).observe(el);
+      }
+    }).catch(() => {});
   });
+
+  /* ---------- números: luz que segue o mouse nos cards ---------- */
+  document.querySelectorAll('.nums .n').forEach(n => n.addEventListener('pointermove', e => {
+    const r = n.getBoundingClientRect();
+    n.style.setProperty('--mx', (e.clientX - r.left) + 'px'); n.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
 
   /* ---------- depoimentos ---------- */
   document.querySelectorAll('.dep').forEach(sec => {
@@ -141,20 +163,59 @@
     new ResizeObserver(pinta).observe(sl);
   });
 
+  /* ---------- É mais simples do que parece: o destaque percorre os 4 passos ---------- */
+  document.querySelectorAll('.passos').forEach(passos => {
+    const itens = [...passos.querySelectorAll('.passo')], trilho = passos.querySelector('.passos-trilho');
+    let k = -1, timer = null;
+    const marca = i => {
+      itens.forEach((el, j) => { el.classList.toggle('ativo', j === i); el.classList.toggle('feito', j < i); });
+      trilho.style.setProperty('--p', i / (itens.length - 1));
+    };
+    const roda = () => { k = (k + 1) % itens.length; marca(k); };
+    itens.forEach((el, j) => el.addEventListener('mouseenter', () => { clearInterval(timer); timer = null; k = j; marca(j); }));
+    passos.addEventListener('mouseleave', () => { if (!reduce && !timer && passos.offsetParent) timer = setInterval(roda, 2200); });
+    new IntersectionObserver(es => es.forEach(e => {
+      clearInterval(timer); timer = null;
+      if (!e.isIntersecting) return;
+      if (reduce) { marca(itens.length - 1); return; }
+      k = -1; setTimeout(roda, 500); timer = setInterval(roda, 2200);
+    }), { threshold: .35 }).observe(passos);
+  });
+
+  /* ---------- perguntas frequentes: abre e fecha deslizando, uma por vez em cada lista ---------- */
+  document.querySelectorAll('.faq details').forEach(d => {
+    const sum = d.querySelector('summary'), resp = d.querySelector('p');
+    const anima = (abrir) => {
+      if (reduce || !resp.animate) { d.open = abrir; return; }
+      if (abrir) d.open = true;
+      const h = resp.offsetHeight;
+      const a = resp.animate(abrir ? [{ height: 0, opacity: 0, transform: 'translateY(-8px)' }, { height: h + 'px', opacity: 1, transform: 'none' }]
+                                   : [{ height: h + 'px', opacity: 1 }, { height: 0, opacity: 0 }], { duration: abrir ? 480 : 320, easing: 'cubic-bezier(.22,1,.36,1)' });
+      if (!abrir) a.onfinish = () => { d.open = false; };
+    };
+    d._anima = anima;
+    sum.addEventListener('click', e => {
+      e.preventDefault();
+      const abrir = !d.open;
+      if (abrir) d.closest('.lista').querySelectorAll('details[open]').forEach(o => o !== d && o._anima(false));
+      anima(abrir);
+    });
+  });
+
   /* ---------- simulador: barra fixa + formulário ---------- */
   /* desconto máximo por distribuidora */
-  const DESCONTO = { 'RGE': .31, 'COPEL': .33, 'Equatorial CEEE': .24, 'CELESC': .30, 'CEMIG': .30, 'Equatorial Goiás': .33, 'CPFL Paulista': .28, 'Elektro': .32 };
+  const DESCONTO = { 'RGE': .27, 'COPEL': .28, 'Equatorial CEEE': .18, 'CELESC': .24, 'CEMIG': .25, 'Equatorial Goiás': .29, 'CPFL Paulista': .23, 'Elektro': .27, 'Neoenergia DF': .23 };
   const eco = document.getElementById('eco');
   const out = eco.querySelector('output'), res = eco.querySelector('.res strong'), resTxt = eco.querySelector('.res small');
   const ecoDist = eco.querySelector('[name=eco-dist]');
   const form = document.getElementById('simule'), formDist = form.querySelector('[name=dist]');
-  const MIN = 500, MAX = 15000;
+  const MIN = 300, MAX = 15000;
   let conta = MIN;
   function pintar() {
     out.textContent = reais(conta);
     const pct = DESCONTO[ecoDist.value];
     eco.classList.toggle('sem-dist', !pct);
-    resTxt.textContent = pct ? `Você pode economizar até ${Math.round(pct * 100)}%` : 'Selecione a distribuidora';
+    resTxt.innerHTML = pct ? 'Você pode economizar <b>até</b>' : 'Selecione a distribuidora';
     res.textContent = pct ? reais(conta * pct * 12) + '/ano' : 'R$ —/ano';
   }
   eco.querySelectorAll('.step button').forEach(b => b.onclick = () => {

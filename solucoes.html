@@ -9,6 +9,534 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/lp.css">
 <link rel="stylesheet" href="css/solucoes.css">
+<style>
+/* ===== seções novas (Autoprodução, Geração, Comercialização, Geração Distribuída, Bess) ===== */
+/* ===== autoproducao ===== */
+/* ---------- banner de abertura: imagem de fundo + filtro verde ---------- */
+#autoproducao.sol{padding-top:0}
+.sol-banner{position:relative;display:flex;align-items:center;min-height:clamp(420px,44vw,660px);padding:80px 0;color:#fff;background-color:var(--noite);background-size:cover;background-position:center;overflow:hidden}
+.sol-banner::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,70,63,.88) 0%,rgba(0,88,80,.74) 55%,rgba(0,88,80,.62) 100%)}
+.sol-banner .wrap{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}
+.sol-banner h2{--tt:#fff;font-size:clamp(40px,4.8vw,70px)}
+.sol-banner h2 em{font-style:normal;font-weight:600;color:var(--amarelo)}
+.sol-banner .lp-lead{color:#fff;max-width:440px}
+.sol-banner+.wrap>.sol-sub:first-child{margin-top:110px}
+
+/* =====================================================================
+   AUTOPRODUÇÃO — estilos novos desta seção (adicionar ao css/solucoes.css)
+   ===================================================================== */
+.sol.off{background:var(--off)}
+.ap-tit{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
+.ap-tit h3{font-size:clamp(30px,3vw,44px);font-weight:300;line-height:1.08;letter-spacing:-.03em}
+.ap-tit p{font-size:16px;line-height:1.55;color:var(--muted)}
+/* ícones animados (mesmo vocabulário das outras soluções) */
+.ic{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible;display:block}
+.ic .d{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.4s var(--ease) .3s}
+.in .ic .d{stroke-dashoffset:0}
+.ic .am{stroke:var(--amarelo)}
+.ic .pul{transform-box:fill-box;transform-origin:center;animation:apPulsa 2.6s ease-in-out infinite}
+.ic .gira{transform-box:view-box;transform-origin:12px 12px;animation:apGira 8s linear infinite}
+.ic .pisca{animation:apPisca 1.8s ease-in-out infinite}
+.ic .pisca.p2{animation-delay:.3s}.ic .pisca.p3{animation-delay:.6s}
+.ic .laco{stroke-dasharray:100;animation:apLaco 3s ease-in-out infinite}
+.ic .lupa{transform-box:view-box;transform-origin:12px 12px;animation:apLupa 3.2s ease-in-out infinite}
+.ic .folha{transform-box:view-box;transform-origin:5px 19px;animation:apFolha 3.4s ease-in-out infinite}
+@keyframes apPulsa{0%,100%{transform:scale(.88)}50%{transform:scale(1.12)}}
+@keyframes apGira{to{transform:rotate(360deg)}}
+@keyframes apPisca{0%,100%{opacity:.25}45%{opacity:1}}
+@keyframes apLaco{0%{stroke-dashoffset:100}40%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+@keyframes apLupa{0%,100%{transform:translate(0,0)}25%{transform:translate(1.5px,-1px)}50%{transform:translate(0,1.5px)}75%{transform:translate(-1.5px,-1px)}}
+@keyframes apFolha{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+
+/* 1. o que a sua empresa ganha */
+.ap-ganha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(40px,6vw,96px);align-items:stretch}
+/* título alinhado ao topo da caixa da direita e a nota à base dela */
+.ap-esq{display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.ap-esq>h3{font-size:clamp(28px,2.8vw,40px);font-weight:300;line-height:1.02;letter-spacing:-.035em;margin:0}
+.ap-esq .nota{margin:0}
+/* benefícios um embaixo do outro, dentro da caixa verde */
+.ap-caixa{padding:clamp(10px,1.4vw,18px) clamp(26px,3vw,40px);border-radius:var(--r-l);background:radial-gradient(90% 70% at 100% 100%,rgba(92,222,186,.5),transparent 72%),linear-gradient(160deg,var(--verde),var(--noite))}
+.ap-card{display:grid;grid-template-columns:36px minmax(0,1fr);gap:18px;align-items:start;padding:24px 0;color:#C9DDD9;font-size:15px;line-height:1.5}
+.ap-card+.ap-card{border-top:1px solid rgba(255,255,255,.15)}
+.ap-card .ic{width:32px;height:32px;color:var(--amarelo);margin-top:2px}
+.ap-card .ic .am{stroke:#fff}
+.ap-card h4{font-size:18px;font-weight:500;letter-spacing:-.01em;color:#fff;margin-bottom:4px}
+/* faixa de economia: só o número fica sobre uma caixa verde em degradê */
+.ap-faixa strong{display:inline-block;padding:clamp(16px,1.8vw,24px) clamp(22px,2.4vw,34px);border-radius:var(--r-l);font-size:clamp(52px,5.4vw,84px);font-weight:600;letter-spacing:-.01em;line-height:1;color:var(--amarelo);white-space:nowrap;background:radial-gradient(90% 90% at 100% 100%,rgba(92,222,186,.5),transparent 72%),linear-gradient(160deg,var(--verde),var(--noite))}
+.ap-faixa h4{font-size:clamp(22px,2vw,28px);font-weight:300;line-height:1.2;color:var(--verde);margin:20px 0 14px}
+.ap-faixa p{max-width:440px;font-size:16px;line-height:1.55;color:var(--muted)}
+.nota{margin-top:16px;font-size:13px;color:var(--muted)}
+
+/* 3. números — mesmo formato do bloco de números da Gestão (.bn já existe em css/lp.css; repetido aqui só para a pré-visualização) */
+.sol .bn{--tt:currentColor;position:relative;overflow:hidden;margin-top:110px;color:#fff;background:radial-gradient(46% 70% at 0% 100%,rgba(92,222,186,.5),transparent 72%),var(--verde-2)}
+.sol .bn-foto{position:absolute;right:0;top:0;width:72%;height:100%;object-fit:cover;object-position:60% 40%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 34%,#000 70%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 34%,#000 70%)}
+.sol .bn::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,76,69,.94) 18%,rgba(0,76,69,.62) 46%,rgba(0,76,69,.06) 80%);pointer-events:none}
+.sol .bn-in{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;gap:120px;padding-top:100px;padding-bottom:84px}
+.sol .bn-in h2{font-size:clamp(36px,4vw,58px);font-weight:300}
+.sol .bn-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 28px}
+.sol .bn-nums .ic{display:block;width:64px;height:64px;margin-bottom:16px;color:var(--amarelo);stroke:var(--amarelo);stroke-width:.85}
+.sol .bn-nums .v{display:flex;align-items:baseline;gap:8px;white-space:nowrap;color:var(--amarelo);font-weight:600;letter-spacing:-.045em;line-height:1}
+.sol .bn-nums strong{font-size:clamp(40px,4.6vw,68px);font-variant-numeric:tabular-nums}
+.sol .bn-nums .v em{font-style:normal;font-size:clamp(22px,2.2vw,32px);letter-spacing:-.02em}
+.sol .bn-nums span{display:block;margin-top:10px;font-size:16px;line-height:1.35;color:#fff}
+.sol .bn .atualiz{margin-top:28px;font-size:13px;color:#B4D3CD}
+.a-draw{stroke-dasharray:100;animation:drawLoop 3s ease-in-out infinite}
+.sol .bn-nums .a-pulse{transform-box:fill-box;transform-origin:center;animation:bnZap 3s ease-in-out infinite}
+.sol .bn-nums .a-dot{fill:currentColor;stroke:none;animation:bnDot 1.8s ease-in-out infinite}
+.sol .bn-nums .a-dot.d2{animation-delay:.3s}.sol .bn-nums .a-dot.d3{animation-delay:.6s}.sol .bn-nums .a-dot.d4{animation-delay:.9s}
+.sol .bn-nums .a-ray{animation:bnDot 2.4s ease-in-out infinite}
+.sol .bn-nums .a-ray.d2{animation-delay:.25s}.sol .bn-nums .a-ray.d3{animation-delay:.5s}
+.sol .bn-pont{transform-box:view-box;transform-origin:12px 12px;animation:bnGira 7s linear infinite}
+.sol .bn-folha{transform-box:view-box;transform-origin:5px 19px;animation:apFolha 3.4s ease-in-out infinite}
+@keyframes drawLoop{0%{stroke-dashoffset:100}55%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+@keyframes bnGira{to{transform:rotate(360deg)}}
+@keyframes bnZap{0%,100%{transform:scale(.88)}50%{transform:scale(1.08)}}
+@keyframes bnDot{0%,100%{opacity:.15}40%{opacity:1}}
+@media (max-width:1000px){
+  .sol .bn-foto{width:100%;height:62%;-webkit-mask-image:none;mask-image:none}
+  .sol .bn::after{background:linear-gradient(0deg,var(--verde-2) 50%,rgba(0,74,67,.55) 72%,rgba(0,74,67,.12) 100%)}
+  .sol .bn-in{gap:44px;padding-top:240px;padding-bottom:64px}
+  .sol .bn-nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}
+}
+@media (max-width:640px){
+  .sol .bn-in{padding-top:225px}
+  .sol .bn-nums .ic{width:52px;height:52px;margin-bottom:12px}
+  .sol .bn-nums strong{font-size:clamp(32px,10vw,44px)}
+  .sol .bn-nums span{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){.sol .bn-nums .ic *{animation:none!important}}
+
+/* 4. depoimento em vídeo */
+/* vídeos de depoimento: um ao lado do outro, a partir da esquerda */
+.ap-deps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.ap-dep-card{padding:16px 16px 40px;border-radius:30px;color:#fff;background:linear-gradient(170deg,#0B9A82 0%,#0A6E60 50%,#0A4A43 100%);box-shadow:0 30px 60px rgba(6,43,40,.22)}
+.ap-video{position:relative;display:block;width:100%;aspect-ratio:460/350;padding:0;border:1px solid var(--amarelo);border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#16403B,#0A2724);cursor:pointer}
+.ap-video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+.ap-video::after{content:"";position:absolute;inset:0;background:rgba(6,43,40,.35)}
+.ap-video .play{position:absolute;z-index:1;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:var(--amarelo);color:var(--noite);display:grid;place-items:center;transition:scale .4s var(--ease)}
+.ap-video:hover .play{scale:1.1}
+.ap-video .play svg{width:26px;height:26px}
+.ap-video iframe{position:absolute;inset:0;z-index:2;width:100%;height:100%;border:0}
+.ap-dep-card blockquote{margin:30px 26px 0}
+.ap-aspas{display:block;width:62px;height:54px;color:var(--amarelo);margin-bottom:16px}
+.ap-dep-card blockquote p{font-size:20px;font-weight:300;line-height:1.38;color:#fff}
+.ap-dep-card blockquote b{font-weight:700}
+.ap-dep-card footer{margin-top:26px;font-size:15px}
+.ap-dep-card footer b{display:block;font-weight:600}
+.ap-dep-card footer i{color:#D8EBE7}
+.ap-marca{display:block;margin-top:24px;font-size:26px;font-weight:800;font-style:italic;letter-spacing:-.02em}
+
+@media (max-width:1100px){
+  .ap-ganha{grid-template-columns:minmax(0,1fr)}
+  .ap-deps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .ap-tit{grid-template-columns:minmax(0,1fr);gap:14px}
+  .ap-deps{grid-template-columns:minmax(0,1fr)}
+  .ap-dep-card blockquote{margin:26px 12px 0}
+  .ap-dep-card blockquote p{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){.ic .d{transition:none!important}.ic .pul,.ic .gira,.ic .pisca,.ic .laco,.ic .lupa,.ic .folha{animation:none}}
+
+/* ===== geracao ===== */
+/* ---------- banner de abertura: imagem de fundo + filtro verde ---------- */
+#geracao.sol{padding-top:0}
+.sol-banner{position:relative;display:flex;align-items:center;min-height:clamp(420px,44vw,660px);padding:80px 0;color:#fff;background-color:var(--noite);background-size:cover;background-position:center;overflow:hidden}
+.sol-banner::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,70,63,.88) 0%,rgba(0,88,80,.74) 55%,rgba(0,88,80,.62) 100%)}
+.sol-banner .wrap{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}
+.sol-banner h2{--tt:#fff;font-size:clamp(40px,4.8vw,70px)}
+.sol-banner h2 em{font-style:normal;font-weight:600;color:var(--amarelo)}
+.sol-banner .lp-lead{color:#fff;max-width:440px}
+.sol-banner+.wrap>.sol-sub:first-child{margin-top:110px}
+
+/* =====================================================================
+   GERAÇÃO — estilos novos desta seção (os da linha dos serviços são os mesmos da Comercialização) (adicionar ao css/solucoes.css)
+   ===================================================================== */
+.sol.off{background:var(--off)}
+#geracao .co-grade{grid-template-columns:repeat(5,minmax(0,1fr))}
+#geracao .co-grade .cart{padding:30px 26px}
+#geracao .co-grade h4{font-size:17px}
+@media (max-width:1240px){#geracao .co-grade{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1100px){#geracao .co-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){#geracao .co-grade{grid-template-columns:minmax(0,1fr)}}
+/* animações extras de ícones */
+.ic .gira{transform-box:view-box;transform-origin:12px 12px;animation:geGira 8s linear infinite}
+@keyframes geGira{to{transform:rotate(360deg)}}
+.ic .folha{transform-box:view-box;transform-origin:5px 19px;animation:apFolha 3.4s ease-in-out infinite}
+@keyframes apFolha{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.ic .martelo{transform-box:view-box;transform-origin:16px 16px;animation:geMartelo 2.4s ease-in-out infinite}
+@keyframes geMartelo{0%,60%,100%{transform:rotate(0)}30%{transform:rotate(-22deg)}}
+.co-intro{max-width:820px;margin-top:12px;font-size:17px;line-height:1.6;color:var(--muted)}
+.co-grade{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
+/* os cartões avançam o próprio recuo para fora: ícones e textos ficam alinhados com o título e o texto da seção */
+.co-grade{margin-left:-34px;margin-right:-34px}
+@media (max-width:1100px){.co-grade{margin-left:-24px;margin-right:-24px}.co-grade>.cart.co-no{padding:24px}}
+.co-grade .cart{position:relative;display:flex;flex-direction:column;padding:34px;border-radius:var(--r-l);background:#ECEEEA;color:var(--muted);font-size:15px;line-height:1.5}
+.co-grade h4{font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.25;color:var(--verde);margin-bottom:8px}
+/* a linha da mesa: desenha uma vez quando a seção aparece, passando pelos selos de cada fileira
+   e ligando as fileiras por uma curva do lado de fora, à esquerda; cada serviço acende quando a linha chega */
+.co-svg{position:absolute;left:0;top:0;z-index:1;width:100%;height:100%;overflow:visible;pointer-events:none}
+.co-svg path{fill:none;stroke:var(--amarelo);stroke-width:2;stroke-linecap:round}
+.co-selo{position:relative;z-index:2;display:grid;place-items:center;width:56px;height:56px;margin-bottom:20px;border-radius:16px;background:#fff;color:#9AA5A2;transition:background .6s,color .6s}
+.co-selo .ic{width:28px;height:28px;stroke-width:1.5}
+.co-no.on .co-selo{background:var(--verde);color:var(--amarelo);animation:coPop .65s var(--ease)}
+.co-no .ic .am{stroke:currentColor}
+.co-no.on .ic .am{stroke:#fff}
+.co-no:not(.on) .ic *{animation:none!important}
+.co-no.on .ic .d{animation:coDesenha 1.2s var(--ease) both}
+@keyframes coDesenha{from{stroke-dasharray:100;stroke-dashoffset:100}to{stroke-dasharray:100;stroke-dashoffset:0}}
+@keyframes coPop{35%{scale:1.25}65%{scale:.95}}
+/* ícones: desenham ao aparecer e mantêm um movimento suave */
+.ic .am{stroke:var(--amarelo)}
+.ic .pul{transform-box:fill-box;transform-origin:center;animation:coPulsa 2.6s ease-in-out infinite}
+.ic .sobe{transform-box:fill-box;transform-origin:bottom;animation:coSobe 2.4s ease-in-out infinite}
+.ic .sobe.s2{animation-delay:.2s}.ic .sobe.s3{animation-delay:.4s}.ic .sobe.s4{animation-delay:.6s}
+.ic .laco{stroke-dasharray:100;animation:coLaco 3s ease-in-out infinite}
+.ic .balanca{transform-box:view-box;transform-origin:12px 5px;animation:coBalanca 3s ease-in-out infinite}
+.ic .pisca{animation:coPisca 1.8s ease-in-out infinite}
+.ic .pisca.p2{animation-delay:.3s}.ic .pisca.p3{animation-delay:.6s}.ic .pisca.p4{animation-delay:.9s}
+.ic .lupa{transform-box:view-box;transform-origin:12px 12px;animation:coLupa 3.2s ease-in-out infinite}
+@keyframes coPulsa{0%,100%{transform:scale(.88)}50%{transform:scale(1.1)}}
+@keyframes coSobe{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+@keyframes coLaco{0%{stroke-dashoffset:100}40%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+@keyframes coBalanca{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes coPisca{0%,100%{opacity:.25}45%{opacity:1}}
+@keyframes coLupa{0%,100%{transform:translate(0,0)}25%{transform:translate(1.5px,-1px)}50%{transform:translate(0,1.5px)}75%{transform:translate(-1.5px,-1px)}}
+@media (max-width:1100px){.co-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.co-grade{grid-template-columns:minmax(0,1fr);margin-left:-12px;margin-right:-12px}.co-grade>.cart.co-no{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:24px 12px}.co-selo{margin:0}}
+@media (prefers-reduced-motion:reduce){.ic .d{transition:none!important}.ic .pul,.ic .sobe,.ic .laco,.ic .balanca,.ic .pisca,.ic .lupa{animation:none}}
+
+/* 3. números — mesmo formato do bloco de números da Gestão (.bn já existe em css/lp.css; repetido aqui só para a pré-visualização) */
+.sol .bn{--tt:currentColor;position:relative;overflow:hidden;margin-top:110px;color:#fff;background:radial-gradient(46% 70% at 0% 100%,rgba(92,222,186,.5),transparent 72%),var(--verde-2)}
+.sol .bn-foto{position:absolute;right:0;top:0;width:72%;height:100%;object-fit:cover;object-position:60% 40%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 34%,#000 70%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 34%,#000 70%)}
+.sol .bn::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,76,69,.94) 18%,rgba(0,76,69,.62) 46%,rgba(0,76,69,.06) 80%);pointer-events:none}
+.sol .bn-in{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;gap:120px;padding-top:100px;padding-bottom:84px}
+.sol .bn-in h2{font-size:clamp(36px,4vw,58px);font-weight:300}
+.sol .bn-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 28px}
+.sol .bn-nums .ic{display:block;width:64px;height:64px;margin-bottom:16px;color:var(--amarelo);stroke:var(--amarelo);stroke-width:.85}
+.sol .bn-nums .v{display:flex;align-items:baseline;gap:8px;white-space:nowrap;color:var(--amarelo);font-weight:600;letter-spacing:-.045em;line-height:1}
+.sol .bn-nums strong{font-size:clamp(40px,4.6vw,68px);font-variant-numeric:tabular-nums}
+.sol .bn-nums .v em{font-style:normal;font-size:clamp(22px,2.2vw,32px);letter-spacing:-.02em}
+.sol .bn-nums span{display:block;margin-top:10px;font-size:16px;line-height:1.35;color:#fff}
+.sol .bn .atualiz{margin-top:28px;font-size:13px;color:#B4D3CD}
+.a-draw{stroke-dasharray:100;animation:drawLoop 3s ease-in-out infinite}
+.sol .bn-nums .a-pulse{transform-box:fill-box;transform-origin:center;animation:bnZap 3s ease-in-out infinite}
+.sol .bn-nums .a-dot{fill:currentColor;stroke:none;animation:bnDot 1.8s ease-in-out infinite}
+.sol .bn-nums .a-dot.d2{animation-delay:.3s}.sol .bn-nums .a-dot.d3{animation-delay:.6s}.sol .bn-nums .a-dot.d4{animation-delay:.9s}
+.sol .bn-nums .a-ray{animation:bnDot 2.4s ease-in-out infinite}
+.sol .bn-nums .a-ray.d2{animation-delay:.25s}.sol .bn-nums .a-ray.d3{animation-delay:.5s}
+.sol .bn-pont{transform-box:view-box;transform-origin:12px 12px;animation:bnGira 7s linear infinite}
+.sol .bn-folha{transform-box:view-box;transform-origin:5px 19px;animation:apFolha 3.4s ease-in-out infinite}
+@keyframes drawLoop{0%{stroke-dashoffset:100}55%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+@keyframes bnGira{to{transform:rotate(360deg)}}
+@keyframes bnZap{0%,100%{transform:scale(.88)}50%{transform:scale(1.08)}}
+@keyframes bnDot{0%,100%{opacity:.15}40%{opacity:1}}
+@media (max-width:1000px){
+  .sol .bn-foto{width:100%;height:62%;-webkit-mask-image:none;mask-image:none}
+  .sol .bn::after{background:linear-gradient(0deg,var(--verde-2) 50%,rgba(0,74,67,.55) 72%,rgba(0,74,67,.12) 100%)}
+  .sol .bn-in{gap:44px;padding-top:240px;padding-bottom:64px}
+  .sol .bn-nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}
+}
+@media (max-width:640px){
+  .sol .bn-in{padding-top:225px}
+  .sol .bn-nums .ic{width:52px;height:52px;margin-bottom:12px}
+  .sol .bn-nums strong{font-size:clamp(32px,10vw,44px)}
+  .sol .bn-nums span{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){.sol .bn-nums .ic *{animation:none!important}}
+
+
+#geracao .ge-nums{grid-template-columns:repeat(2,minmax(0,max-content));gap:56px clamp(60px,10vw,160px)}
+#geracao .sol .bn-nums span b{color:var(--amarelo);font-weight:600}
+#geracao .chama-cta{margin-top:110px}
+
+/* ===== comercializacao ===== */
+/* ---------- banner de abertura: imagem de fundo + filtro verde ---------- */
+#comercializacao.sol{padding-top:0}
+.sol-banner{position:relative;display:flex;align-items:center;min-height:clamp(420px,44vw,660px);padding:80px 0;color:#fff;background-color:var(--noite);background-size:cover;background-position:center;overflow:hidden}
+.sol-banner::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,70,63,.88) 0%,rgba(0,88,80,.74) 55%,rgba(0,88,80,.62) 100%)}
+.sol-banner .wrap{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}
+.sol-banner h2{--tt:#fff;font-size:clamp(40px,4.8vw,70px)}
+.sol-banner h2 em{font-style:normal;font-weight:600;color:var(--amarelo)}
+.sol-banner .lp-lead{color:#fff;max-width:440px}
+.sol-banner+.wrap>.sol-sub:first-child{margin-top:110px}
+
+/* =====================================================================
+   COMERCIALIZAÇÃO — estilos novos desta seção (adicionar ao css/solucoes.css)
+   ===================================================================== */
+.sol.off{background:var(--off)}
+.co-intro{max-width:820px;margin-top:12px;font-size:17px;line-height:1.6;color:var(--muted)}
+.co-grade{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
+/* os cartões avançam o próprio recuo para fora: ícones e textos ficam alinhados com o título e o texto da seção */
+.co-grade{margin-left:-34px;margin-right:-34px}
+@media (max-width:1100px){.co-grade{margin-left:-24px;margin-right:-24px}.co-grade>.cart.co-no{padding:24px}}
+.co-grade .cart{position:relative;display:flex;flex-direction:column;padding:34px;border-radius:var(--r-l);background:#ECEEEA;color:var(--muted);font-size:15px;line-height:1.5}
+.co-grade h4{font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.25;color:var(--verde);margin-bottom:8px}
+/* a linha da mesa: desenha uma vez quando a seção aparece, passando pelos selos de cada fileira
+   e ligando as fileiras por uma curva do lado de fora, à esquerda; cada serviço acende quando a linha chega */
+.co-svg{position:absolute;left:0;top:0;z-index:1;width:100%;height:100%;overflow:visible;pointer-events:none}
+.co-svg path{fill:none;stroke:var(--amarelo);stroke-width:2;stroke-linecap:round}
+.co-selo{position:relative;z-index:2;display:grid;place-items:center;width:56px;height:56px;margin-bottom:20px;border-radius:16px;background:#fff;color:#9AA5A2;transition:background .6s,color .6s}
+.co-selo .ic{width:28px;height:28px;stroke-width:1.5}
+.co-no.on .co-selo{background:var(--verde);color:var(--amarelo);animation:coPop .65s var(--ease)}
+.co-no .ic .am{stroke:currentColor}
+.co-no.on .ic .am{stroke:#fff}
+.co-no:not(.on) .ic *{animation:none!important}
+.co-no.on .ic .d{animation:coDesenha 1.2s var(--ease) both}
+@keyframes coDesenha{from{stroke-dasharray:100;stroke-dashoffset:100}to{stroke-dasharray:100;stroke-dashoffset:0}}
+@keyframes coPop{35%{scale:1.25}65%{scale:.95}}
+/* ícones: desenham ao aparecer e mantêm um movimento suave */
+.ic .am{stroke:var(--amarelo)}
+.ic .pul{transform-box:fill-box;transform-origin:center;animation:coPulsa 2.6s ease-in-out infinite}
+.ic .sobe{transform-box:fill-box;transform-origin:bottom;animation:coSobe 2.4s ease-in-out infinite}
+.ic .sobe.s2{animation-delay:.2s}.ic .sobe.s3{animation-delay:.4s}.ic .sobe.s4{animation-delay:.6s}
+.ic .laco{stroke-dasharray:100;animation:coLaco 3s ease-in-out infinite}
+.ic .balanca{transform-box:view-box;transform-origin:12px 5px;animation:coBalanca 3s ease-in-out infinite}
+.ic .pisca{animation:coPisca 1.8s ease-in-out infinite}
+.ic .pisca.p2{animation-delay:.3s}.ic .pisca.p3{animation-delay:.6s}.ic .pisca.p4{animation-delay:.9s}
+.ic .lupa{transform-box:view-box;transform-origin:12px 12px;animation:coLupa 3.2s ease-in-out infinite}
+@keyframes coPulsa{0%,100%{transform:scale(.88)}50%{transform:scale(1.1)}}
+@keyframes coSobe{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+@keyframes coLaco{0%{stroke-dashoffset:100}40%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+@keyframes coBalanca{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes coPisca{0%,100%{opacity:.25}45%{opacity:1}}
+@keyframes coLupa{0%,100%{transform:translate(0,0)}25%{transform:translate(1.5px,-1px)}50%{transform:translate(0,1.5px)}75%{transform:translate(-1.5px,-1px)}}
+@media (max-width:1100px){.co-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.co-grade{grid-template-columns:minmax(0,1fr);margin-left:-12px;margin-right:-12px}.co-grade>.cart.co-no{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:24px 12px}.co-selo{margin:0}}
+@media (prefers-reduced-motion:reduce){.ic .d{transition:none!important}.ic .pul,.ic .sobe,.ic .laco,.ic .balanca,.ic .pisca,.ic .lupa{animation:none}}
+
+/* ===== geracao-distribuida ===== */
+/* ---------- banner de abertura: imagem de fundo + filtro verde ---------- */
+#geracao-distribuida.sol{padding-top:0}
+.sol-banner{position:relative;display:flex;align-items:center;min-height:clamp(420px,44vw,660px);padding:80px 0;color:#fff;background-color:var(--noite);background-size:cover;background-position:center;overflow:hidden}
+.sol-banner::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,70,63,.88) 0%,rgba(0,88,80,.74) 55%,rgba(0,88,80,.62) 100%)}
+.sol-banner .wrap{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}
+.sol-banner h2{--tt:#fff;font-size:clamp(40px,4.8vw,70px)}
+.sol-banner h2 em{font-style:normal;font-weight:600;color:var(--amarelo)}
+.sol-banner .lp-lead{color:#fff;max-width:440px}
+.sol-banner+.wrap>.sol-sub:first-child{margin-top:110px}
+
+/* =====================================================================
+   GERAÇÃO DISTRIBUÍDA — estilos novos desta seção (adicionar ao css/solucoes.css)
+   ===================================================================== */
+/* Simplifica: réplica do material — soluções à esquerda, faturas em leque, painel verde de números
+   e a foto (espelhada) numa camada acima. As posições do quadro de arte são proporcionais ao material. */
+#geracao-distribuida{--simp:#8CC63F;--simp-esc:#3F8E22}
+#geracao-distribuida .sol-banner{background-position:center 28%}
+@media (max-width:760px){#geracao-distribuida .sol-banner{background-position:32% 28%}}
+.g2{position:relative;display:grid;grid-template-columns:30.1% 69.9%;align-items:stretch}
+/* a coluna dos serviços acompanha a caixa verde: Usineiros no topo, Clientes na base e Parceiros no meio */
+.g2-serv{position:relative;z-index:4;width:112%;display:grid;grid-template-rows:11.5fr 88.5fr}
+.g2-tit{align-self:end}
+.g2-tit{font-size:15px;color:#3E4A47;margin-bottom:22px}
+.g2-tit b{color:#26302E;font-weight:700}
+.g2-serv ul{list-style:none;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.g2-serv li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:20px;align-items:start}
+.g2-serv .g2-selo{margin-top:2px}
+.g2-serv h4{font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--simp);margin-bottom:6px}
+.g2-serv p{max-width:280px;font-size:13.5px;line-height:1.45;color:#26302E}
+.g2-selo{display:grid;place-items:center;width:62px;height:62px;border-radius:14px;background:var(--simp);color:#fff}
+.g2-selo .ic{width:34px;height:34px;stroke-width:1.5}
+.g2-palco{position:relative;aspect-ratio:615/417}
+.g2-faturas{position:absolute;z-index:1;left:0;top:12%;width:46%;pointer-events:none}
+.g2-faturas img{display:block;width:100%;height:auto;transform:rotate(-6deg)}
+.g2-painel{position:absolute;z-index:2;left:30.9%;width:61.8%;top:11.5%;bottom:0;display:flex;flex-direction:column;padding:44px 0 44px 4%;border-radius:40px;color:#fff;background:radial-gradient(80% 70% at 0% 0%,rgba(255,255,255,.28),transparent 70%),linear-gradient(165deg,#9BD24A 0%,#6DB232 45%,var(--simp-esc) 100%)}
+.g2-nums{position:relative;z-index:1;flex:1;list-style:none;display:flex;flex-direction:column;justify-content:space-between;width:68%}
+.g2-nums li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start;padding:0}
+.g2-nums li+li{padding-top:26px}
+.g2-nums li+li{border-top:1.5px solid rgba(255,255,255,.55)}
+.g2-nums hr{display:none}
+.g2-nums .ic{width:52px;height:52px;margin-top:8px;color:#fff;stroke-width:1.3}
+.g2-nums li>div{max-width:118px}
+.g2-nums .n{display:flex;align-items:flex-start;gap:3px;line-height:1}
+.g2-nums .n small{font-size:16px;font-weight:700;margin-top:6px}
+.g2-nums .n small.u{font-size:16px;margin:auto 0 4px 5px}
+.g2-nums strong{font-size:56px;font-weight:700;letter-spacing:-.04em;line-height:.9;font-variant-numeric:tabular-nums}
+.g2-nums b{display:block;margin-top:5px;font-size:14px;font-weight:700;letter-spacing:.04em}
+.g2-nums span{display:block;margin-top:2px;font-size:14px;font-weight:700;line-height:1.25}
+.g2-pessoa{position:absolute;z-index:3;left:55%;top:0;height:100%;width:auto;transform:scaleX(-1);pointer-events:none}
+.g2-atualiz{position:absolute;left:30.9%;width:61.8%;bottom:-32px;text-align:center;font-size:13px;color:var(--muted)}
+/* animações dos ícones */
+.ic .pul{transform-box:fill-box;transform-origin:center;animation:gdPulsa 2.6s ease-in-out infinite}
+.ic .gira{transform-box:view-box;transform-origin:12px 12px;animation:gdGira 8s linear infinite}
+.ic .pisca{animation:gdPisca 1.8s ease-in-out infinite}
+.ic .pisca.p2{animation-delay:.3s}.ic .pisca.p3{animation-delay:.6s}.ic .pisca.p4{animation-delay:.9s}
+.ic .moeda{animation:gdMoeda 2.4s ease-in-out infinite}
+.ic .aperto{transform-box:view-box;transform-origin:12px 12px;animation:gdAperto 2.6s ease-in-out infinite}
+.ic .cai{animation:gdCai 2.4s ease-in infinite}
+@keyframes gdPulsa{0%,100%{transform:scale(.88)}50%{transform:scale(1.1)}}
+@keyframes gdGira{to{transform:rotate(360deg)}}
+@keyframes gdPisca{0%,100%{opacity:.25}45%{opacity:1}}
+@keyframes gdMoeda{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+@keyframes gdAperto{0%,100%{transform:rotate(0)}30%{transform:rotate(-6deg)}60%{transform:rotate(4deg)}}
+@keyframes gdCai{0%{transform:translateY(-4px);opacity:0}30%{opacity:1}70%{transform:translateY(2px);opacity:1}100%{transform:translateY(3px);opacity:0}}
+@media (max-width:1240px){
+  .g2-nums strong{font-size:46px}
+  .g2-nums li{grid-template-columns:42px minmax(0,1fr)}
+  .g2-nums .ic{width:42px;height:42px}
+  .g2-serv h4{font-size:22px}
+}
+@media (max-width:1000px){
+  .g2{grid-template-columns:minmax(0,1fr);row-gap:30px}
+  .g2-serv{width:auto;padding:0;display:block}
+  .g2-serv ul{display:grid}
+  .g2-serv ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .g2-serv li{grid-template-columns:minmax(0,1fr)}
+  .g2-palco{margin-bottom:30px}
+}
+@media (max-width:760px){
+  .g2-serv ul{grid-template-columns:minmax(0,1fr)}
+  .g2-serv li{grid-template-columns:52px minmax(0,1fr)}
+  .g2-selo{width:52px;height:52px}
+  .g2-palco{aspect-ratio:auto;padding:200px 0 40px}
+  .g2-faturas{left:2%;top:0;width:78%}
+  .g2-painel{position:relative;left:auto;width:auto;top:auto;bottom:auto;padding:30px 24px}
+  .g2-nums li+li{padding-top:18px;margin-top:18px}
+  .g2-nums{width:100%}
+  .g2-nums li>div{max-width:none}
+  .g2-pessoa{display:none}
+  .g2-atualiz{left:0;width:auto;right:0;bottom:8px}
+}
+@media (prefers-reduced-motion:reduce){.ic .pul,.ic .gira,.ic .pisca,.ic .moeda,.ic .aperto,.ic .cai{animation:none}}
+
+/* ===== bess-grid-zero ===== */
+/* ---------- banner de abertura: imagem de fundo + filtro verde ---------- */
+#bess.sol{padding-top:0}
+.sol-banner{position:relative;display:flex;align-items:center;min-height:clamp(420px,44vw,660px);padding:80px 0;color:#fff;background-color:var(--noite);background-size:cover;background-position:center;overflow:hidden}
+.sol-banner::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,70,63,.88) 0%,rgba(0,88,80,.74) 55%,rgba(0,88,80,.62) 100%)}
+.sol-banner .wrap{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}
+.sol-banner h2{--tt:#fff;font-size:clamp(40px,4.8vw,70px)}
+.sol-banner h2 em{font-style:normal;font-weight:600;color:var(--amarelo)}
+.sol-banner .lp-lead{color:#fff;max-width:440px}
+.sol-banner+.wrap>.sol-sub:first-child{margin-top:110px}
+
+/* ---------- load shifting: bateria pequena e discreta, com as etapas em cartões iguais aos do site ---------- */
+.carga{margin-top:40px}
+.cg-cena{display:grid;grid-template-columns:auto 56px minmax(0,220px) 56px auto;justify-content:center;align-items:center;margin-bottom:44px}
+.cg-no{display:flex;flex-direction:column;align-items:center;gap:8px;width:92px;text-align:center;font-size:12.5px;line-height:1.25;color:var(--muted)}
+.cg-no .ico{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--off);border:1px solid var(--linha);transition:border-color .5s,opacity .5s}
+.cg-no .ico svg{position:absolute;width:22px;height:22px;fill:none;stroke:var(--verde);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .5s}
+.cg-no .ico svg.on{opacity:1}
+.cg-no.ativo .ico{border-color:var(--verde)}
+.cg-no.dest.ativo .ico{border-color:var(--amarelo)}
+.cg-no.apagado .ico{opacity:.45}
+.cg-no .sun{stroke:#D99A00!important}
+.cg-fio{height:2px;margin:0 8px 22px;background:var(--linha);position:relative;overflow:hidden}
+.cg-fio::after{content:"";position:absolute;inset:0 -12px 0 0;background:repeating-linear-gradient(90deg,var(--c,var(--verde)) 0 6px,transparent 6px 12px);opacity:0;transition:opacity .4s;animation:cgFlui 1s linear infinite}
+.cg-fio.on::after{opacity:1}
+.cg-fio.sai{--c:var(--amarelo)}
+@keyframes cgFlui{from{transform:translateX(-12px)}to{transform:translateX(0)}}
+.cg-bat{position:relative;display:flex;align-items:center;margin-bottom:22px}
+.cg-corpo{position:relative;flex:1;aspect-ratio:2.6/1;padding:5px;border-radius:14px;border:2px solid var(--verde)}
+.cg-polo{flex:none;width:6px;height:32%;margin-left:3px;border-radius:0 3px 3px 0;background:var(--verde)}
+.cg-nivel{height:100%;width:var(--n,10%);border-radius:9px;background:#9FE3CF;transition:background .6s}
+.carga[data-f="2"] .cg-nivel{background:#FCD77E}
+.cg-celulas{display:none}
+.cg-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:20px;font-weight:600;letter-spacing:-.02em;color:var(--verde);font-variant-numeric:tabular-nums}
+.cg-pct svg{width:10px;height:10px;fill:var(--verde);transition:transform .5s var(--ease)}
+.carga[data-f="2"] .cg-pct svg{transform:rotate(180deg)}
+.cg-estado{position:absolute;left:-60px;right:-60px;bottom:-30px;text-align:center;font-size:13px;color:var(--muted);white-space:nowrap}
+.cg-passos{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cg-passos button{display:block;width:100%;height:100%;padding:26px;border:0;border-radius:var(--r-l);background:var(--verde);color:#D8EBE7;font:inherit;font-size:15px;line-height:1.5;text-align:left;cursor:pointer;transition:background .4s}
+.cg-passos button:hover{background:#00675E}
+.cg-passos button:focus-visible{outline:2px solid var(--amarelo);outline-offset:2px}
+.cg-passos h4{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.25;color:#fff;margin-bottom:8px}
+.cg-passos h4 small{font-size:12px;font-weight:600;color:var(--amarelo);letter-spacing:.04em}
+.cg-passos p{margin:0}
+.cg-barra{display:block;height:2px;margin-top:16px;border-radius:1px;background:rgba(255,255,255,.2);overflow:hidden}
+.cg-barra i{display:block;height:100%;width:100%;background:var(--amarelo);transform-origin:left;transform:scaleX(0)}
+.cg-passos button.on .cg-barra i{animation:cgBarra var(--t,4s) linear forwards}
+.carga.parado .cg-passos button.on .cg-barra i{animation-play-state:paused}
+@keyframes cgBarra{to{transform:scaleX(1)}}
+@media (max-width:900px){.cg-passos{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.cg-cena{grid-template-columns:auto 20px minmax(0,1fr) 20px auto}.cg-no{width:64px;font-size:11px}.cg-no .ico{width:42px;height:42px}.cg-pct{font-size:17px}.cg-fio{margin:0 4px 22px}}
+
+/* ---------- load shifting: bateria pequena e discreta, com as etapas em cartões iguais aos do site ---------- */
+.carga{margin-top:40px}
+.cg-cena{display:grid;grid-template-columns:auto 56px minmax(0,220px) 56px auto;justify-content:center;align-items:center;margin-bottom:44px}
+.cg-no{display:flex;flex-direction:column;align-items:center;gap:8px;width:92px;text-align:center;font-size:12.5px;line-height:1.25;color:var(--muted)}
+.cg-no .ico{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--off);border:1px solid var(--linha);transition:border-color .5s,opacity .5s}
+.cg-no .ico svg{position:absolute;width:22px;height:22px;fill:none;stroke:var(--verde);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .5s}
+.cg-no .ico svg.on{opacity:1}
+.cg-no.ativo .ico{border-color:var(--verde)}
+.cg-no.dest.ativo .ico{border-color:var(--amarelo)}
+.cg-no.apagado .ico{opacity:.45}
+.cg-no .sun{stroke:#D99A00!important}
+.cg-fio{height:2px;margin:0 8px 22px;background:var(--linha);position:relative;overflow:hidden}
+.cg-fio::after{content:"";position:absolute;inset:0 -12px 0 0;background:repeating-linear-gradient(90deg,var(--c,var(--verde)) 0 6px,transparent 6px 12px);opacity:0;transition:opacity .4s;animation:cgFlui 1s linear infinite}
+.cg-fio.on::after{opacity:1}
+.cg-fio.sai{--c:var(--amarelo)}
+@keyframes cgFlui{from{transform:translateX(-12px)}to{transform:translateX(0)}}
+.cg-bat{position:relative;display:flex;align-items:center;margin-bottom:22px}
+.cg-corpo{position:relative;flex:1;aspect-ratio:2.6/1;padding:5px;border-radius:14px;border:2px solid var(--verde)}
+.cg-polo{flex:none;width:6px;height:32%;margin-left:3px;border-radius:0 3px 3px 0;background:var(--verde)}
+.cg-nivel{height:100%;width:var(--n,10%);border-radius:9px;background:#9FE3CF;transition:background .6s}
+.carga[data-f="2"] .cg-nivel{background:#FCD77E}
+.cg-celulas{display:none}
+.cg-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:20px;font-weight:600;letter-spacing:-.02em;color:var(--verde);font-variant-numeric:tabular-nums}
+.cg-pct svg{width:10px;height:10px;fill:var(--verde);transition:transform .5s var(--ease)}
+.carga[data-f="2"] .cg-pct svg{transform:rotate(180deg)}
+.cg-estado{position:absolute;left:-60px;right:-60px;bottom:-30px;text-align:center;font-size:13px;color:var(--muted);white-space:nowrap}
+.cg-passos{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cg-passos button{display:block;width:100%;height:100%;padding:26px;border:0;border-radius:var(--r-l);background:var(--verde);color:#D8EBE7;font:inherit;font-size:15px;line-height:1.5;text-align:left;cursor:pointer;transition:background .4s}
+.cg-passos button:hover{background:#00675E}
+.cg-passos button:focus-visible{outline:2px solid var(--amarelo);outline-offset:2px}
+.cg-passos h4{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.25;color:#fff;margin-bottom:8px}
+.cg-passos h4 small{font-size:12px;font-weight:600;color:var(--amarelo);letter-spacing:.04em}
+.cg-passos p{margin:0}
+.cg-barra{display:block;height:2px;margin-top:16px;border-radius:1px;background:rgba(255,255,255,.2);overflow:hidden}
+.cg-barra i{display:block;height:100%;width:100%;background:var(--amarelo);transform-origin:left;transform:scaleX(0)}
+.cg-passos button.on .cg-barra i{animation:cgBarra var(--t,4s) linear forwards}
+.carga.parado .cg-passos button.on .cg-barra i{animation-play-state:paused}
+@keyframes cgBarra{to{transform:scaleX(1)}}
+@media (max-width:900px){.cg-passos{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.cg-cena{grid-template-columns:auto 20px minmax(0,1fr) 20px auto}.cg-no{width:64px;font-size:11px}.cg-no .ico{width:42px;height:42px}.cg-pct{font-size:17px}.cg-fio{margin:0 4px 22px}}
+
+
+section.bn{margin-top:0}
+/* depoimentos da Autoprodução: iguais aos cards da home, em grade de 4 */
+.dep-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.dep-cards .item{display:flex;flex-direction:column;border-radius:var(--r-l);overflow:hidden;color:#fff;background:radial-gradient(90% 60% at 0% 40%,rgba(0,178,140,.55),transparent 70%),linear-gradient(180deg,#0E7A66 0%,#0A5C50 55%,#084A41 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.dep-cards .item:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 18px 36px rgba(0,0,0,.25)}
+.dep-cards .item .ph{position:relative;display:block;aspect-ratio:4/3;border-radius:var(--r-l);overflow:hidden;border:1px solid rgba(249,181,25,.75);background:var(--verde-2) url(assets/logo_branco.svg) center/46% no-repeat}
+.dep-cards .item .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62);transition:transform .8s var(--ease),filter .6s}
+.dep-cards .item:hover .ph img{transform:scale(1.05);filter:brightness(.75)}
+.dep-cards .item .ph b{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--amarelo);color:var(--noite);display:grid;place-items:center;font-size:16px;box-shadow:0 0 0 8px rgba(249,181,25,.2);transition:transform .4s var(--ease)}
+.dep-cards .item:hover .ph b{transform:scale(1.12)}
+.dep-cards .item .t{flex:1;padding:26px 26px 28px;display:flex;flex-direction:column;gap:14px}
+.dep-cards .item .t::before{content:"";width:50px;height:48px;flex:none;margin-bottom:2px;background:var(--amarelo);-webkit-mask:url(assets/aspas.svg) left top/contain no-repeat;mask:url(assets/aspas.svg) left top/contain no-repeat}
+.dep-cards .item q{quotes:none;font-size:17px;line-height:1.42;letter-spacing:-.01em;font-weight:300;color:#fff}
+.dep-cards .item q b{font-weight:600}
+.dep-cards .item .t>div{margin-top:auto;padding-top:6px}
+.dep-cards .item b.n{display:block;font-weight:600;font-size:15px}
+.dep-cards .item small{display:block;color:#CFE3DE;font-size:13px;font-style:italic;margin-top:3px}
+@media (max-width:1100px){.dep-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.dep-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.dep-cards{grid-template-columns:minmax(0,1fr)}}
+
+/* Gestão de Energia: só o banner de abertura; os números vêm logo abaixo */
+#gestao.sol{padding:0}
+#gestao .sol-banner{background-position:center 40%}
+/* números da Gestão: ícones no mesmo círculo, colunas iguais e textos alinhados */
+#gestao-numeros h2 b{font-weight:600}
+#gestao-numeros .bn-nums{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;align-items:start}
+#gestao-numeros .bn-nums>div{display:flex;flex-direction:column;align-items:flex-start;padding-left:24px;border-left:1px solid rgba(255,255,255,.22)}
+#gestao-numeros .bdg{display:grid;place-items:center;width:64px;height:64px;margin:0 0 20px;border-radius:50%;border:1.2px solid var(--amarelo)}
+#gestao-numeros .bdg .ic{width:32px;height:32px;margin:0;stroke-width:1.3}
+#gestao-numeros .bn-nums strong{font-size:clamp(40px,4.4vw,64px)}
+#gestao-numeros .bn-nums span:not(.bdg){margin-top:10px;font-size:16px}
+@media (max-width:900px){#gestao-numeros .bn-nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}#gestao-numeros .bn-nums>div{padding-left:16px}}
+@media (max-width:640px){#gestao-numeros .bdg{width:52px;height:52px;margin-bottom:14px}#gestao-numeros .bdg .ic{width:26px;height:26px}}
+/* ícone do Bess no topo: bateria esvaziando e enchendo */
+.bat .bat-carga{fill:currentColor;stroke:none;transform-box:fill-box;transform-origin:left center;animation:batCarga 3.6s ease-in-out infinite}
+@keyframes batCarga{0%,8%{transform:scaleX(1);opacity:1}46%,54%{transform:scaleX(.1);opacity:.55}92%,100%{transform:scaleX(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.bat .bat-carga{animation:none}}
+</style>
+<style>#autoproducao{--ap-banner:url(assets/solucoes/autoproducao-banner.webp)}</style>
+<style>#geracao{--ge-banner:url(assets/solucoes/geracao-banner.webp)}</style>
+<style>#comercializacao{--co-banner:url(assets/solucoes/comercializacao-banner.webp)}</style>
+<style>#geracao-distribuida{--gd-banner:url(assets/solucoes/gd-banner.webp)}</style>
+<style>#bess{--bess-banner:url(assets/solucoes/bess-banner.webp)}</style>
 </head>
 <body data-page="solucoes">
 
@@ -24,39 +552,31 @@
       </div>
     </div>
     <ul class="lh-idx" data-reveal data-intro>
-      <li><a href="#gestao"><i data-ic="gestao"></i>Gestão<b aria-hidden="true">↓</b></a></li>
+      <li><a href="#gestao"><i data-ic="gestao"></i>Gestão de Energia<b aria-hidden="true">↓</b></a></li>
       <li><a href="#autoproducao"><i data-ic="autoproducao"></i>Autoprodução<b aria-hidden="true">↓</b></a></li>
       <li><a href="#geracao"><i data-ic="geracao"></i>Geração<b aria-hidden="true">↓</b></a></li>
       <li><a href="#comercializacao"><i data-ic="comercializacao"></i>Comercialização<b aria-hidden="true">↓</b></a></li>
       <li><a href="#geracao-distribuida"><i data-ic="gd"></i>Geração Distribuída<b aria-hidden="true">↓</b></a></li>
-      <li><a href="#engenharia"><i data-ic="engenharia"></i>Engenharia<b aria-hidden="true">↓</b></a></li>
-      <li><a href="#bess"><i data-ic="raio"></i>Bess e Grid Zero<b aria-hidden="true">↓</b></a></li>
+      <li><a href="#bess"><i><svg class="ic bat" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="18" height="10" rx="2.2"/><path d="M22.2 10.4v3.2"/><rect class="bat-carga" x="4.2" y="9.2" width="13.6" height="5.6" rx="1"/></svg></i>Bess e Grid Zero<b aria-hidden="true">↓</b></a></li>
     </ul>
   </div>
 </header>
-<div class="wrap faixa-w lp-faixa"><div class="faixa" aria-label="Logos de clientes da Ludfor"><div class="janela"><div class="trilho" id="trilho"></div></div></div></div>
 
 <nav class="solbar" id="solbar" aria-label="Soluções"><div class="wrap">
-  <a href="#gestao">Gestão</a>
+  <a href="#gestao">Gestão de Energia</a>
   <a href="#autoproducao">Autoprodução</a>
   <a href="#geracao">Geração</a>
   <a href="#comercializacao">Comercialização</a>
   <a href="#geracao-distribuida">Geração Distribuída</a>
-  <a href="#engenharia">Engenharia</a>
   <a href="#bess">Bess e Grid Zero</a>
 </div></nav>
 
-<!-- ========== GESTÃO ========== -->
+<!-- ========== GESTÃO DE ENERGIA ========== -->
 <section class="sol" id="gestao">
-  <div class="wrap sol-top">
-    <div>
+  <div class="sol-banner" style="background-image:url(assets/solucoes/gestao-banner.webp)">
+    <div class="wrap">
       <h2 class="lines"><span>Gestão no Mercado</span><span><em>Livre de Energia</em></span></h2>
       <div data-reveal><p class="lp-lead">A Gestão de Energia da Ludfor vai além do convencional. Atuamos de forma proativa, combinando inteligência de mercado, análise regulatória, monitoramento contínuo e conhecimento técnico próprio.</p></div>
-    </div>
-    <div class="lh-vis" data-reveal>
-      <div class="lh-foto"><img src="assets/solucoes/gestao-reuniao.webp" width="1800" height="1200" alt="Equipe da Ludfor em reunião na sede" loading="lazy"></div>
-      <div class="flut f1"><strong data-count="30" data-pre="+" data-suf=" anos">+30 anos</strong>de energia em movimento</div>
-      <div class="flut f2"><strong data-count="700" data-pre="+">+700</strong>novas empresas escolheram a Ludfor como gestora em 2026</div>
     </div>
   </div>
 </section>
@@ -66,7 +586,7 @@
   <div class="tr-w">
     <div class="tr" id="tr">
       <svg class="tr-svg" viewBox="0 0 1440 1080" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M700 0V150Q700 220 630 220H170Q92 220 92 300Q92 380 170 380H1270Q1348 380 1348 460V570Q1348 650 1270 650H170Q92 650 92 730V840Q92 920 170 920H1270Q1348 920 1348 1000V1080"/><path class="anda" id="trLinha" d="M700 0V150Q700 220 630 220H170Q92 220 92 300Q92 380 170 380H1270Q1348 380 1348 460V570Q1348 650 1270 650H170Q92 650 92 730V840Q92 920 170 920H1270Q1348 920 1348 1000V1080"/></svg>
-      <h2 class="tr-h" style="--x:92;--y:40"><span>O que entregamos</span><span>na sua gestão</span></h2>
+      <h2 class="t-sec tr-h" style="--x:92;--y:40"><span>O que entregamos</span><span>na sua gestão</span></h2>
       <p class="tr-int" style="--x:780;--y:66">Construímos e preservamos parcerias de sucesso e de longo prazo com todos os nossos clientes.</p>
       <article class="no so" data-x="230" data-y="380">
         <span class="ico" style="--x:230;--y:380"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/><path class="a-draw" pathLength="100" d="m6.8 12.6 2.3-2.6 2 1.6 3-3.6"/></svg></span>
@@ -116,16 +636,16 @@
   </div>
 </section>
 
-<section class="bn">
+<section class="bn" id="gestao-numeros">
   <img class="bn-foto" src="assets/sobre/sede-jardim.webp" width="1400" height="787" alt="" loading="lazy">
   <div class="wrap bn-in">
-    <h2 class="lines"><span>Entre as maiores e</span><span>mais completas gestoras</span><span>de energia do Brasil</span></h2>
+    <h2 class="t-sec lines"><span>Entre as <b>maiores</b> e</span><span><b>melhores</b> gestoras</span><span>de energia do Brasil</span></h2>
     <div>
     <div class="bn-nums" data-reveal>
-      <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle class="a-draw" pathLength="100" cx="12" cy="12" r="11" transform="rotate(-90 12 12)"/><path class="a-pulse" d="M13.2 5 7.5 13.4h4.2L10.8 19l5.7-8.4h-4.2z"/></svg><strong data-count="3000" data-pre="+">+3.000</strong><span>grupos econômicos atendidos</span></div>
-      <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--amarelo)"><path d="M12 2 6 22M12 2l6 20M6 6h12M4 10h16M9.6 10l4.8 5M14.4 10l-4.8 5M8.1 15h7.8M8.1 15l9.9 7M15.9 15 6 22"/><circle class="a-dot" cx="6" cy="7.4" r=".9"/><circle class="a-dot d2" cx="18" cy="7.4" r=".9"/><circle class="a-dot d3" cx="4" cy="11.4" r=".9"/><circle class="a-dot d4" cx="20" cy="11.4" r=".9"/></svg><strong data-count="10000" data-pre="+">+10.000</strong><span>unidades consumidoras</span></div>
-      <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(0 6.6) scale(.375)" style="stroke-width:2.15"><rect x="2" y="7" width="8.5" height="24" rx="2"/><rect x="53.5" y="7" width="8.5" height="24" rx="2"/><path d="M10.5 11H17c1.5 0 2.8-.5 4-1.5l4.8-2.2"/><path d="M53.5 11H48c-1.2 0-2.3-.4-3.2-1.2l-2.6-2.3C39.9 5.2 37 4 34 4c-3.1 0-6 1.2-8.2 3.3l-6.3 6.1c-1.9 1.9-1.9 4.9.1 6.7 1.9 1.7 4.7 1.6 6.5-.1l6.4-5.900 12.700 12.500H53.500"/><path d="M10.5 27H13c1.300 0 2.500.5 3.400 1.400l5.200 5.200A3.400 3.400 0 0 0 28 35.200 3.400 3.400 0 0 0 34.600 35.400 3.400 3.400 0 0 0 40.800 33.400 4.100 4.100 0 0 0 45.200 26.600"/><path d="m26.300 33.300-3-3"/><path d="m32.900 33.300-3.600-3.600"/><path d="m39 31.200-3.700-3.700"/></g><path class="a-ray" d="M7.200 3.300 8.300 5.500"/><path class="a-ray d2" d="M12 2.100v2.600"/><path class="a-ray d3" d="M16.800 3.300 15.700 5.500"/></svg><strong data-count="700" data-pre="+">+700</strong><span>novas empresas em 2026</span></div>
-      <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M12 12h4.200"/><path class="a-spin bn-pont" d="M12 12V5"/></svg><strong data-count="30" data-pre="+">+30</strong><span>anos de história</span></div>
+      <div><span class="bdg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 21h19M4.5 21V9.5l6-3.2V21M10.5 21V3l9 4V21"/><path class="a-ray" d="M13.5 9.5h3"/><path class="a-ray d2" d="M13.5 13h3"/><path class="a-ray d3" d="M13.5 16.5h3"/><path d="M7 12h1.5M7 15.5h1.5"/></svg></span><strong data-count="3000" data-pre="+">+3.000</strong><span>grupos econômicos atendidos</span></div>
+      <div><span class="bdg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--amarelo)"><path d="M12 2 6 22M12 2l6 20M6 6h12M4 10h16M9.6 10l4.8 5M14.4 10l-4.8 5M8.1 15h7.8M8.1 15l9.9 7M15.9 15 6 22"/><circle class="a-dot" cx="6" cy="7.4" r=".9"/><circle class="a-dot d2" cx="18" cy="7.4" r=".9"/><circle class="a-dot d3" cx="4" cy="11.4" r=".9"/><circle class="a-dot d4" cx="20" cy="11.4" r=".9"/></svg></span><strong data-count="10000" data-pre="+">+10.000</strong><span>unidades consumidoras</span></div>
+      <div><span class="bdg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(0 6.6) scale(.375)" style="stroke-width:2.15"><rect x="2" y="7" width="8.5" height="24" rx="2"/><rect x="53.5" y="7" width="8.5" height="24" rx="2"/><path d="M10.5 11H17c1.5 0 2.8-.5 4-1.5l4.8-2.2"/><path d="M53.5 11H48c-1.2 0-2.3-.4-3.2-1.2l-2.6-2.3C39.9 5.2 37 4 34 4c-3.1 0-6 1.2-8.2 3.3l-6.3 6.1c-1.9 1.9-1.9 4.9.1 6.7 1.9 1.7 4.7 1.6 6.5-.1l6.4-5.900 12.700 12.500H53.500"/><path d="M10.5 27H13c1.300 0 2.500.5 3.400 1.400l5.200 5.200A3.400 3.400 0 0 0 28 35.200 3.400 3.400 0 0 0 34.600 35.400 3.400 3.400 0 0 0 40.800 33.400 4.100 4.100 0 0 0 45.200 26.600"/><path d="m26.300 33.300-3-3"/><path d="m32.900 33.300-3.600-3.600"/><path d="m39 31.200-3.700-3.700"/></g><path class="a-ray" d="M7.200 3.300 8.300 5.500"/><path class="a-ray d2" d="M12 2.100v2.600"/><path class="a-ray d3" d="M16.800 3.300 15.700 5.500"/></svg></span><strong data-count="1040" data-pre="+">+1.040</strong><span>novas empresas em 2026</span></div>
+      <div><span class="bdg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="a-pulse" d="M14 2.8 7.6 13h4.8l-1.4 8.2L17.4 11h-4.9z"/><path class="a-ray" d="M2.8 9.2h3"/><path class="a-ray d2" d="M2 13h3.4"/><path class="a-ray d3" d="M3.4 16.8h3"/></svg></span><strong data-count="30" data-pre="+">+30</strong><span>anos de história</span></div>
     </div>
     <p class="atualiz"></p>
     </div>
@@ -136,7 +656,7 @@
   <div class="wrap">
     <div data-reveal>
       <img class="haus-logo" src="assets/solucoes/haus-logo.svg" width="1602" height="403" alt="Haus">
-      <h2>Toda a sua energia na plataforma Haus</h2>
+      <h2 class="t-sec">Toda a sua energia na plataforma Haus</h2>
       <p class="lp-lead">Desenvolvida exclusivamente pela Ludfor Energia para dar aos nossos clientes acesso remoto, ágil e completo às informações que realmente importam na gestão de energia.</p>
       <p class="lp-lead">Acompanhe o consumo em tempo real, por gráficos e tabelas, com dados da CCEE, das nossas plataformas e telemetrias. Além disso, encontre faturas, relatórios, laudos e muito mais.</p>
     </div>
@@ -144,225 +664,246 @@
   </div>
 </section>
 
-<!-- ========== AUTOPRODUÇÃO (esqueleto enviado pelo cliente) ========== -->
+<!-- ========== AUTOPRODUÇÃO ========== -->
 <section class="sol off" id="autoproducao">
+  <div class="sol-banner" style="background-image:var(--ap-banner)">
+    <div class="wrap">
+      <h2 class="lines"><span>Autoprodução</span><span><em>de energia</em></span></h2>
+      <div data-reveal><p class="lp-lead">Sua empresa passa a ter uma parcela de uma usina renovável e deixa de pagar encargos setoriais sobre essa energia. A Ludfor encontra a usina, estrutura o negócio e faz a gestão até o fim do contrato.</p></div>
+    </div>
+  </div>
   <div class="wrap">
-    <div class="sol-top">
+
+    <div class="sol-sub" data-reveal>
+      <div class="ap-ganha">
+        <div class="ap-esq">
+        <h3 class="t-sec">O que a sua empresa ganha</h3>
+        <div class="ap-faixa">
+          <strong>15 – 20%</strong>
+          <h4>de economia na conta de energia</h4>
+          <p>Faixa de economia dos projetos estruturados pela Ludfor. O número da sua empresa sai no estudo de viabilidade, antes de qualquer contrato.</p>
+        </div>
+        <p class="nota">Condições conforme a Lei 15.269/2025 e a regulação vigente.</p>
+        </div>
+        <div class="ap-caixa">
+          <div class="ap-card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="d" pathLength="100" d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 11.5h6"/><path class="am pul" d="M9.5 15.5h5"/></svg><div><h4>Isenção de encargos setoriais</h4>A energia autoproduzida não paga CDE, PROINFA, ESS, EER e ERCAP.</div></div>
+          <div class="ap-card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="d" pathLength="100" d="M19 5 5 19"/><circle class="am pul" cx="7" cy="7" r="2.6"/><circle class="am pul" cx="17" cy="17" r="2.6"/></svg><div><h4>Desconto na TUSD/TUST mantido</h4>Quem já tem o desconto de 50% da energia incentivada continua com ele.</div></div>
+          <div class="ap-card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3.5v17h17"/><path class="d" pathLength="100" d="M6.5 15c2.5-.3 3.5-4 6-4s3.5 1.5 7-1.5"/><circle class="am pisca" cx="19.5" cy="9.5" r="1.3"/></svg><div><h4>Preço previsível</h4>Contrato de longo prazo, com preço definido e reajuste pelo IPCA.</div></div>
+          <div class="ap-card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g class="folha"><path class="d" pathLength="100" d="M5 19c0-8 5-14 15-15 0 9-5 15-13 15z"/><path class="am" d="M5 19 13 11"/></g></svg><div><h4>Energia 100% renovável</h4>Rastreável até a usina, com certificado I-REC.</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bn">
+    <img class="bn-foto" src="assets/solucoes/autoproducao-numeros.webp" data-site-src="assets/usinas/cgh-sao-clemente.webp" width="1600" height="1066" alt="" loading="lazy">
+    <div class="wrap bn-in">
+      <h2 class="t-sec lines"><span>Autoprodução com</span><span>a Ludfor em números</span></h2>
       <div>
-        <h2 class="lines"><span>Autoprodução</span></h2>
-        <div data-reveal>
-          <p class="lp-lead">Menos custo, mais previsibilidade e energia renovável rastreável, com a Ludfor do estudo à operação.</p>
-          <span class="sol-tag">Para consumidores e geradores</span>
-        </div>
+      <div class="bn-nums" data-reveal>
+        <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle class="a-draw" pathLength="100" cx="12" cy="12" r="11" transform="rotate(-90 12 12)"/><path class="a-pulse" d="M13.2 5 7.5 13.4h4.2L10.8 19l5.7-8.4h-4.2z"/></svg><p class="v"><strong data-count="320" data-pre="+">+320</strong><em>MWm</em></p><span>de energia em autoprodução</span></div>
+        <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 21.5h19M4 21.5V11l5 3v-3l5 3V6.5h4.5v15"/><path class="a-pulse" d="M17.3 1.6 14.6 5.6h2.1l-.6 2.8 2.8-4h-2.1z"/></svg><p class="v"><strong data-count="140" data-pre="+">+140</strong></p><span>usinas em autoprodução</span></div>
+        <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 21.5h19M4 21.5V10l5-3v14.5M9 21.5V4l6 3.5v14M15 21.5V12l5 2.5v7"/><circle class="a-dot" cx="6.5" cy="13" r=".8"/><circle class="a-dot d2" cx="12" cy="10" r=".8"/><circle class="a-dot d3" cx="17.5" cy="16" r=".8"/></svg><p class="v"><strong data-count="120" data-pre="+">+120</strong></p><span>grupos econômicos atendidos</span></div>
+        <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 6 22M12 2l6 20M6 6h12M4 10h16M9.6 10l4.8 5M14.4 10l-4.8 5M8.1 15h7.8M8.1 15l9.9 7M15.9 15 6 22"/><circle class="a-dot" cx="6" cy="7.4" r=".9"/><circle class="a-dot d2" cx="18" cy="7.4" r=".9"/><circle class="a-dot d3" cx="4" cy="11.4" r=".9"/><circle class="a-dot d4" cx="20" cy="11.4" r=".9"/></svg><p class="v"><strong data-count="280" data-pre="+">+280</strong></p><span>unidades consumidoras</span></div>
+        <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12v10M9 22h6"/><g class="bn-pont"><circle cx="12" cy="12" r="1.6"/><path d="M12 10.4V2.5M13.4 12.8l6.8 3.9M10.6 12.8l-6.8 3.9"/></g></svg><p class="v"><strong data-count="1.2" data-dec="1">1,2</strong><em>GW</em></p><span>de potência renovável alocada</span></div>
+        <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 11.5 12 3.5l9.5 8"/><path d="M5 9.5v12h14v-12"/><path class="a-pulse" d="M12.8 11 10.5 15h2.6l-1.2 3.5"/></svg><p class="v"><strong data-count="2.8" data-dec="1">2,8</strong><em>TWh</em></p><span>por ano, o consumo de 1,5 milhão de residências</span></div>
+        <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.5h7.5l4.5 4.5v14.5H7z"/><path d="M14.5 2.5V7H19"/><path class="a-draw" pathLength="100" d="M10 12h6M10 15.5h6M10 19h3.5"/></svg><p class="v"><strong data-count="10" data-pre="+R$ ">+R$ 10</strong><em>bi</em></p><span>em contratos de energia estruturados</span></div>
+        <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g class="bn-folha"><path d="M5 19c0-8 5-14 15-15 0 9-5 15-13 15z"/><path d="M5 19 13 11"/></g><path class="a-ray" d="M3 4.5 5 6.5"/><path class="a-ray d2" d="M2 9h2.5"/><path class="a-ray d3" d="M8 2v2.5"/></svg><p class="v"><strong data-count="131">131</strong><em>mil t</em></p><span>de CO₂ evitadas por ano</span></div>
       </div>
-      <div class="sol-img wipe" style="background-image:url(assets/solucoes/autoproducao.webp)" role="img" aria-label="Usina hidrelétrica vista do alto"></div>
-    </div>
-
-    <div class="sol-sub" data-reveal>
-      <h3>Autoprodução com a Ludfor</h3>
-      <p>Cuidamos de toda a jornada, com gestão contínua ou em projetos sob demanda, para consumidores e geradores.</p>
-      <div class="grade g3">
-        <div class="cart"><span class="n">01</span><h4>Análise de mercado</h4>Panorama regulatório, modelos disponíveis e viabilidade inicial</div>
-        <div class="cart"><span class="n">02</span><h4>Estudo de viabilidade</h4>Consumo, tarifas, encargos, comparativo com o mercado livre e riscos</div>
-        <div class="cart"><span class="n">03</span><h4>RFQ e contratação</h4>Processo competitivo com avaliação técnica, comercial e regulatória</div>
-        <div class="cart"><span class="n">04</span><h4>Suporte jurídico*</h4>Verificação técnica das minutas contratuais e mapeamento de riscos</div>
-        <div class="cart"><span class="n">05</span><h4>Habilitação CCEE/ANEEL</h4>Modelagem do agente, documentação e aprovações regulatórias</div>
-        <div class="cart"><span class="n">06</span><h4>Gestão contínua</h4>Apuração mensal, liquidação na CCEE, relatórios e monitoramento</div>
-      </div>
-      <p class="nota">*Assessoria jurídica de terceiros é recomendada.</p>
-    </div>
-
-    <div class="sol-sub" data-reveal>
-      <h3>Benefícios da autoprodução</h3>
-      <div class="bene">
-        <div class="forte"><strong>50%</strong><h4>de desconto na TUSD/TUST</h4>Usinas contratadas com desconto nas tarifas de uso do sistema, garantido até o fim da outorga do empreendimento.</div>
-        <div class="g2">
-          <div class="cart"><h4>Isenção de encargos setoriais</h4>Distribuidora: CDE e PROINFA. CCEE: EER, ESS, ERCAP e ANGRA.</div>
-          <div class="cart"><h4>ESG com I-REC</h4>Energia renovável de PCH, eólica ou solar, com rastreabilidade da usina.</div>
-          <div class="cart"><h4>Sem aporte financeiro</h4>No Consórcio não há aporte; na Equiparação, o aporte é mínimo.</div>
-          <div class="cart"><h4>Possível redução de ICMS</h4>Depende da modalidade de autoprodução escolhida.</div>
-        </div>
-      </div>
-      <p class="nota">Condições conforme a regulação vigente, sujeitas a atualização.</p>
-    </div>
-
-    <div class="sol-sub" data-reveal>
-      <h3>Modalidades de autoprodução</h3>
-      <div class="grade g3">
-        <div class="cart"><h4>Consórcio</h4><span class="tag">Sem aporte financeiro</span><br>Cada consorciado detém uma fração da outorga da usina, proporcional à sua participação. A parcela da usina é modelada na CCEE sob o agente consumidor.</div>
-        <div class="cart"><h4>Equiparação (SPE)</h4><span class="tag">Aporte mínimo</span><br>Gerador e consumidor adquirem ações com direito a voto em uma SPE. A energia alocada ao consumidor é proporcional à sua participação, limitada ao consumo mensal.</div>
-        <div class="cart"><h4>Investimento próprio</h4><span class="tag">Usina 100% própria</span><br>A geração é centralizada em um único agente da CCEE, que repassa a energia às demais filiais por contratos de autoprodução.</div>
+      <p class="atualiz">Última atualização em xx/xx/xxxx</p>
       </div>
     </div>
+  </div>
 
+  <div class="wrap">
     <div class="sol-sub" data-reveal>
-      <h3>Projetos sob demanda</h3>
-      <p>Também atuamos com projetos sob demanda, para consumidores e geradores, independentemente da gestão contínua.</p>
-      <div class="dem">
-        <div><h4>Estruturar</h4><ul><li>Modelagem do arranjo de autoprodução (Consórcio ou Equiparação)</li><li>Adesão e modelagem na CCEE, incluindo o perfil de geração e a AGP</li><li>Documentação técnica para CCEE, distribuidora e ANEEL</li></ul></div>
-        <div><h4>Analisar</h4><ul><li>Estudo de viabilidade e comparativo com o mercado livre</li><li>RFQ e avaliação técnica, comercial e regulatória das propostas</li><li>Mapeamento de riscos regulatórios, operacionais e de mercado</li></ul></div>
-        <div><h4>Acompanhar</h4><ul><li>Aprovações na CCEE, na distribuidora e na ANEEL</li><li>Cronograma e próximos passos do projeto</li><li>Reuniões de alinhamento e relatório final</li></ul></div>
+      <div class="ap-tit">
+        <h3 class="t-sec">Quem já faz autoprodução<br>com a Ludfor</h3>
       </div>
-      <div class="dem-pub">
-        <div><h4>Para consumidores</h4>Avalie, contrate e habilite a autoprodução com segurança técnica e regulatória.</div>
-        <div><h4>Para geradores</h4>Estruture o arranjo de autoprodução com consumidores e conduza o processo regulatório.</div>
+      <!-- depoimentos no mesmo formato dos cards da home (Energia que Conecta); para mais um, copie um <article class="item"> -->
+      <div class="dep-cards">
+        <article class="item"><span class="ph"><img src="assets/depoimentos/fontolan.jpg" alt="Leonardo Fontolan" loading="lazy"><b aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:1.3em;height:1.3em;display:block"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></b></span><div class="t"><q>É uma parceria de bastante <b>confiança</b>. A gente confia no trabalho da Ludfor, assim como eles acreditam no nosso potencial. É um <b>ganha-ganha</b>.</q><div><b class="n">Leonardo Fontolan</b><small>CEO da FuelTech Brasil</small></div></div></article>
       </div>
     </div>
 
     <div class="chama-cta" data-reveal>
       <h3>Vamos estruturar a autoprodução da sua empresa?</h3>
-      <a href="mailto:matheus.ribeiro@ludfor.com.br" class="btn"><span>Entrar em contato</span><i>→</i></a>
+      <a href="#contato" class="btn"><span>Falar com um especialista</span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M15 5H7M15 5v8"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M15 5H7M15 5v8"/></svg></i></a>
     </div>
   </div>
 </section>
 
-<!-- ========== GERAÇÃO (esqueleto enviado pelo cliente) ========== -->
+<!-- ========== GERAÇÃO ========== -->
 <section class="sol" id="geracao">
+  <div class="sol-banner" style="background-image:var(--ge-banner)">
+    <div class="wrap">
+      <h2 class="lines"><span><em>Geração</em></span></h2>
+      <div data-reveal><p class="lp-lead">A gestão de geradores exige conhecimento técnico, acompanhamento constante e decisões estratégicas para garantir segurança operacional, performance e rentabilidade.</p></div>
+    </div>
+  </div>
   <div class="wrap">
-    <div class="sol-top">
+    <div class="sol-sub" data-reveal>
+      <h3 class="t-sec">Gestão de geradores com a Ludfor</h3>
+      <p class="co-intro">Defendemos o interesse do gerador na comercialização da energia, para aumentar o retorno do investimento.</p>
+      <div class="co-grade" id="geGrade">
+        <div class="cart co-no"><span class="co-selo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 21h8"/><g class="balanca"><path d="M4 7h16"/><path d="M6 7 3 13.5a3 3 0 0 0 6 0z"/><path class="am" d="M18 7l-3 6.5a3 3 0 0 0 6 0z"/></g><circle cx="12" cy="4.5" r="1.4"/></svg></span><div class="co-tx"><h4>Comercialização transparente</h4>Cotação ampla, independente e auditável para vender e comprar energia.</div></div>
+        <div class="cart co-no"><span class="co-selo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle class="d" pathLength="100" cx="12" cy="12" r="9.5"/><g class="gira"><path class="am" d="M12 12V2.5M12 12l7.5 5.8"/></g></svg></span><div class="co-tx"><h4>Gestão ativa do portfólio</h4>Estratégias individualizadas para o curto, o médio e o longo prazo.</div></div>
+        <div class="cart co-no"><span class="co-selo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect class="d" pathLength="100" x="3" y="3" width="18" height="18" rx="4"/><path class="laco am" pathLength="100" d="m6.5 14 3-4 3 3 2.5-4 2.5 3"/></svg></span><div class="co-tx"><h4>Inteligência de Mercado</h4>Middle-Office com os modelos oficiais do ONS: NEWAVE, DECOMP e DESSEM.</div></div>
+        <div class="cart co-no"><span class="co-selo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="d" pathLength="100" d="M7 2.5h7.5l4.5 4.5v14.5H7z"/><path d="M14.5 2.5V7H19"/><path class="laco am" pathLength="100" d="M10 12h6M10 15.5h6M10 19h3.5"/></svg></span><div class="co-tx"><h4>Representação na CCEE</h4>Registro de contratos, contabilização e liquidações financeiras.</div></div>
+        <div class="cart co-no"><span class="co-selo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="d" pathLength="100" d="M12 2.5 4 6v6c0 5 3.4 8.4 8 9.5 4.6-1.1 8-4.5 8-9.5V6z"/><path class="laco am" pathLength="100" d="m8.5 12 2.5 2.5 4.5-4.5"/></svg></span><div class="co-tx"><h4>Adesão e regulatório</h4>Do registro ou outorga na ANEEL à habilitação para o mercado livre.</div></div>
+        <div class="cart co-no"><span class="co-selo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect class="d" pathLength="100" x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle class="pisca am" cx="8" cy="14" r="1"/><circle class="pisca p2 am" cx="12" cy="14" r="1"/><circle class="pisca p3 am" cx="16" cy="14" r="1"/><circle class="pisca p4 am" cx="8" cy="18" r="1"/></svg></span><div class="co-tx"><h4>Sazonalização</h4>Garantia física para lastro e MRE, de olho no faturamento.</div></div>
+        <div class="cart co-no"><span class="co-selo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect class="d" pathLength="100" x="5" y="9" width="14" height="12.5" rx="2.5"/><path d="M9 15.5h6"/><path class="pisca am" d="M9.5 6.2a3.6 3.6 0 0 1 5 0"/><path class="pisca p2 am" d="M7.3 4a6.8 6.8 0 0 1 9.4 0"/></svg></span><div class="co-tx"><h4>Medição remota</h4>Agente de medição e gestão do SCDE do gerador.</div></div>
+        <div class="cart co-no"><span class="co-selo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle class="d" pathLength="100" cx="12" cy="8" r="4.5"/><path d="M3.5 21.5v-1a6 6 0 0 1 6-6h5a6 6 0 0 1 6 6v1"/><path class="am pul" d="M17.5 4.5h3.5v3l-1.5-1"/></svg></span><div class="co-tx"><h4>Atendimento próximo</h4>Consultor exclusivo e canal direto com os sócios da Ludfor.</div></div>
+        <div class="cart co-no"><span class="co-selo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g class="martelo"><path d="m14.5 3.5 6 6M12 6l6 6M13.2 4.8 9 9l6 6 4.2-4.2"/><path d="m11 11-7.5 7.5a1.4 1.4 0 0 0 2 2L13 13"/></g><path class="am" d="M13 21.5h8"/></svg></span><div class="co-tx"><h4>Leilões</h4>Acompanhamento de contratos de energia de leilão, faturamento e da receita à gestão das obrigações.</div></div>
+        <div class="cart co-no"><span class="co-selo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 21h17"/><path class="sobe" d="M6 21v-5"/><path class="sobe s2" d="M10 21v-9"/><path class="sobe s3" d="M14 21v-6"/><path class="sobe s4 am" d="M18 21V8"/></svg></span><div class="co-tx"><h4>Relatórios</h4>Relatórios periódicos de geração e custos, para dar visibilidade e segurança à gestão da usina.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bn">
+    <img class="bn-foto" src="assets/solucoes/geracao-numeros.webp" data-site-src="assets/usinas/pch-ambar.webp" width="1600" height="1200" alt="" loading="lazy">
+    <div class="wrap bn-in">
+      <h2 class="t-sec lines"><span>Geração com a</span><span>Ludfor em números</span></h2>
       <div>
-        <h2 class="lines"><span>Geração</span></h2>
-        <div data-reveal>
-          <p class="lp-lead">Comercialização transparente, inteligência de preços e operação na CCEE para o seu ativo de geração.</p>
-          <span class="sol-tag">Para produtores independentes de energia</span>
-        </div>
+      <div class="bn-nums ge-nums" data-reveal>
+        <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 21.5h19M4 21.5V11l5 3v-3l5 3V6.5h4.5v15"/><path class="a-pulse" d="M17.3 1.6 14.6 5.6h2.1l-.6 2.8 2.8-4h-2.1z"/></svg><p class="v"><strong data-count="214">214</strong><em>usinas</em></p><span>somando <b>399 MW</b></span></div>
+        <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle class="a-draw" pathLength="100" cx="12" cy="12" r="11" transform="rotate(-90 12 12)"/><path class="a-pulse" d="M13.2 5 7.5 13.4h4.2L10.8 19l5.7-8.4h-4.2z"/></svg><p class="v"><strong data-count="1.3" data-dec="2">1,30</strong><em>GWm</em></p><span>de energia sob gestão mensal</span></div>
       </div>
-      <div class="sol-img wipe" style="background-image:url(assets/solucoes/geracao.webp)" role="img" aria-label="Vertedouro de usina hidrelétrica"></div>
-    </div>
-
-    <div class="sol-sub" data-reveal>
-      <h3>Gestão de geradores com a Ludfor</h3>
-      <p>Defendemos o interesse do gerador na comercialização da energia, para aumentar o retorno do investimento.</p>
-      <div class="grade g5">
-        <div class="cart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="a-draw" pathLength="100" d="M20 7H4M8 3 4 7l4 4"/><path class="a-draw" pathLength="100" style="animation-delay:.4s" d="M4 17h16M16 21l4-4-4-4"/></svg><h4>Comercialização transparente</h4>Cotação ampla, independente e auditável para vender e comprar energia.</div>
-        <div class="cart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M3.5 20.5V4"/><path class="a-draw" pathLength="100" d="M6.5 16.5c3-1 4-6 7-6s3 3 6.5-5"/><circle cx="6.5" cy="16.5" r="1.1"/><circle cx="20" cy="5.5" r="1.1"/></svg><h4>Gestão ativa do portfólio</h4>Estratégias individualizadas para o curto, o médio e o longo prazo.</div>
-        <div class="cart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/><path class="a-draw" pathLength="100" d="m6.8 12.6 2.3-2.6 2 1.6 3-3.6"/></svg><h4>Inteligência de Mercado</h4>Middle-Office com os modelos oficiais do ONS: NEWAVE, DECOMP e DESSEM.</div>
-        <div class="cart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-13.7 5.7M4 12a8 8 0 0 1 13.7-5.7"/><path d="M17.8 2.8v3.5h-3.5M6.2 21.2v-3.5h3.5"/><path class="pulsa" d="M12.9 8.2 10.4 12.3h3.2l-2.4 3.6"/></svg><h4>Representação na CCEE</h4>Registro de contratos, contabilização e liquidações financeiras.</div>
-        <div class="cart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2.5H6.5a1 1 0 0 0-1 1v17a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V7z"/><path d="M14 2.5V7h4.5"/><path class="a-draw" pathLength="100" d="m8.8 14.3 2.2 2.2 4.4-4.6"/></svg><h4>Adesão e regulatório</h4>Do registro ou outorga na ANEEL à habilitação para o mercado livre.</div>
-        <div class="cart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path class="a-draw" pathLength="100" d="M6.5 17c1.6-3.6 3.2-3.6 4.8 0s3.2 3.6 4.8 0"/></svg><h4>Sazonalização</h4>Garantia física para lastro e MRE, de olho no faturamento.</div>
-        <div class="cart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18a9.5 9.5 0 1 1 17 0"/><path class="a-draw" pathLength="100" d="m12 14 4.5-5"/><circle cx="12" cy="14" r="1.6"/><path d="M7 4.5 5.5 3M17 4.5 18.5 3"/></svg><h4>Medição remota</h4>Agente de medição e gestão do SCDE do gerador.</div>
-        <div class="cart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path class="pulsa" d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5c2 .8 3.5 2.8 3.5 5.5"/></svg><h4>Atendimento próximo</h4>Consultor exclusivo e canal direto com os sócios da Ludfor.</div>
-        <div class="cart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m13.5 4.5 6 6M10.5 7.5l6 6M12 6l-4.5 4.5 6 6L18 12"/><path d="m9.8 13.2-6.3 6.3"/><path class="pulsa" d="M13 21h8"/></svg><h4>Leilões</h4>Acompanhamento de contratos de energia de leilão, faturamento e da receita à gestão das obrigações.</div>
-        <div class="cart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2.5H6.5a1 1 0 0 0-1 1v17a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V7z"/><path d="M14 2.5V7h4.5"/><path class="a-draw" pathLength="100" d="M9 18v-3M12 18v-6M15 18v-4"/></svg><h4>Relatórios</h4>Relatórios periódicos de geração e custos, para dar visibilidade e segurança à gestão da usina.</div>
+      <p class="atualiz">Última atualização em xx/xx/xxxx</p>
       </div>
     </div>
+  </div>
 
+  <div class="wrap">
+    <div class="chama-cta" data-reveal>
+      <h3>Vamos cuidar da gestão da sua usina?</h3>
+      <a href="mailto:matheus.ribeiro@ludfor.com.br" class="btn"><span>Entrar em contato</span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M15 5H7M15 5v8"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M15 5H7M15 5v8"/></svg></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== COMERCIALIZAÇÃO ========== -->
+<section class="sol off" id="comercializacao">
+  <div class="sol-banner" style="background-image:var(--co-banner)">
+    <div class="wrap">
+      <h2 class="lines"><span>Comercialização</span><span><em>de energia</em></span></h2>
+      <div data-reveal><p class="lp-lead">A mesa de comercialização da Ludfor combina inteligência de mercado, expertise em negociação e relacionamento com os principais agentes do setor elétrico para desenvolver estratégias personalizadas de contratação de energia.</p></div>
+    </div>
+  </div>
+  <div class="wrap">
     <div class="sol-sub" data-reveal>
-      <div class="nums" style="--c:2">
-        <div><strong data-count="214">214</strong>usinas, somando <b>399 MW</b></div>
-        <div><strong data-count="1.3" data-dec="2" data-suf=" GWm">1,30 GWm</strong>de energia sob gestão mensal</div>
+      <h3 class="t-sec">Como a nossa mesa atua</h3>
+      <p class="co-intro">Por meio do monitoramento contínuo do mercado, da análise de preços e de cenários futuros, auxiliamos nossos clientes na tomada de decisões mais assertivas, identificando oportunidades de redução de custos, mitigação de riscos e maior previsibilidade orçamentária.</p>
+      <div class="co-grade" id="coGrade">
+        <div class="cart co-no"><span class="co-selo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle class="d" pathLength="100" cx="12" cy="12" r="10"/><path class="am pul" d="M13.2 5 7.5 13.4h4.2L10.8 19l5.7-8.4h-4.2z"/></svg></span><div class="co-tx"><h4>Compra e venda de energia</h4>Operações de curto, médio e longo prazo, buscando as melhores condições comerciais disponíveis no mercado.</div></div>
+        <div class="cart co-no"><span class="co-selo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 21h17"/><path class="sobe" d="M6 21v-4"/><path class="sobe s2" d="M10 21v-7"/><path class="sobe s3" d="M14 21v-5"/><path class="sobe s4" d="M18 21v-9"/><path class="d" pathLength="100" d="m5 10 4.5-4 4 2.5L19 3.5"/><path class="am" d="M15.5 3.5H19V7"/></svg></span><div class="co-tx"><h4>Inteligência de mercado</h4>Monitoramento diário dos preços, fundamentos do setor elétrico e tendências de mercado.</div></div>
+        <div class="cart co-no"><span class="co-selo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="d" pathLength="100" d="M7 2.5h7.5l4.5 4.5v14.5H7z"/><path d="M14.5 2.5V7H19"/><path class="laco am" pathLength="100" d="M10 12h6M10 15.5h6M10 19h3.5"/></svg></span><div class="co-tx"><h4>Estratégias de contratação</h4>Estruturação de contratos personalizados, alinhados ao perfil de consumo e aos objetivos de cada cliente.</div></div>
+        <div class="cart co-no"><span class="co-selo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="d" pathLength="100" d="M12 2.5 4 6v6c0 5 3.4 8.4 8 9.5 4.6-1.1 8-4.5 8-9.5V6z"/><path class="laco am" pathLength="100" d="m8.5 12 2.5 2.5 4.5-4.5"/></svg></span><div class="co-tx"><h4>Gestão de riscos de mercado</h4>Desenvolvimento de estratégias para proteção contra a volatilidade dos preços e redução da exposição financeira.</div></div>
+        <div class="cart co-no"><span class="co-selo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 21h8"/><g class="balanca"><path d="M4 7h16"/><path d="M6 7 3 13.5a3 3 0 0 0 6 0z"/><path class="am" d="M18 7l-3 6.5a3 3 0 0 0 6 0z"/></g><circle cx="12" cy="4.5" r="1.4"/></svg></span><div class="co-tx"><h4>Otimização do portfólio de energia</h4>Gestão de sobras e déficits contratuais, aproveitando oportunidades de mercado para otimizar resultados.</div></div>
+        <div class="cart co-no"><span class="co-selo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect class="d" pathLength="100" x="3" y="3" width="18" height="18" rx="4"/><path class="laco am" pathLength="100" d="m6.5 14 3-4 3 3 2.5-4 2.5 3"/></svg></span><div class="co-tx"><h4>Projeções de preços e cenários</h4>Análise de curvas de preços futuros, cenários hidrológicos e fundamentos de oferta e demanda para apoiar decisões de contratação.</div></div>
+        <div class="cart co-no"><span class="co-selo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 13l-6 4.5M12 13l6 4.5"/><circle class="pisca" cx="12" cy="6" r="2.8"/><circle class="pisca p2" cx="5" cy="19" r="2.5"/><circle class="pisca p3" cx="19" cy="19" r="2.5"/><circle class="am pul" cx="12" cy="13" r="1.2"/></svg></span><div class="co-tx"><h4>Acesso aos principais agentes do mercado</h4>Ampla rede de relacionamento com geradores, comercializadoras, instituições financeiras e grandes consumidores, ampliando as alternativas de negociação.</div></div>
+        <div class="cart co-no"><span class="co-selo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g class="lupa"><circle cx="10.5" cy="10.5" r="7"/><path d="m21 21-5.5-5.5"/><path class="laco am" pathLength="100" d="m7.5 10.5 2 2 3.5-3.5"/></g></svg></span><div class="co-tx"><h4>Análise de contrapartes</h4>Avaliação da capacidade financeira, reputação e riscos associados aos fornecedores de energia, proporcionando maior segurança nas contratações.</div></div>
       </div>
-      <p class="atualiz"></p>
     </div>
 
     <div class="chama-cta" data-reveal>
-      <h3>Vamos cuidar da gestão da sua usina?</h3>
-      <a href="mailto:matheus.ribeiro@ludfor.com.br" class="btn"><span>Entrar em contato</span><i>→</i></a>
-    </div>
-  </div>
-</section>
-
-<!-- ========== COMERCIALIZAÇÃO (o cliente vai enviar um esqueleto; por enquanto, o conteúdo anterior) ========== -->
-<section class="sol off" id="comercializacao">
-  <div class="wrap">
-    <div class="sol-top">
-      <div>
-        <h2 class="lines"><span>Comercialização</span><span><em>de energia</em></span></h2>
-        <div data-reveal>
-          <p class="lp-lead">A mesa de comercialização da Ludfor realiza operações de compra e venda de energia e se relaciona com os principais players do mercado, de forma ágil e diligente.</p>
-          <p class="lp-lead">Integramos as estratégias de contratação aprovadas junto aos nossos clientes às melhores oportunidades do mercado, em relacionamento próximo e permanente com geradores, comercializadoras, grandes consumidores, bancos com mesa de energia e outras gestoras.</p>
-        </div>
-      </div>
-      <div class="sol-img wipe" style="background-image:url(assets/76332fab96b1b7b77dbc4dcf1f5a8b1c18687035.png)" role="img" aria-label="Mesa de comercialização da Ludfor"></div>
-    </div>
-    <div class="sol-sub" data-reveal>
-      <h3>O que entregamos</h3>
-      <ul class="lista">
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="a-draw" pathLength="100" d="m7.5 12.5 3 3 6-6.5"/></svg><span>Compra e venda de energia de curto e longo prazo</span></li>
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="a-draw" pathLength="100" d="m7.5 12.5 3 3 6-6.5"/></svg><span>Ajuste de sobras e déficits contratuais</span></li>
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="a-draw" pathLength="100" d="m7.5 12.5 3 3 6-6.5"/></svg><span>Estruturação de contratos de curto, médio e longo prazo</span></li>
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="a-draw" pathLength="100" d="m7.5 12.5 3 3 6-6.5"/></svg><span>Monitoramento diário do mercado</span></li>
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="a-draw" pathLength="100" d="m7.5 12.5 3 3 6-6.5"/></svg><span>Acompanhamento de preços futuros</span></li>
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="a-draw" pathLength="100" d="m7.5 12.5 3 3 6-6.5"/></svg><span>Inteligência regulatória</span></li>
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="a-draw" pathLength="100" d="m7.5 12.5 3 3 6-6.5"/></svg><span>Análise de contrapartes</span></li>
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="a-draw" pathLength="100" d="m7.5 12.5 3 3 6-6.5"/></svg><span>Desenvolvimento de fornecedores de energia para nossos clientes</span></li>
-      </ul>
-      <div class="acoes"><a href="#contato" class="btn"><span>Fale com um especialista</span><i>→</i></a></div>
+      <h3>Vamos definir a melhor estratégia de contratação para a sua empresa?</h3>
+      <a href="#contato" class="btn"><span>Falar com um especialista</span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M15 5H7M15 5v8"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M15 5H7M15 5v8"/></svg></i></a>
     </div>
   </div>
 </section>
 
 <!-- ========== GERAÇÃO DISTRIBUÍDA ========== -->
 <section class="sol" id="geracao-distribuida">
+  <div class="sol-banner" style="background-image:var(--gd-banner)">
+    <div class="wrap">
+      <h2 class="lines"><span>Geração</span><span><em>Distribuída</em></span></h2>
+      <div data-reveal><p class="lp-lead">Por meio da Simplifica Energia, conectamos consumidores à energia renovável e ajudamos a reduzir as contas de luz. Uma solução prática e segura, sem necessidade de investimento ou obras, para quem busca economia com simplicidade e total transparência.</p></div>
+    </div>
+  </div>
   <div class="wrap">
-    <div class="sol-top">
-      <div>
-        <h2 class="lines"><span>Geração</span><span><em>Distribuída</em></span></h2>
-        <div data-reveal><p class="lp-lead">Atuamos na geração distribuída por meio da Simplifica Energia, conectando consumidores à energia renovável e a uma forma mais simples de economizar na conta de luz, sem investimento, sem obras e sem burocracia.</p></div>
+    <div class="sol-sub g2" data-reveal>
+      <div class="g2-serv">
+        <p class="g2-tit">Soluções completas da <b>Simplifica</b>, para:</p>
+        <ul>
+          <li><span class="g2-selo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 14.5 6 5h12l2.5 9.5z"/><path d="M9.2 5 8.5 14.5M14.8 5l.7 9.5M4.8 9.7h14.4"/><path d="M12 14.5V19M8.5 21.5h7"/><path class="cai" d="M20.5 16.5v4M18.5 18.5h4"/></svg></span><div><h4>Usineiros</h4><p>Conectamos geradores aos consumidores de energia, garantindo previsibilidade e rentabilidade aos seus investimentos, com total segurança, garantia e transparência.</p></div></li>
+          <li><span class="g2-selo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g class="aperto"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1 1 0 1 1-3-3l2.8-2.8a5.8 5.8 0 0 1 7.1-.8l.5.3a3 3 0 0 0 2 .4L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></g></svg></span><div><h4>Parceiros de negócios</h4><p>Atuamos de forma conjunta com nossos parceiros, compartilhando resultados, com celeridade, capacitação técnica e total apoio na geração de negócios.</p></div></li>
+          <li><span class="g2-selo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9.5c1.2.5 2 1.6 2 3v1.5h-1.6a7 7 0 0 1-2.4 3.1V20h-3v-1.5a8 8 0 0 1-3 0V20H8v-2.9A6.5 6.5 0 0 1 5 11.5 6.5 6.5 0 0 1 11.5 5h1.5a6.6 6.6 0 0 1 4 1.4L19 5z"/><circle cx="15.5" cy="10.5" r=".6" style="fill:currentColor"/><g class="cai"><circle cx="11" cy="2.5" r="1.6"/></g></svg></span><div><h4>Clientes</h4><p>Garantimos resultados de economias aos nossos clientes do mercado regulado, tais como: residências, comércios e pequenas indústrias, que buscam reduzir seus custos de energia sem burocracia, sem investimento e com total segurança.</p></div></li>
+        </ul>
       </div>
-      <div class="sol-img wipe" style="background-image:url(assets/usinas/9e405fab5b8b8a6a7ebcb36b73c0b0d58465f903.jpg)" role="img" aria-label="Usina vista do alto"></div>
+      <div class="g2-palco">
+        <div class="g2-faturas"><img src="assets/solucoes/gd-faturas.webp" data-site-src="assets/solucoes/gd-faturas.webp" width="1000" height="1024" alt="Faturas de energia de várias distribuidoras" loading="lazy"></div>
+        <div class="g2-painel">
+          <ul class="g2-nums">
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="pul" d="M9.5 2 4 10h4.5L7 16l6-8.5H8.5z"/><g class="moeda"><ellipse cx="17" cy="15" rx="4.5" ry="1.8"/><path d="M12.5 15v2.6c0 1 2 1.8 4.5 1.8s4.5-.8 4.5-1.8V15"/><path d="M12.5 17.6v2.6c0 1 2 1.8 4.5 1.8s4.5-.8 4.5-1.8v-2.6"/></g></svg><div><p class="n"><small>R$</small><strong data-count="9.6" data-dec="1">9,6</strong></p><b>MILHÕES</b><span>acumulados de economia dos clientes em 2026</span></div></li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g class="gira"><path d="M20 12a8 8 0 0 1-13.7 5.7M4 12a8 8 0 0 1 13.7-5.7"/><path d="M17.8 2.8v3.5h-3.5M6.2 21.2v-3.5h3.5"/></g><path class="pul" d="M13 7.5 10.4 12h3l-2.4 4.5"/></svg><div><p class="n"><small>+</small><strong data-count="18">18</strong><small class="u">MIL</small></p><b>MWh</b><span>de energia sob gestão</span></div></li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 14.5 6 5h12l2.5 9.5z"/><path d="M9.2 5 8.5 14.5M14.8 5l.7 9.5M4.8 9.7h14.4"/><path d="M12 14.5V19M8.5 21.5h7"/><circle class="pisca" cx="6" cy="2" r=".8" style="fill:currentColor;stroke:none"/><circle class="pisca p2" cx="12" cy="1.6" r=".8" style="fill:currentColor;stroke:none"/><circle class="pisca p3" cx="18" cy="2" r=".8" style="fill:currentColor;stroke:none"/></svg><div><p class="n"><small>+</small><strong data-count="220">220</strong></p><b>USINAS</b><span>sob gestão</span></div></li>
+          </ul>
+        </div>
+                <img class="g2-pessoa" src="assets/solucoes/gd-pessoa.webp" data-site-src="assets/solucoes/gd-pessoa.webp" width="932" height="1100" alt="Homem sorrindo enquanto lê a fatura de energia">
+        <p class="atualiz g2-atualiz">Última atualização em xx/xx/xxxx</p>
+      </div>
     </div>
 
-    <div class="sol-sub simp" data-reveal>
-      <p class="simp-tit">Soluções completas da <b>Simplifica</b>, para:</p>
-      <div class="grade g3">
-        <div class="cart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l-2 9H6z"/><path d="M9.3 4 8.7 13M14.7 4l.6 9M4.9 8.5h14.2M12 13v5M8 21h8M10 18h4"/><path class="pulsa" d="M20.5 16.5v4M18.5 18.5h4"/></svg><h4>Usineiros</h4>Conectamos geradores aos consumidores de energia, garantindo previsibilidade e rentabilidade aos seus investimentos, com total segurança, garantia e transparência.</div>
-        <div class="cart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1 1 0 1 1-3-3l2.8-2.8a5.8 5.8 0 0 1 7.1-.9l.5.3a3.4 3.4 0 0 0 2.4.3L22 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></svg><h4>Parceiros de negócios</h4>Atuamos de forma conjunta com nossos parceiros, compartilhando resultados, com celeridade, capacitação técnica e total apoio na geração de negócios.</div>
-        <div class="cart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9.5c1.2.5 2 1.6 2 3v1.5h-1.6a7 7 0 0 1-2.4 3.1V20h-3v-1.5a8 8 0 0 1-3 0V20H8v-2.9A6.5 6.5 0 0 1 5 11.5 6.5 6.5 0 0 1 11.5 5h1.5c2.2 0 4.2 1 5.5 2.6L20.5 6"/><circle cx="16" cy="11" r=".9" fill="currentColor"/><path class="pulsa" d="M2 9.5c0 1.4.8 2.3 2.2 2.3"/></svg><h4>Clientes</h4>Garantimos resultados de economias aos nossos clientes do mercado regulado, tais como: residências, comércios e pequenas indústrias, que buscam reduzir seus custos de energia sem burocracia, sem investimento e com total segurança.</div>
-      </div>
-    </div>
-
-    <div class="sol-sub" data-reveal>
-      <div class="nums">
-        <div><strong data-count="9.6" data-dec="1" data-pre="R$ " data-suf=" mi">R$ 9,6 mi</strong>acumulados de economia dos clientes em 2026</div>
-        <div><strong data-count="18" data-pre="+" data-suf=" mil">+18 mil</strong>MWh de energia sob gestão</div>
-        <div><strong data-count="220" data-pre="+">+220</strong>usinas sob gestão</div>
-      </div>
-      <p class="atualiz"></p>
-      <div class="acoes"><a href="https://simplificaenergia.com.br/" target="_blank" rel="noopener" class="btn"><span>Saiba mais</span><i>→</i></a></div>
+    <div class="chama-cta" data-reveal>
+      <h3>Conheça as soluções da Simplifica Energia</h3>
+      <a href="https://simplificaenergia.com.br/" target="_blank" rel="noopener" class="btn"><span>Saiba mais</span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M15 5H7M15 5v8"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M15 5H7M15 5v8"/></svg></i></a>
     </div>
   </div>
 </section>
 
-<!-- ========== ENGENHARIA ========== -->
-<section class="sol off" id="engenharia">
-  <div class="wrap">
-    <div class="sol-top">
-      <div>
-        <h2 class="lines"><span>Engenharia</span><span><em>e energia</em></span></h2>
-        <div data-reveal><p class="lp-lead">Com mais de 20 anos de experiência em engenharia, desenvolvemos projetos de eficiência energética, subestações, geração própria e sistemas de armazenamento (BESS), com as mais modernas tecnologias do mercado.</p></div>
-      </div>
-      <div class="sol-img wipe" style="background-image:url(assets/18035c38edf87ef42f514ce52f9deba1bd2b6c1c.jpg)" role="img" aria-label="Projeto de engenharia elétrica"></div>
-    </div>
-    <div class="sol-sub" data-reveal>
-      <div class="nums">
-        <div><strong data-count="1" data-dec="1" data-pre="R$ " data-suf=" bi">R$ 1,0 bi</strong>em contratos</div>
-        <div><strong data-count="250" data-pre="R$ " data-suf=" mi">R$ 250 mi</strong>de economia aos clientes</div>
-        <div><strong data-count="500" data-pre="+">+500</strong>projetos aprovados</div>
-      </div>
-      <p class="atualiz"></p>
-    </div>
-    <div class="sol-sub" data-reveal>
-      <h3>O que entregamos</h3>
-      <ul class="lista">
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="a-draw" pathLength="100" d="m7.5 12.5 3 3 6-6.5"/></svg><span>Modernização e ampliação de subestações de transformação</span></li>
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="a-draw" pathLength="100" d="m7.5 12.5 3 3 6-6.5"/></svg><span>Melhorias de instalações elétricas de baixa e média tensão</span></li>
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="a-draw" pathLength="100" d="m7.5 12.5 3 3 6-6.5"/></svg><span>Pareceres de acesso à rede de distribuição e rede básica (ONS)</span></li>
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="a-draw" pathLength="100" d="m7.5 12.5 3 3 6-6.5"/></svg><span>Projetos de geração com fontes renováveis, incluindo soluções Grid Zero</span></li>
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="a-draw" pathLength="100" d="m7.5 12.5 3 3 6-6.5"/></svg><span>Retrofit de climatização</span></li>
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="a-draw" pathLength="100" d="m7.5 12.5 3 3 6-6.5"/></svg><span>Estudos e implantação de sistemas de armazenamento de energia (BESS)</span></li>
-      </ul>
-      <div class="acoes"><a href="#contato" class="btn"><span>Fale com um especialista</span><i>→</i></a></div>
-    </div>
-  </div>
-</section>
-
-<!-- ========== BESS E GRID ZERO (conteúdo ainda não enviado pelo cliente) ========== -->
-<section class="sol breve" id="bess">
-  <div class="wrap sol-top">
-    <div>
+<!-- ========== BESS E GRID ZERO ========== -->
+<section class="sol" id="bess">
+  <div class="sol-banner" style="background-image:var(--bess-banner)">
+    <div class="wrap">
       <h2 class="lines"><span>Bess e</span><span><em>Grid Zero</em></span></h2>
-      <div data-reveal><p class="lp-lead">Conteúdo em preparação.</p></div>
+      <div data-reveal><p class="lp-lead">Baterias que guardam energia nas horas mais baratas e abastecem a sua empresa no horário de ponta, sem mudar a rotina da produção.</p></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="sol-sub" data-reveal>
+      <h3 class="t-sec">Comprar na hora barata, usar na hora cara</h3>
+      <p>No horário de ponta, a tarifa pelo uso da rede é muito mais alta. O BESS desloca esse consumo: carrega quando a energia está barata e abastece a operação quando ela fica cara, de forma automática.</p>
+      <div class="carga" id="carga" data-f="0">
+        <div class="cg-cena" aria-hidden="true">
+          <div class="cg-no ativo" id="cgFonte"><span class="ico"><svg class="lua" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="torre" viewBox="0 0 24 24"><path d="M12 2 6 22M12 2l6 20M6 6h12M4 10h16M9.6 10l4.8 5M14.4 10l-4.8 5M8.1 15h7.8M8.1 15l9.9 7M15.9 15 6 22"/></svg></span><span id="cgFonteTx">Rede</span></div>
+          <div class="cg-fio" id="cgFioA"></div>
+          <div class="cg-bat">
+            <div class="cg-corpo">
+              <div class="cg-nivel" id="cgNivel"></div>
+              <div class="cg-celulas"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="cg-pct"><svg viewBox="0 0 24 24"><path d="M12 4 20 16H4z"/></svg><span id="cgPct">10%</span></div>
+            </div>
+            <span class="cg-polo"></span>
+            <span class="cg-estado" id="cgEstado">Carregando</span>
+          </div>
+          <div class="cg-fio sai" id="cgFioB"></div>
+          <div class="cg-no dest" id="cgEmpresa"><span class="ico"><svg class="on" viewBox="0 0 24 24"><path d="M2.5 21.5h19M4 21.5V11l5 3v-3l5 3V6.5h4.5v15"/><path d="M8 17.5h2M13 17.5h2"/></svg></span><span>Empresa</span></div>
+        </div>
+        <ol class="cg-passos" id="cgPassos">
+          <li><button type="button" data-p="0"><h4>Madrugada <small>fora da ponta</small></h4><p>A bateria carrega fora do horário de ponta, de preferência de madrugada, quando o consumo da empresa é menor.</p><span class="cg-barra"><i></i></span></button></li>
+          <li><button type="button" data-p="1"><h4>Durante o dia <small>com ou sem solar</small></h4><p>A operação segue normal e a bateria fica em espera. Com solar grid zero, a sobra de geração pode completar a carga.</p><span class="cg-barra"><i></i></span></button></li>
+          <li><button type="button" data-p="2"><h4>Horário de ponta <small>energia mais cara</small></h4><p>A empresa é abastecida pela bateria e reduz a compra de energia da rede no horário mais caro, conforme o dimensionamento do sistema.</p><span class="cg-barra"><i></i></span></button></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="sol-sub" data-reveal>
+      <h3 class="t-sec">Benefícios</h3>
+      <div class="grade g3">
+        <div class="cart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="a-draw" pathLength="100" d="M12 7v10M8 13l4 4 4-4"/></svg><h4>Menor custo na ponta</h4>A energia usada nas horas mais caras foi comprada nas mais baratas.</div>
+        <div class="cart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="pulsa" d="M10 8.5v7l5.5-3.5z"/></svg><h4>Produção sem interrupção</h4>Sem desligar máquinas, mudar turnos ou ligar o gerador para fugir da ponta.</div>
+        <div class="cart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4 6v6c0 5 3.4 8.4 8 9.5 4.6-1.1 8-4.5 8-9.5V6z"/><path class="a-draw" pathLength="100" d="M13 7.5 10 12.5h4l-3 4"/></svg><h4>Proteção contra picos e quedas</h4>Evita a ultrapassagem de demanda e mantém as cargas críticas quando a rede falha.</div>
+        <div class="cart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle class="pulsa" cx="12" cy="12" r="4"/><g class="gira"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><h4>Solar grid zero</h4>A usina no telhado ou terreno é consumida na própria empresa, sem envio para a rede.</div>
+        <div class="cart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g class="gira"><path d="M20 12a8 8 0 0 1-13.7 5.7M4 12a8 8 0 0 1 13.7-5.7"/><path d="M17.8 2.8v3.5h-3.5M6.2 21.2v-3.5h3.5"/></g></svg><h4>Funciona no mercado livre</h4>A bateria atua no custo de uso da rede, que segue pesando na ponta.</div>
+        <div class="cart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path class="a-draw" pathLength="100" d="M8.5 15l2.5 2.5 4.5-4.5"/></svg><h4>Do estudo à operação</h4>Estudo com o seu consumo real, implantação com parceiros e monitoramento contínuo.</div>
+      </div>
+    </div>
+
+    <div class="chama-cta" data-reveal>
+      <h3>Vamos avaliar o BESS na sua empresa?</h3>
+      <a href="mailto:matheus.ribeiro@ludfor.com.br" class="btn"><span>Solicite um estudo</span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M15 5H7M15 5v8"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M15 5H7M15 5v8"/></svg></i></a>
     </div>
   </div>
 </section>
@@ -372,7 +913,7 @@
   <div class="wrap">
     <div class="lp-cont">
       <div>
-        <h2 class="lines"><span>Fale com a</span><span>nossa equipe</span></h2>
+        <h2 class="t-sec lines"><span>Fale com a</span><span>nossa equipe</span></h2>
         <div data-reveal><p class="lp-lead">Conte o seu desafio. Construímos e preservamos parcerias de sucesso e de longo prazo com todos os nossos clientes.</p></div>
       </div>
       <form class="lp-form" id="lpForm" novalidate data-reveal>
@@ -407,6 +948,182 @@
   };
   let ult = -2, atual = -2;
   Ludfor.onScroll(() => { const v = Math.round(scrollY / 40); if (v !== ult) { ult = v; marca(); } });
+})();
+</script>
+<script>
+/* Linha da mesa: animação de entrada (uma vez). Começa em "Compra e venda", percorre a primeira
+   fileira até "Gestão de riscos", desce por um meio-círculo perfeito por fora dos cartões, à direita,
+   até "Análise de contrapartes" e volta pela segunda fileira até "Otimização". Cada serviço acende quando a linha chega. */
+(() => {
+  const grade = document.getElementById('geGrade'); if (!grade) return;
+  const nos = [...grade.querySelectorAll('.co-no')];
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'co-svg'); svg.setAttribute('aria-hidden', 'true');
+  const linha = document.createElementNS(NS, 'path'); svg.appendChild(linha); grade.prepend(svg);
+  let marcos = [], TOTAL = 0, feito = false;
+  const centro = n => { const g = grade.getBoundingClientRect(), r = n.querySelector('.co-selo').getBoundingClientRect();
+    return { x: r.left + r.width / 2 - g.left, y: r.top + r.height / 2 - g.top }; };
+  const monta = () => {
+    const cs = nos.map(centro), filas = [];
+    cs.forEach((c, i) => { const f = filas.find(f => Math.abs(f.y - c.y) < 4); f ? f.i.push(i) : filas.push({ y: c.y, i: [i] }); });
+    marcos = []; let d = '', L = 0, atual = null;
+    const passa = (i, comp) => { L += comp; marcos.push({ i, L }); };
+    if (filas.every(f => f.i.length === 1)) {            /* uma coluna: desce reto */
+      cs.forEach((c, i) => { if (!i) { d = `M${c.x} ${c.y}`; passa(i, 0); } else { d += `V${c.y}`; passa(i, c.y - cs[i - 1].y); } });
+    } else {
+      /* serpentina: 1ª fileira da esquerda para a direita, 2ª da direita para a esquerda... */
+      const W = grade.clientWidth;
+      filas.forEach((f, r) => {
+        const ordem = r % 2 === 0 ? f.i : [...f.i].reverse();
+        ordem.forEach((i, k) => {
+          const c = cs[i];
+          if (!atual) { d = `M${c.x} ${c.y}`; passa(i, 0); }
+          else if (k === 0 && filas.length === 2) {        /* troca de fileira: sai até a borda dos cartões e faz um meio-círculo perfeito por fora, à direita */
+            const raio = (c.y - atual.y) / 2;
+            d += `H${W}A${raio} ${raio} 0 0 1 ${W} ${c.y}H${c.x}`;
+            passa(i, (W - atual.x) + Math.PI * raio + (W - c.x));
+          }
+          else if (k === 0) { d += `M${c.x} ${c.y}`; passa(i, 0); }  /* tablet: sem curva, para não passar sobre os textos */ else { d += `H${c.x}`; passa(i, Math.abs(c.x - atual.x)); }
+          atual = c;
+        });
+      });
+    }
+    linha.setAttribute('d', d); TOTAL = L || 1;
+    linha.style.strokeDasharray = TOTAL;
+    linha.style.strokeDashoffset = feito ? 0 : TOTAL;
+    if (feito) nos.forEach(n => n.classList.add('on'));
+  };
+  const roda = () => {
+    const vel = 1.5, t0 = performance.now();         /* px por ms (mais rápido) */
+    const quadro = agora => {
+      const dist = Math.min(TOTAL, (agora - t0) * vel);
+      linha.style.strokeDashoffset = TOTAL - dist;
+      marcos.forEach(m => { if (dist >= m.L - .5) nos[m.i].classList.add('on'); });
+      if (dist < TOTAL) requestAnimationFrame(quadro);
+    };
+    requestAnimationFrame(quadro);
+  };
+  monta();
+  new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return; io.disconnect(); feito = true;
+    if (reduz) monta(); else roda();
+  }, { threshold: .25 }).observe(grade);
+  addEventListener('resize', monta);
+})();
+</script>
+<script>
+/* Linha da mesa: animação de entrada (uma vez). Começa em "Compra e venda", percorre a primeira
+   fileira até "Gestão de riscos", desce por um meio-círculo perfeito por fora dos cartões, à direita,
+   até "Análise de contrapartes" e volta pela segunda fileira até "Otimização". Cada serviço acende quando a linha chega. */
+(() => {
+  const grade = document.getElementById('coGrade'); if (!grade) return;
+  const nos = [...grade.querySelectorAll('.co-no')];
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'co-svg'); svg.setAttribute('aria-hidden', 'true');
+  const linha = document.createElementNS(NS, 'path'); svg.appendChild(linha); grade.prepend(svg);
+  let marcos = [], TOTAL = 0, feito = false;
+  const centro = n => { const g = grade.getBoundingClientRect(), r = n.querySelector('.co-selo').getBoundingClientRect();
+    return { x: r.left + r.width / 2 - g.left, y: r.top + r.height / 2 - g.top }; };
+  const monta = () => {
+    const cs = nos.map(centro), filas = [];
+    cs.forEach((c, i) => { const f = filas.find(f => Math.abs(f.y - c.y) < 4); f ? f.i.push(i) : filas.push({ y: c.y, i: [i] }); });
+    marcos = []; let d = '', L = 0, atual = null;
+    const passa = (i, comp) => { L += comp; marcos.push({ i, L }); };
+    if (filas.every(f => f.i.length === 1)) {            /* uma coluna: desce reto */
+      cs.forEach((c, i) => { if (!i) { d = `M${c.x} ${c.y}`; passa(i, 0); } else { d += `V${c.y}`; passa(i, c.y - cs[i - 1].y); } });
+    } else {
+      /* serpentina: 1ª fileira da esquerda para a direita, 2ª da direita para a esquerda... */
+      const W = grade.clientWidth;
+      filas.forEach((f, r) => {
+        const ordem = r % 2 === 0 ? f.i : [...f.i].reverse();
+        ordem.forEach((i, k) => {
+          const c = cs[i];
+          if (!atual) { d = `M${c.x} ${c.y}`; passa(i, 0); }
+          else if (k === 0 && filas.length === 2) {        /* troca de fileira: sai até a borda dos cartões e faz um meio-círculo perfeito por fora, à direita */
+            const raio = (c.y - atual.y) / 2;
+            d += `H${W}A${raio} ${raio} 0 0 1 ${W} ${c.y}H${c.x}`;
+            passa(i, (W - atual.x) + Math.PI * raio + (W - c.x));
+          }
+          else if (k === 0) { d += `M${c.x} ${c.y}`; passa(i, 0); }  /* tablet: sem curva, para não passar sobre os textos */ else { d += `H${c.x}`; passa(i, Math.abs(c.x - atual.x)); }
+          atual = c;
+        });
+      });
+    }
+    linha.setAttribute('d', d); TOTAL = L || 1;
+    linha.style.strokeDasharray = TOTAL;
+    linha.style.strokeDashoffset = feito ? 0 : TOTAL;
+    if (feito) nos.forEach(n => n.classList.add('on'));
+  };
+  const roda = () => {
+    const vel = 1.5, t0 = performance.now();         /* px por ms (mais rápido) */
+    const quadro = agora => {
+      const dist = Math.min(TOTAL, (agora - t0) * vel);
+      linha.style.strokeDashoffset = TOTAL - dist;
+      marcos.forEach(m => { if (dist >= m.L - .5) nos[m.i].classList.add('on'); });
+      if (dist < TOTAL) requestAnimationFrame(quadro);
+    };
+    requestAnimationFrame(quadro);
+  };
+  monta();
+  new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return; io.disconnect(); feito = true;
+    if (reduz) monta(); else roda();
+  }, { threshold: .25 }).observe(grade);
+  addEventListener('resize', monta);
+})();
+</script>
+<script>
+/* Load shifting: a bateria enche de madrugada, completa com o sol durante o dia
+   e esvazia no horário de ponta. Clicar numa etapa leva direto a ela. */
+(() => {
+  const box = document.getElementById('carga'); if (!box) return;
+  const FASES = [
+    { de: 10, ate: 85, t: 5000, estado: 'Carregando fora da ponta', fonte: 'lua', fonteTx: 'Rede', fioA: true, fioB: false, emp: false },
+    { de: 85, ate: 100, t: 4000, estado: 'Em espera · com solar, completa a carga', fonte: 'sun', fonteTx: 'Usina solar, se houver', fioA: true, fioB: false, emp: false },
+    { de: 100, ate: 10, t: 5000, estado: 'Abastecendo a empresa', fonte: 'torre', fonteTx: 'Rede', fioA: false, fioB: true, emp: true }
+  ];
+  const nivel = document.getElementById('cgNivel'), pct = document.getElementById('cgPct'), est = document.getElementById('cgEstado');
+  const fonte = document.getElementById('cgFonte'), fonteTx = document.getElementById('cgFonteTx'), emp = document.getElementById('cgEmpresa');
+  const fioA = document.getElementById('cgFioA'), fioB = document.getElementById('cgFioB');
+  const botoes = [...document.querySelectorAll('#cgPassos button')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let f = 0, t0 = 0, gasto = 0, rodando = false, visivel = false;
+  const pinta = v => { nivel.style.setProperty('--n', v + '%'); pct.textContent = Math.round(v) + '%'; };
+  const entra = i => {
+    f = i; gasto = 0; t0 = performance.now();
+    const F = FASES[f];
+    box.dataset.f = f;
+    est.textContent = F.estado; fonteTx.textContent = F.fonteTx;
+    fonte.querySelectorAll('svg').forEach(s => s.classList.toggle('on', s.classList.contains(F.fonte)));
+    fonte.classList.toggle('ativo', F.fioA); fonte.classList.toggle('apagado', !F.fioA);
+    emp.classList.toggle('ativo', F.emp);
+    fioA.classList.toggle('on', F.fioA); fioB.classList.toggle('on', F.fioB);
+    botoes.forEach((b, k) => {
+      b.classList.remove('on'); b.style.setProperty('--t', FASES[k].t + 'ms');
+      b.setAttribute('aria-current', k === f ? 'step' : 'false');
+    });
+    void botoes[f].offsetWidth; botoes[f].classList.add('on');
+    if (reduce) pinta(F.ate);
+  };
+  const quadro = agora => {
+    if (rodando && !reduce) {
+      const F = FASES[f], p = Math.min(1, (gasto + agora - t0) / F.t);
+      pinta(F.de + (F.ate - F.de) * (p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2));
+      if (p >= 1) entra((f + 1) % FASES.length);
+    }
+    requestAnimationFrame(quadro);
+  };
+  const atualiza = () => {
+    const deve = visivel && !reduce;
+    if (deve && !rodando) t0 = performance.now();
+    if (!deve && rodando) gasto += performance.now() - t0;
+    rodando = deve; box.classList.toggle('parado', !deve);
+  };
+  botoes.forEach((b, k) => b.addEventListener('click', () => { entra(k); pinta(FASES[k].de); atualiza(); }));
+  new IntersectionObserver(([e]) => { visivel = e.isIntersecting; atualiza(); }, { threshold: .35 }).observe(box);
+  entra(0); pinta(FASES[0].de); requestAnimationFrame(quadro);
 })();
 </script>
 </body>

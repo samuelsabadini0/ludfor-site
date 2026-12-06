@@ -54,10 +54,10 @@
             <label>WhatsApp<input name="whats" type="tel" required autocomplete="tel"></label>
           </div>
           <div class="duo">
-            <label>Estado<select name="uf" required><option value="">Selecione</option><option>Goiás</option><option>Minas Gerais</option><option>Paraná</option><option>Rio Grande do Sul</option><option>Santa Catarina</option><option>São Paulo</option></select></label>
-            <label>Distribuidora<select name="dist" required><option value="">Selecione</option><option>CELESC</option><option>CEMIG</option><option>COPEL</option><option>CPFL Paulista</option><option>Elektro</option><option>Equatorial CEEE</option><option>Equatorial Goiás</option><option>RGE</option></select></label>
+            <label>Estado<select name="uf" required><option value="">Selecione</option><option>Distrito Federal</option><option>Goiás</option><option>Minas Gerais</option><option>Paraná</option><option>Rio Grande do Sul</option><option>Santa Catarina</option><option>São Paulo</option></select></label>
+            <label>Distribuidora<select name="dist" required><option value="">Selecione</option><option>CELESC</option><option>CEMIG</option><option>COPEL</option><option>CPFL Paulista</option><option>Elektro</option><option>Equatorial CEEE</option><option>Equatorial Goiás</option><option>Neoenergia DF</option><option>RGE</option></select></label>
           </div>
-          <label>Quanto você gasta com energia elétrica por mês?<select name="gasto" required><option value="">Selecione</option><option>Mais de R$ 400</option><option>De R$ 500 a R$ 15.000</option><option>Mais de R$ 15.000</option></select></label>
+          <label>Quanto você gasta com energia elétrica por mês?<select name="gasto" required><option value="">Selecione</option><option>De R$ 300 a R$ 15.000</option><option>Mais de R$ 15.000</option></select></label>
           <label>Como você gostaria de simular?<select name="como" required><option value="">Selecione</option><option>Pelo WhatsApp</option><option>Por e-mail</option><option>Por telefone</option></select></label>
           <button class="btn"><span>Simular economia</span><i></i></button>
           <div class="ok" role="status">Com a sua distribuidora, a economia pode chegar a<b>até 0% na conta</b></div>
@@ -67,34 +67,18 @@
     </div>
   </header>
 
-  <section class="sec"><div class="wrap">
-    <div class="head">
-      <div><h2 class="lines h2-longo"><span>Energia renovável por meio da</span><span>Geração Distribuída, com a segurança</span><span>e a experiência do Grupo Ludfor</span></h2></div>
-    </div>
-    <div class="modos" data-reveal>
-      <article class="modo a">
-        <div><i class="bolha forte" data-ic="budget"></i><h3>Mercado Livre de Energia para Baixa Tensão</h3>
-          <p>Economize até 30% com contratos personalizados, fechados diretamente com os geradores, sem burocracia.</p></div>
-        <ul><li><b>Preço fixo:</b> valor definido desde a contratação, sem risco de oscilações do mercado</li><li><b>Desconto garantido:</b> percentual de economia definido com antecedência</li><li>Isenção de bandeiras tarifárias</li></ul>
-      </article>
-      <article class="modo b">
-        <div><i class="bolha" data-ic="solar-panel"></i><h3>Geração Distribuída</h3>
-          <p>Tenha acesso direto à energia limpa gerada por usinas solares e centrais geradoras hidrelétricas (CGHs), sem a necessidade de investir em sistemas. Nós injetamos créditos na rede elétrica e esses créditos chegam até você.</p></div>
-        <ul><li>Economia de até 25% na conta de luz</li><li>Não precisa de investimentos</li><li>Sem custos adicionais ou manutenções</li></ul>
-      </article>
-    </div>
-  </div></section>
-
   <section class="sec nums dark"><div class="wrap">
     <div class="head"><div><h2 class="lines"><span>Simplifica</span><span>em números</span></h2></div></div>
     <div class="hl">
-    <div class="grade" data-reveal>
-      <div class="n"><i class="bolha forte mini" data-ic="location"></i><div><strong data-count="7">7</strong><span>escritórios pelo Brasil</span></div></div>
-      <div class="n"><i class="bolha forte mini" data-ic="group"></i><div><strong data-count="60" data-pre="+">+60</strong><span>especialistas em energia</span></div></div>
-      <div class="n"><i class="bolha forte mini" data-ic="solar-panel-1"></i><div><strong data-count="220" data-pre="+">+220</strong><span>usinas de Geração Distribuída sob gestão</span></div></div>
-      <div class="n"><i class="bolha forte mini" data-ic="energy"></i><div><strong data-count="18" data-pre="+" data-suf=" mil">+18 mil</strong><span>MWh de energia sob gestão</span></div></div>
-      <div class="n"><i class="bolha forte mini" data-ic="green-energy"></i><div><strong data-count="7" data-pre="+" data-suf=" mil">+7 mil</strong><span>unidades consumidoras sob gestão</span></div></div>
-      <div class="n"><i class="bolha forte mini" data-ic="budget"></i><div><strong data-count="9.6" data-dec="1" data-pre="R$ " data-suf=" mi">R$ 9,6 mi</strong><span>de economia acumulada dos clientes em 2026</span></div></div>
+    <!-- números: dois cards largos (destaques) e quatro menores; a barra de baixo se preenche quando a seção aparece -->
+    <div class="grade" id="numGrade" data-reveal>
+      <div class="n largo destaque"><i class="bolha forte mini" data-ic="budget"></i><div><strong data-count="9.6" data-dec="1" data-pre="R$ " data-suf=" mi">R$ 9,6 mi</strong><span>de economia acumulada dos clientes em 2026</span></div><i class="barra" aria-hidden="true"></i></div>
+      <div class="n"><i class="bolha forte mini" data-ic="location"></i><div><strong data-count="7">7</strong><span>escritórios pelo Brasil</span></div><i class="barra" aria-hidden="true"></i></div>
+      <div class="n"><i class="bolha forte mini" data-ic="group"></i><div><strong data-count="60" data-pre="+">+60</strong><span>especialistas em energia</span></div><i class="barra" aria-hidden="true"></i></div>
+      <div class="n"><i class="bolha forte mini" data-ic="solar-panel-1"></i><div><strong data-count="220" data-pre="+">+220</strong><span>usinas de Geração Distribuída sob gestão</span></div><i class="barra" aria-hidden="true"></i></div>
+      <div class="n"><i class="bolha forte mini" data-ic="battery"></i><div><strong data-count="18" data-pre="+" data-suf=" mil">+18 mil</strong><span>MWh de energia sob gestão</span></div><i class="barra" aria-hidden="true"></i></div>
+      <div class="n"><i class="bolha forte mini" data-ic="green-energy"></i><div><strong data-count="7" data-pre="+" data-suf=" mil">+7 mil</strong><span>unidades consumidoras sob gestão</span></div><i class="barra" aria-hidden="true"></i></div>
+      <a class="n convite" href="#simule" data-simular><i class="bolha mini" data-ic="budget"></i><div><b>Quer fazer parte desses números?</b><span>Faça sua simulação gratuita</span></div><i class="seta" aria-hidden="true">↗</i></a>
     </div>
     <div class="esc-lado">
       <div class="mapa-esc wipe" data-svg="assets/mapa-escritorios.svg"><img src="assets/mapa-escritorios.svg" alt="Mapa do Brasil com Rio Grande do Sul, Santa Catarina, Paraná, Goiás e Pernambuco em destaque"></div>
@@ -112,53 +96,58 @@
   </div></section>
 
   <section class="sec cob"><div class="wrap">
-    <div class="mapa wipe" data-svg="assets/mapa-cobertura.svg"><img src="assets/mapa-cobertura.svg" alt="Mapa do Brasil com Goiás, Minas Gerais, São Paulo, Paraná, Santa Catarina e Rio Grande do Sul em destaque"></div>
+    <div class="mapa wipe" data-svg="assets/mapa-cobertura.svg"><img src="assets/mapa-cobertura.svg" alt="Mapa do Brasil com Goiás, Distrito Federal, Minas Gerais, São Paulo, Paraná, Santa Catarina e Rio Grande do Sul em destaque"></div>
     <div data-reveal>
       <h2>Conheça as regiões que atendemos</h2>
-      <p>Goiás, Minas Gerais, São Paulo, Paraná, Santa Catarina e Rio Grande do Sul. Você continua recebendo energia por meio da distribuidora que já atende a sua região.</p>
-      <div class="dist"><h4>Distribuidoras atendidas</h4><div class="dist-grade"><div><img src="assets/dist-cemig.png" alt="Cemig"></div><div><img src="assets/dist-ceee.png" alt="CEEE"></div><div><img src="assets/dist-equatorial.png" alt="Equatorial"></div><div><img src="assets/dist-cpfl.png" alt="CPFL Paulista"></div><div><img src="assets/dist-rge.png" alt="RGE"></div><div><img src="assets/dist-copel.png" alt="Copel"></div><div><img src="assets/dist-celesc.png" alt="Celesc"></div><div><img src="assets/dist-elektro.png" alt="Elektro"></div></div></div>
+      <p>Goiás, Distrito Federal, Minas Gerais, São Paulo, Paraná, Santa Catarina e Rio Grande do Sul. Você continua recebendo energia por meio da distribuidora que já atende a sua região.</p>
+      <div class="dist"><h4>Distribuidoras atendidas</h4><div class="dist-grade"><div><img src="assets/dist-cemig.svg" alt="Cemig"></div><div><img src="assets/dist-ceee.svg" alt="CEEE Equatorial"></div><div><img src="assets/dist-equatorial.svg" alt="Equatorial Goiás"></div><div><img src="assets/dist-cpfl.svg" alt="CPFL Paulista"></div><div><img src="assets/dist-rge.svg" alt="RGE"></div><div><img src="assets/dist-copel.svg" alt="Copel"></div><div><img src="assets/dist-celesc.svg" alt="Celesc"></div><div><img src="assets/dist-elektro.svg" alt="Elektro"></div><div><img src="assets/dist-neoenergia.svg" alt="Neoenergia DF"></div></div></div>
     </div>
   </div></section>
 
-  <section class="sec dep branco"><div class="wrap">
-    <div class="head"><div><h2 class="lines"><span>Quem experimenta,</span><span>recomenda.</span></h2></div></div>
-    <div class="slider" data-reveal>
-      <div class="item"><div class="ph"><em>Vídeo</em><b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:1.3em;height:1.3em;display:block"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></b></div><div class="t"><div class="q">Vídeo explicativo: como a sua conta de luz fica menor com a Simplifica.</div><div><b class="n">Simplifica Energia</b><small>Vídeo a receber</small></div></div></div>
-      <div class="item"><div class="ph"><em>Vídeo</em><b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:1.3em;height:1.3em;display:block"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></b></div><div class="t"><div class="q">O depoimento real do cliente entra aqui.</div><div><b class="n">Nome do cliente</b><small>Empresa ou cidade</small></div></div></div>
-      <div class="item"><div class="ph"><em>Vídeo</em><b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:1.3em;height:1.3em;display:block"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></b></div><div class="t"><div class="q">O depoimento real do cliente entra aqui.</div><div><b class="n">Nome do cliente</b><small>Empresa ou cidade</small></div></div></div>
-    </div>
-    <div class="ctrl"><div class="prog"><i></i></div><div class="arrows"><button data-d="-1" aria-label="Anterior">←</button><button data-d="1" aria-label="Próximo">→</button></div></div>
-  </div></section>
-
-  <section class="sec"><div class="wrap">
-    <div class="head"><div><h2 class="lines"><span>É mais simples</span><span>do que parece.</span></h2></div></div>
-    <div class="etapas" data-reveal>
-      <div class="e"><div class="topo-e"><i class="bolha" data-ic="open"></i><div class="n">01</div></div><h3>Você envia sua conta de luz</h3><p>Analisamos seu consumo e verificamos o potencial de economia.</p></div>
-      <div class="e"><div class="topo-e"><i class="bolha" data-ic="budget"></i><div class="n">02</div></div><h3>Você recebe sua simulação</h3><p>Mostramos quanto você pode economizar.</p></div>
-      <div class="e"><div class="topo-e"><i class="bolha" data-ic="completed-task"></i><div class="n">03</div></div><h3>Você contrata de forma digital</h3><p>Sem placas, obras ou mudanças na sua instalação.</p></div>
-      <div class="e"><div class="topo-e"><i class="bolha" data-ic="energy"></i><div class="n">04</div></div><h3>Você continua recebendo energia normalmente</h3><p>A distribuidora continua levando energia até você.</p></div>
+  <section class="sec passos-sec"><div class="wrap">
+    <div class="head"><div><h2 class="lines"><span>É mais simples</span><span>do que parece.</span></h2></div><div data-reveal><p class="passos-tag"><b>4 passos</b> e a sua conta de luz já fica menor.</p></div></div>
+    <!-- 4 passos: a linha liga os números e o destaque passa de um passo para o outro -->
+    <div class="passos" data-reveal>
+      <div class="passos-trilho" aria-hidden="true"><i></i></div>
+      <div class="passo"><span class="num"><b>1</b></span><div class="passo-c"><i class="bolha mini" data-ic="open"></i><h3>Você envia sua conta de luz</h3><p>Analisamos seu consumo e verificamos o potencial de economia.</p></div></div>
+      <div class="passo"><span class="num"><b>2</b></span><div class="passo-c"><i class="bolha mini" data-ic="budget"></i><h3>Você recebe sua simulação</h3><p>Mostramos quanto você pode economizar.</p></div></div>
+      <div class="passo"><span class="num"><b>3</b></span><div class="passo-c"><i class="bolha mini" data-ic="completed-task"></i><h3>Você contrata de forma digital</h3><p>Sem placas, obras ou mudanças na sua instalação.</p></div></div>
+      <div class="passo"><span class="num"><b>4</b></span><div class="passo-c"><i class="bolha mini" data-ic="energy"></i><h3>Você continua recebendo energia normalmente</h3><p>A distribuidora continua levando energia até você.</p></div></div>
     </div>
   </div></section>
 
   <section class="sec sem branco"><div class="wrap">
-    <div class="foto ph-foto wipe"><span>Foto a receber</span><small>Pessoa feliz com a fatura de energia na mão</small></div>
+    <div class="foto wipe" role="img" aria-label="Homem comemorando ao ver a fatura de energia mais barata" style="background-image:url(assets/sem-obras.webp);background-position:55% 40%"></div>
     <div data-reveal>
       <h2><span>Sem obras.</span><span>Sem placas solares.</span><span>Sem investimento.</span></h2>
       <p class="t">A energia continua chegando normalmente. A diferença está na forma como os créditos de energia renovável são utilizados para gerar economia na sua conta.</p>
       <a class="btn" href="#simule" data-simular><span>Fazer simulação gratuita</span><i></i></a>
     </div>
   </div></section>
-  <section class="sec dark"><div class="wrap">
+
+  <section class="sec dark porque"><div class="wrap">
     <div class="head">
       <div><h2 class="lines"><span>Veja por que escolher</span><span>a Simplifica Energia</span></h2></div>
       <div data-reveal><p>Sua casa ou empresa com energia limpa e renovável, gerada em usinas próprias ou parceiras.</p></div>
     </div>
-    <div class="etapas" data-reveal>
-      <div class="e"><div class="topo-e"><i class="bolha" data-ic="reliability"></i><div class="n">01</div></div><h3>Contratação simples e rápida</h3><p>Você contrata energia para sua casa ou empresa de forma fácil e rápida.</p></div>
-      <div class="e"><div class="topo-e"><i class="bolha" data-ic="wind-energy"></i><div class="n">02</div></div><h3>Muito mais transparência</h3><p>Você acompanha o seu consumo de energia através de relatórios mensais.</p></div>
-      <div class="e"><div class="topo-e"><i class="bolha" data-ic="customize"></i><div class="n">03</div></div><h3>Economia garantida na fatura</h3><p>Reduza seus custos com energia, economizando todos os meses.</p></div>
-      <div class="e"><div class="topo-e"><i class="bolha" data-ic="green-power"></i><div class="n">04</div></div><h3>Acesse a energia 100% renovável</h3><p>Ajudamos você na transição para energia limpa, preservando o meio ambiente.</p></div>
+    <div class="etapas sem-num" data-reveal>
+      <div class="e"><div class="topo-e"><i class="bolha" data-ic="reliability"></i></div><h3>Contratação simples e rápida</h3><p>Você contrata energia para sua casa ou empresa de forma fácil e rápida.</p></div>
+      <div class="e"><div class="topo-e"><i class="bolha" data-ic="wind-energy"></i></div><h3>Muito mais transparência</h3><p>Você acompanha o seu consumo de energia através de relatórios mensais.</p></div>
+      <div class="e"><div class="topo-e"><i class="bolha" data-ic="customize"></i></div><h3>Economia garantida na fatura</h3><p>Reduza seus custos com energia, economizando todos os meses.</p></div>
+      <div class="e"><div class="topo-e"><i class="bolha" data-ic="green-power"></i></div><h3>Acesse a energia 100% renovável</h3><p>Ajudamos você na transição para energia limpa, preservando o meio ambiente.</p></div>
     </div>
+  </div></section>
+
+  <section class="sec dep escuro"><div class="wrap">
+    <div class="head"><div><h2 class="lines"><span>Quem experimenta,</span><span>recomenda.</span></h2></div></div>
+    <!-- cada depoimento: foto/vídeo, frase (trechos em <b> ficam em negrito), nome, cargo e logo do cliente (.marca: trocar o texto por <img>) -->
+    <div class="slider" data-reveal>
+      <article class="item"><span class="ph"></span><div class="t"><q>Vídeo explicativo: como a sua conta de luz fica menor com a <b>Simplifica</b>.</q><div><b class="n">Simplifica Energia</b><small>Vídeo a receber</small><span class="marca vazia">logo do cliente</span></div></div></article>
+      <article class="item"><span class="ph"></span><div class="t"><q>O depoimento real do cliente entra aqui.</q><div><b class="n">Nome do cliente</b><small>Empresa ou cidade</small><span class="marca vazia">logo do cliente</span></div></div></article>
+      <article class="item"><span class="ph"></span><div class="t"><q>O depoimento real do cliente entra aqui.</q><div><b class="n">Nome do cliente</b><small>Empresa ou cidade</small><span class="marca vazia">logo do cliente</span></div></div></article>
+      <article class="item"><span class="ph"></span><div class="t"><q>O depoimento real do cliente entra aqui.</q><div><b class="n">Nome do cliente</b><small>Empresa ou cidade</small><span class="marca vazia">logo do cliente</span></div></div></article>
+    </div>
+    <div class="ctrl"><div class="prog"><i></i></div><div class="arrows"><button data-d="-1" aria-label="Anterior">←</button><button data-d="1" aria-label="Próximo">→</button></div></div>
   </div></section>
 
   <section class="sec"><div class="wrap">
@@ -179,17 +168,36 @@
     </div>
   </div></section>
 
-  <section class="sec faq branco"><div class="wrap">
-    <div class="head"><div><h2 class="lines"><span>Perguntas frequentes</span></h2></div></div>
-    <div class="lista" data-reveal>
-      <div>
+  <section class="sec"><div class="wrap">
+    <div class="head">
+      <div><h2 class="lines h2-longo"><span>Energia renovável por meio da</span><span>Geração Distribuída, com a segurança</span><span>e a experiência do Grupo Ludfor</span></h2></div>
+    </div>
+    <div class="modos" data-reveal>
+      <!-- caixa do Grupo Ludfor (antes: Mercado Livre para Baixa Tensão) -->
+      <article class="modo a grupo">
+        <div><i class="bolha branca"><img class="simbolo" src="assets/ludfor-simbolo.svg" alt=""></i><h3>A força de um <b>grupo sólido</b> por trás da sua economia.</h3>
+          <p>A <b>Simplifica Energia</b> é uma unidade de negócios do <b>Grupo Ludfor</b>, um dos grupos mais experientes e estruturados do setor elétrico brasileiro, com mais de 30 anos de atuação.</p>
+          <p>Atuamos com profundo conhecimento técnico, segurança regulatória e capacidade operacional para entregar soluções reais de redução de custos em energia, sempre com foco em simplicidade, transparência e resultado para o cliente.</p></div>
+        <div><a class="btn" href="../index.html"><span>Conheça a Ludfor</span><i></i></a></div>
+      </article>
+      <article class="modo b">
+        <div><i class="bolha" data-ic="solar-panel"></i><h3>Geração Distribuída</h3>
+          <p>Tenha acesso direto à energia limpa gerada por usinas solares e centrais geradoras hidrelétricas (CGHs), sem a necessidade de investir em sistemas. Nós injetamos créditos na rede elétrica e esses créditos chegam até você.</p></div>
+        <ul><li>Economia de até 25% na conta de luz</li><li>Não precisa de investimentos</li><li>Sem custos adicionais ou manutenções</li></ul>
+      </article>
+    </div>
+  </div></section>
+
+  <!-- final do Cliente: perguntas frequentes à esquerda e 4 caixas à direita, com a mesma altura -->
+  <section class="sec fim"><div class="wrap fim-grade">
+    <div class="faq faq-box" data-reveal>
+      <div class="faq-cab"><h2>Perguntas<br>frequentes</h2></div>
+      <div class="lista">
         <details open><summary>O que é a Simplifica Energia e como ela funciona?<i></i></summary><p>A Simplifica Energia facilita o acesso à energia renovável mais barata, sem a necessidade de instalar painéis solares ou investir em equipamentos caros. Conectamos usinas e clientes de uma forma fácil e transparente. Injetamos energia limpa na rede elétrica para os nossos clientes, que recebem um desconto de até 25% na conta de energia mensal.</p></details>
         <details><summary>Preciso instalar painéis solares ou outro equipamento?<i></i></summary><p>Não! Você não precisa instalar painéis solares ou fazer qualquer investimento em infraestrutura. Nós cuidamos de toda a operação e garantimos que você receba os créditos de energia renovável diretamente na sua conta de luz.</p></details>
-        <details><summary>Quem pode se beneficiar?<i></i></summary><p>A Simplifica Energia é ideal para sua casa ou empresa que tenha um consumo de energia mensal a partir de R$ 500. Atendemos tanto residências quanto empresas.</p></details>
+        <details><summary>Quem pode se beneficiar?<i></i></summary><p>A Simplifica Energia é ideal para sua casa ou empresa que tenha um consumo de energia mensal a partir de R$ 300. Atendemos tanto residências quanto empresas.</p></details>
         <details><summary>Como funciona o desconto na conta de energia?<i></i></summary><p>Ao se tornar cliente, você recebe créditos de energia provenientes de fontes renováveis. Esses créditos são aplicados diretamente na sua conta de energia, resultando em um desconto de até 25%, sem a necessidade de qualquer investimento em infraestrutura ou equipamentos.</p></details>
         <details><summary>Como é feita a cobrança?<i></i></summary><p>Após o início do fornecimento de energia, você receberá tanto o boleto da Simplifica quanto o da distribuidora no e-mail cadastrado. É necessário pagar ambos, mas a soma desses valores continuará sendo menor do que a conta que você pagava antes.</p></details>
-      </div>
-      <div>
         <details><summary>A energia é realmente renovável?<i></i></summary><p>Sim, toda a energia que fornecemos é proveniente de fontes renováveis. Nosso compromisso é garantir que você tenha acesso à energia limpa e sustentável, contribuindo para um futuro mais verde e econômico.</p></details>
         <details><summary>É possível cancelar o serviço a qualquer momento?<i></i></summary><p>Sim, o cancelamento do serviço pode ser feito a qualquer momento, sem multas ou penalidades. Basta nos avisar com antecedência, e cuidaremos de todos os procedimentos para encerrar o contrato.</p></details>
         <details><summary>Como acompanho os descontos na minha conta?<i></i></summary><p>Você pode acompanhar os descontos aplicados diretamente na sua fatura de energia. Além disso, você receberá um relatório com todas as informações bem transparentes.</p></details>
@@ -197,28 +205,35 @@
         <details><summary>Como é feita a adesão?<i></i></summary><p>A adesão é simples e rápida. Basta entrar em contato conosco, e faremos uma análise do seu consumo de energia. Se você se enquadrar nos requisitos, a partir daí já começa a usufruir dos descontos na sua conta de energia.</p></details>
       </div>
     </div>
-  </div></section>
-
-  <section class="trio-sec"><div class="wrap trio" data-reveal>
-    <div class="bloco c">
-      <div><i class="bolha" data-ic="quality"></i><h3>Clube de benefícios</h3><p>Vantagens para quem já é cliente Simplifica.</p></div>
-      <small>Conteúdo a receber</small>
-    </div>
-    <div class="bloco b">
-      <div><i class="bolha" data-ic="chat"></i><h3>Podcast e blog</h3><p>Conteúdo sobre o mercado de energia no Blog da Energia, do Grupo Ludfor.</p></div>
-      <div class="lks"><a href="../blog.html">Ir para o Blog da Energia <span>→</span></a></div>
-    </div>
-    <div class="bloco a">
-      <div><i class="bolha forte" data-ic="customer-service"></i><h3>Já é cliente?</h3><p>Resolva por aqui o que você precisa.</p></div>
-      <div class="lks">
-        <a href="https://cliente.simplificaenergia.com.br/">Segunda via <span>→</span></a>
-        <a href="https://cliente.simplificaenergia.com.br/">Problema de login e senha <span>→</span></a>
-        <a href="https://wa.me/5547992893150">Falar com o atendimento <span>→</span></a>
+    <div class="fim-lado">
+      <!-- Clube de benefícios: trocar o href do botão pelo link do clube -->
+      <div class="bloco c clube" data-reveal>
+        <div class="bl-topo"><i class="bolha" data-ic="quality"></i><div><h3>Clube de benefícios</h3><p>Conectando empresas, ampliando oportunidades.</p></div></div>
+        <ul class="cats"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.5h3v4.2l1.4 2.6V21H5.6V9.3L7 6.7z"/><path d="M14 8h6l-.6 4.2a2.4 2.4 0 0 1-4.8 0zM17 14.6V20M15 20.5h4"/></svg><b>Bebidas</b></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5V9.8l3.4 1.2L9 8.5l5.8 4.3 4.7 1a2.5 2.5 0 0 1 2 2.4V18H3z"/><path d="M3 18h18.5M10 12l1.4-1.2M12.2 13.6l1.4-1.2"/></svg><b>Calçados</b></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12l-2.2 4H8.2z"/><path d="M9 7.5V18l3 3 3-3V7.5M9 11l6-2M9 14.5l6-2"/></svg><b>Metalúrgicas</b></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5h16v6H4zM6 16.5V20M18 16.5V20M4 13.5h16M10 4h4l1 6.5H9z"/></svg><b>Móveis</b></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/></svg><b>Serviços</b></li></ul>
+        <div class="bl-pe"><p>Uma rede de empresas parceiras com vantagens, descontos e cashback exclusivos para clientes Simplifica.</p><a class="mini-btn" href="#">Acessar o clube <i>↗</i></a></div>
+      </div>
+      <div class="bloco a2 cast-bl" data-reveal>
+        <img class="ludcast" src="../assets/ludcast-logo.svg" alt="LudCast, o podcast do Grupo Ludfor">
+        <p>Conversas com os especialistas do Grupo Ludfor sobre gestão, geração e mercado de energia. Episódios curtos e diretos, para você entender o setor e tomar decisões melhores sobre a sua energia.</p>
+        <a class="mini-btn" href="https://open.spotify.com/show/6CMw6QK5NfVB9ylUjSpipZ" target="_blank" rel="noopener">Ouvir no Spotify <i>↗</i></a>
+      </div>
+      <div class="bloco m blog-bl" data-reveal>
+        <div class="bl-topo"><i class="bolha" data-ic="chat"></i><h3>Blog da Energia</h3></div>
+        <p>Notícias, análises e tendências do mercado de energia, publicadas pelo Grupo Ludfor. Conteúdos para acompanhar as mudanças do setor e entender como elas afetam a sua conta.</p>
+        <a class="mini-btn" href="../blog.html">Ler o Blog da Energia <i>↗</i></a>
+      </div>
+      <div class="bloco a cliente-bl" data-reveal>
+        <div class="bl-topo"><i class="bolha forte" data-ic="customer-service"></i><div><h3>Já é cliente?</h3><p>Resolva por aqui o que você precisa.</p></div></div>
+        <ul class="cli-acoes">
+          <li><span>Segunda via</span><a class="mini-btn" href="https://cliente.simplificaenergia.com.br/">Acessar <i>↗</i></a></li>
+          <li><span>Problema de login e senha</span><a class="mini-btn" href="https://cliente.simplificaenergia.com.br/">Acessar <i>↗</i></a></li>
+          <li><span>Falar com o atendimento</span><a class="mini-btn" href="https://wa.me/5547992893150">Chamar <i>↗</i></a></li>
+        </ul>
       </div>
     </div>
   </div></section>
-</div>
 
+</div>
 <!-- =========================================================== PARCEIRO -->
 <div class="painel" role="tabpanel" data-nome="parceiro" data-titulo="Simplifica Energia — Parceiro e Indicador" hidden>
 
@@ -269,23 +284,31 @@
     </div>
   </div></section>
 
-  <section class="sec faq branco"><div class="wrap">
-    <div class="head"><div><h2 class="lines"><span>Perguntas frequentes</span></h2></div></div>
-    <div class="lista uma" data-reveal>
-      <details open><summary>Qual é o processo para receber a comissão por negócio fechado?<i></i></summary><p>Após fechar o negócio a comissão será calculada com base na média de consumo apurada através da fatura de energia. Os pagamentos são feitos no mês subsequente à assinatura do contrato.</p></details>
-      <details><summary>Existe algum custo para participar do Programa Parceria GD?<i></i></summary><p>Não, participar do Programa Parceria GD é totalmente gratuito. Você não precisa pagar nenhuma taxa para se inscrever ou para começar a indicar potenciais clientes.</p></details>
-      <details><summary>Há algum limite para o número de indicações que eu posso fazer?<i></i></summary><p>Não há limite para o número de indicações que você pode fazer. Quanto mais indicações, mais oportunidades você tem de ganhar comissões. Incentivamos você a usar sua rede de contatos ao máximo para maximizar seus ganhos.</p></details>
-      <details><summary>O que acontece se uma das minhas indicações não fechar contrato?<i></i></summary><p>Se uma indicação não fechar contrato, você não receberá a comissão correspondente. Contudo, você pode continuar fazendo novas indicações e aumentando suas chances de sucesso com o programa.</p></details>
-    </div>
-  </div></section>
-
-  <section class="sec dep"><div class="wrap">
+  <section class="sec dep escuro"><div class="wrap">
     <div class="head"><div><h2 class="lines"><span>Quem experimenta,</span><span>recomenda.</span></h2></div></div>
+    <!-- cada depoimento: foto/vídeo, frase (trechos em <b> ficam em negrito), nome, cargo e logo do cliente (.marca: trocar o texto por <img>) -->
     <div class="slider" data-reveal>
-      <div class="item branco"><div class="ph"><em>Vídeo</em><b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:1.3em;height:1.3em;display:block"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></b></div><div class="t"><div class="q">O depoimento real do parceiro entra aqui.</div><div><b class="n">Nome do parceiro</b><small>Empresa ou cidade</small></div></div></div>
-      <div class="item branco"><div class="ph"><em>Vídeo</em><b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:1.3em;height:1.3em;display:block"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></b></div><div class="t"><div class="q">O depoimento real do parceiro entra aqui.</div><div><b class="n">Nome do parceiro</b><small>Empresa ou cidade</small></div></div></div>
+      <article class="item"><span class="ph"></span><div class="t"><q>O depoimento real do parceiro entra aqui.</q><div><b class="n">Nome do parceiro</b><small>Empresa ou cidade</small><span class="marca vazia">logo do cliente</span></div></div></article>
+      <article class="item"><span class="ph"></span><div class="t"><q>O depoimento real do parceiro entra aqui.</q><div><b class="n">Nome do parceiro</b><small>Empresa ou cidade</small><span class="marca vazia">logo do cliente</span></div></div></article>
+      <article class="item"><span class="ph"></span><div class="t"><q>O depoimento real do parceiro entra aqui.</q><div><b class="n">Nome do parceiro</b><small>Empresa ou cidade</small><span class="marca vazia">logo do cliente</span></div></div></article>
+      <article class="item"><span class="ph"></span><div class="t"><q>O depoimento real do parceiro entra aqui.</q><div><b class="n">Nome do parceiro</b><small>Empresa ou cidade</small><span class="marca vazia">logo do cliente</span></div></div></article>
     </div>
     <div class="ctrl"><div class="prog"><i></i></div><div class="arrows"><button data-d="-1" aria-label="Anterior">←</button><button data-d="1" aria-label="Próximo">→</button></div></div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="faq faq-box faq-duas" data-reveal>
+      <div class="faq-cab"><h2>Perguntas frequentes</h2></div>
+      <div class="lista">
+      <div>
+        <details open><summary>Qual é o processo para receber a comissão por negócio fechado?<i></i></summary><p>Após fechar o negócio a comissão será calculada com base na média de consumo apurada através da fatura de energia. Os pagamentos são feitos no mês subsequente à assinatura do contrato.</p></details>
+        <details><summary>Existe algum custo para participar do Programa Parceria GD?<i></i></summary><p>Não, participar do Programa Parceria GD é totalmente gratuito. Você não precisa pagar nenhuma taxa para se inscrever ou para começar a indicar potenciais clientes.</p></details>
+      </div>
+      <div>
+        <details><summary>Há algum limite para o número de indicações que eu posso fazer?<i></i></summary><p>Não há limite para o número de indicações que você pode fazer. Quanto mais indicações, mais oportunidades você tem de ganhar comissões. Incentivamos você a usar sua rede de contatos ao máximo para maximizar seus ganhos.</p></details>
+        <details><summary>O que acontece se uma das minhas indicações não fechar contrato?<i></i></summary><p>Se uma indicação não fechar contrato, você não receberá a comissão correspondente. Contudo, você pode continuar fazendo novas indicações e aumentando suas chances de sucesso com o programa.</p></details>
+      </div>
+    </div>
   </div></section>
   <section class="cta-sec"><div class="wrap"><div class="cta" data-reveal>
     <h2>Quer transformar sua rede de contatos em oportunidade?</h2>
@@ -320,16 +343,17 @@
     </div>
   </div></section>
 
-  <section class="sec cob"><div class="wrap">
-    <div class="mapa wipe" data-svg="assets/mapa-cobertura.svg"><img src="assets/mapa-cobertura.svg" alt="Mapa do Brasil com Goiás, Minas Gerais, São Paulo, Paraná, Santa Catarina e Rio Grande do Sul em destaque"></div>
-    <div data-reveal>
-      <h2>Usinas, potência e clientes</h2>
-      <div class="numus">
-        <div><strong data-count="208">208</strong><span>usinas próprias e sob gestão</span></div>
-        <div><strong data-count="54.373" data-dec="3" data-suf=" MW">54,373 MW</strong><span>de potência instalada</span></div>
-        <div><strong data-count="6" data-suf=" mil">6 mil</strong><span>clientes de Geração Distribuída</span></div>
+  <section class="sec dark nums usimap"><div class="wrap">
+    <!-- mapa: os estados atendidos acendem um a um quando a seção aparece -->
+    <div class="mapa acende" data-svg="assets/mapa-cobertura.svg"><img src="assets/mapa-cobertura.svg" alt="Mapa do Brasil com Goiás, Distrito Federal, Minas Gerais, São Paulo, Paraná, Santa Catarina e Rio Grande do Sul em destaque"></div>
+    <div>
+      <h2 class="lines"><span>Usinas, potência</span><span>e clientes</span></h2>
+      <div class="grade" data-reveal>
+        <div class="n largo destaque"><i class="bolha forte mini" data-ic="solar-panel-1"></i><div><strong data-count="208">208</strong><span>usinas próprias e sob gestão</span></div><i class="barra" aria-hidden="true"></i></div>
+        <div class="n"><i class="bolha forte mini" data-ic="energy"></i><div><strong data-count="54.373" data-dec="3" data-suf=" MW">54,373 MW</strong><span>de potência instalada</span></div><i class="barra" aria-hidden="true"></i></div>
+        <div class="n"><i class="bolha forte mini" data-ic="group"></i><div><strong data-count="6" data-suf=" mil">6 mil</strong><span>clientes de Geração Distribuída</span></div><i class="barra" aria-hidden="true"></i></div>
       </div>
-      <div class="dist"><h4>Distribuidoras atendidas</h4><div class="dist-grade"><div><img src="assets/dist-cemig.png" alt="Cemig"></div><div><img src="assets/dist-ceee.png" alt="CEEE"></div><div><img src="assets/dist-equatorial.png" alt="Equatorial"></div><div><img src="assets/dist-cpfl.png" alt="CPFL Paulista"></div><div><img src="assets/dist-rge.png" alt="RGE"></div><div><img src="assets/dist-copel.png" alt="Copel"></div><div><img src="assets/dist-celesc.png" alt="Celesc"></div><div><img src="assets/dist-elektro.png" alt="Elektro"></div></div></div>
+      <div class="dist"><h4>Distribuidoras atendidas</h4><div class="dist-grade"><div><img src="assets/dist-cemig.svg" alt="Cemig"></div><div><img src="assets/dist-ceee.svg" alt="CEEE Equatorial"></div><div><img src="assets/dist-equatorial.svg" alt="Equatorial Goiás"></div><div><img src="assets/dist-cpfl.svg" alt="CPFL Paulista"></div><div><img src="assets/dist-rge.svg" alt="RGE"></div><div><img src="assets/dist-copel.svg" alt="Copel"></div><div><img src="assets/dist-celesc.svg" alt="Celesc"></div><div><img src="assets/dist-elektro.svg" alt="Elektro"></div><div><img src="assets/dist-neoenergia.svg" alt="Neoenergia DF"></div></div>
     </div>
   </div></section>
 
@@ -338,10 +362,11 @@
       <div><h2>Você gera. A Simplifica conecta.</h2></div>
       <p>A Simplifica Energia, empresa do Grupo Ludfor especializada em Geração Distribuída, conecta usinas de energia renovável a consumidores que buscam economia na conta de energia.</p>
     </div>
-    <div class="etapas tres" data-reveal>
-      <div class="e"><div class="topo-e"><i class="bolha" data-ic="solar-energy-1"></i><div class="n">01</div></div><h3>Você gera</h3><p>Sua usina produz energia renovável.</p></div>
-      <div class="e"><div class="topo-e"><i class="bolha" data-ic="renewable-energy"></i><div class="n">02</div></div><h3>A Simplifica conecta</h3><p>A energia é direcionada para consumidores participantes.</p></div>
-      <div class="e"><div class="topo-e"><i class="bolha" data-ic="save-energy"></i><div class="n">03</div></div><h3>O consumidor economiza</h3><p>Os créditos de energia são utilizados na conta de energia.</p></div>
+    <div class="passos tres" data-reveal>
+      <div class="passos-trilho" aria-hidden="true"><i></i></div>
+      <div class="passo"><span class="num"><b>1</b></span><div class="passo-c"><i class="bolha mini" data-ic="solar-energy-1"></i><h3>Você gera</h3><p>Sua usina produz energia renovável.</p></div></div>
+      <div class="passo"><span class="num"><b>2</b></span><div class="passo-c"><i class="bolha mini" data-ic="renewable-energy"></i><h3>A Simplifica conecta</h3><p>A energia é direcionada para consumidores participantes.</p></div></div>
+      <div class="passo"><span class="num"><b>3</b></span><div class="passo-c"><i class="bolha mini" data-ic="save-energy"></i><h3>O consumidor economiza</h3><p>Os créditos de energia são utilizados na conta de energia.</p></div></div>
     </div>
     <div class="busca" data-reveal>
       <h3>Buscamos parceiros com usinas:</h3>
@@ -353,7 +378,7 @@
       </ul>
     </div>
   </div></section>
-  <section class="sec dark" style="margin-bottom:120px"><div class="wrap plat" data-reveal>
+  <section class="sec dark"><div class="wrap plat" data-reveal>
     <div><i class="bolha" data-ic="battery"></i><h2>Plataforma de usineiros</h2></div>
     <p>Um ambiente para o usineiro acompanhar sua operação e seus resultados com a Simplifica. Telas a receber.</p>
   </div></section>
@@ -368,11 +393,11 @@
 <!-- barra de simulação: sempre presente no perfil Cliente -->
 <aside class="eco" id="eco" aria-label="Fazer simulação gratuita">
   <div class="tit">Simule sua<b>economia aqui</b></div>
-  <label class="dis"><small>Sua distribuidora</small><select name="eco-dist" aria-label="Sua distribuidora"><option value="">Selecione</option><option>CELESC</option><option>CEMIG</option><option>COPEL</option><option>CPFL Paulista</option><option>Elektro</option><option>Equatorial CEEE</option><option>Equatorial Goiás</option><option>RGE</option></select></label>
+  <label class="dis"><small>Sua distribuidora</small><select name="eco-dist" aria-label="Sua distribuidora"><option value="">Selecione</option><option>CELESC</option><option>CEMIG</option><option>COPEL</option><option>CPFL Paulista</option><option>Elektro</option><option>Equatorial CEEE</option><option>Equatorial Goiás</option><option>Neoenergia DF</option><option>RGE</option></select></label>
   <div class="conta"><small>Valor médio da sua conta de luz</small>
-    <div class="step"><button type="button" data-d="-50" aria-label="Diminuir R$ 50">−</button><output aria-live="polite">R$ 500</output><button type="button" data-d="50" aria-label="Aumentar R$ 50">+</button></div>
+    <div class="step"><button type="button" data-d="-50" aria-label="Diminuir R$ 50">−</button><output aria-live="polite">R$ 300</output><button type="button" data-d="50" aria-label="Aumentar R$ 50">+</button></div>
   </div>
-  <div class="res"><small>Você pode economizar até</small><strong>R$ 1.500/ano</strong></div>
+  <div class="res"><small>Você pode economizar <b>até</b></small><strong>R$ 1.500/ano</strong></div>
   <div class="fim">
     <a class="btn" href="#simule" data-simular><span>Fazer simulação gratuita</span><i></i></a>
     <button class="fechar" type="button" aria-label="Recolher barra">✕</button>
@@ -407,6 +432,7 @@
       <a href="https://www.instagram.com/simplifica.energia" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.500"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.300" cy="6.700" r="1.100" fill="currentColor" stroke="none"/></svg></a>
       <a href="https://www.youtube.com/@SimplificaEnergia" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.500 6.190a3.020 3.020 0 0 0-2.120-2.140C19.500 3.550 12 3.550 12 3.550s-7.500 0-9.380.5A3.020 3.020 0 0 0 .5 6.190C0 8.070 0 12 0 12s0 3.930.5 5.810a3.020 3.020 0 0 0 2.120 2.140c1.880.5 9.380.5 9.380.5s7.500 0 9.380-.5a3.020 3.020 0 0 0 2.120-2.140C24 15.930 24 12 24 12s0-3.930-.5-5.810ZM9.550 15.570V8.430L15.820 12l-6.270 3.570Z"/></svg></a>
       <a href="https://www.facebook.com/simplificaenergia" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.500V6.600c0-.9.600-1.100 1-1.100h2.600V2H14c-3.500 0-4.300 2.600-4.300 4.300v2.200H7.400V12h2.300v10H14V12h3.100l.5-3.500H14Z"/></svg></a>
+      <a href="https://www.tiktok.com/@simplificaenergia" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 0 0-.9-.1 6.3 6.3 0 1 0 6.3 6.3V8.5a7.9 7.9 0 0 0 4.6 1.5V6.6a4.6 4.6 0 0 1-4.6-4.6Z"/></svg></a>
     </div>
     <p class="legal">© 2026 Consórcio Simplifica Energia GD. CNPJ: 56.183.156/0004-52. Uma empresa do Grupo Ludfor.<br>Av. Me. Benvenuta, 1168, Santa Mônica, Florianópolis, SC · <a href="mailto:contato@simplificaenergia.com.br">contato@simplificaenergia.com.br</a><br><a href="https://simplificaenergia.com.br/wp-content/themes/simplificaenergia/assets/neoplan/documents/Acta%20LGPD%20-%20Simplifica%20Pol%C3%ADtica%20de%20Privacidade%20Completa.3v.pdf">Política de privacidade</a></p>
   </div>

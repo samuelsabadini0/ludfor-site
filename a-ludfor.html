@@ -19,31 +19,7 @@
 .tour-v iframe{width:100%;height:100%;display:block;border:0}
 .tour-v .fechar{position:absolute;right:0;top:-54px;width:44px;height:44px;border:0;border-radius:50%;background:var(--amarelo);color:var(--noite);font-size:24px;line-height:1;cursor:pointer}
 /* verde de "Compartilhamos" que termina atrás da metade do bloco amarelo */
-#marca-empregadora{background:radial-gradient(52% 40% at 0% 8%,rgba(92,222,186,.42),transparent 72%),linear-gradient(180deg,var(--verde),var(--noite))}
-#marca-empregadora .intro p{color:#D8EBE7}
-#marca-empregadora .intro{align-items:center}
-#marca-empregadora h2 img{display:block;width:min(520px,100%);height:auto}
-/* vídeo 9:16 no celular, que abre no Instagram, e a frase que troca a palavra */
-.ser{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(40px,8vw,120px);align-items:center;margin-top:24px}
-.cel{position:relative;display:block;width:300px;aspect-ratio:9/19;padding:12px;border-radius:46px;background:#0B1513;box-shadow:inset 0 0 0 2px #2C3A37,0 40px 80px rgba(0,0,0,.4);transition:transform .6s var(--ease)}
-.cel:hover{transform:translateY(-6px)}
-.cel .tela{position:relative;height:100%;border-radius:36px;overflow:hidden;display:flex;align-items:center;padding-bottom:60px;box-sizing:border-box;justify-content:center;padding:0 22px;background:linear-gradient(160deg,#0B5A4E,#0A4A41 45%,#176B4A)}
-.cel .tela::before{content:"";position:absolute;left:50%;top:12px;width:84px;height:22px;margin-left:-42px;border-radius:99px;background:#0B1513}
-.cel .tela>img{width:100%;height:auto}
-.cel .play{position:absolute;left:50%;bottom:84px;width:72px;height:72px;margin-left:-36px;border-radius:50%;background:var(--amarelo);color:var(--noite);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(249,181,25,.22),0 14px 34px rgba(0,0,0,.4);transition:scale .4s var(--ease)}
-.cel:hover .play{scale:1.12}
-.cel .ig{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-size:13px;color:#D8EBE7}
-.ser-fr{font-size:clamp(44px,6vw,92px);font-weight:300;letter-spacing:-.035em;line-height:1.05;color:#fff;margin:0}
-.ser-fr .pal{display:block;height:1.2em;overflow:hidden;color:var(--amarelo);font-weight:600}
-.ser-fr .pal span{display:block;height:1.2em}
-.ser-fr .pal span.sai{animation:palSai .5s var(--ease) forwards}
-.ser-fr .pal span.entra{animation:palEntra .6s var(--ease)}
-@keyframes palSai{to{transform:translateY(-100%);opacity:0}}
-@keyframes palEntra{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.ser-fr .pal span{animation:none!important}}
-@media (max-width:900px){.ser{grid-template-columns:1fr;justify-items:center;text-align:center;gap:48px}.cel{width:260px}}
-#marca-empregadora{padding-bottom:64px}
-#trabalhe-conosco{--pb:120px;padding-top:0;padding-bottom:var(--pb);background:linear-gradient(var(--noite),var(--noite)) top/100% calc(50% - var(--pb) / 2) no-repeat}
+#trabalhe-conosco{--pb:120px;padding-top:0;padding-bottom:var(--pb)}
 @media (max-width:1000px){#trabalhe-conosco{--pb:72px}}
 /* LudforU: texto e certificado à esquerda, foto no centro, logo e números à direita */
 #ludforu{background:#fff}
@@ -90,69 +66,147 @@
   .lu-nums{position:relative;z-index:2;margin-top:-84px;width:auto;margin-left:16px;margin-right:16px}
   .lu-cert{order:5;align-self:center;justify-self:auto;width:min(100%,420px);margin:0}
 }
-/* sede: quadro grande com o vídeo, depois fotos e textos */
-.quadro-w{border-radius:var(--r-l);overflow:hidden}
-.quadro{position:relative;display:block;width:100%;aspect-ratio:1256/620;min-height:440px;padding:0;border:0;overflow:hidden;background:var(--noite);color:#fff;font:inherit;text-align:left;cursor:pointer}
-.quadro>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.quadro:hover>img{transform:scale(1.03)}
-.quadro::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,43,40,.86) 0%,rgba(6,43,40,.48) 38%,rgba(6,43,40,0) 72%),linear-gradient(0deg,rgba(6,43,40,.55),transparent 45%)}
-.quadro:focus-visible{outline:3px solid var(--amarelo);outline-offset:-6px}
-.quadro .tx{position:absolute;z-index:1;left:clamp(24px,5vw,72px);top:clamp(24px,4vw,56px);bottom:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:24px;width:min(460px,calc(100% - 48px))}
-.quadro .lg{display:block;width:clamp(120px,12vw,170px);height:auto}
-.quadro .frase{font-size:clamp(16px,1.45vw,20px);line-height:1.45}
-.quadro .play{position:absolute;z-index:1;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--amarelo);color:var(--noite);display:grid;place-items:center;font-size:24px;box-shadow:0 0 0 12px rgba(249,181,25,.22),0 14px 34px rgba(6,43,40,.4);transition:scale .4s var(--ease)}
-.quadro:hover .play{scale:1.12}
-.quadro .ver{position:absolute;z-index:1;right:clamp(24px,4vw,56px);bottom:clamp(24px,4vw,56px);font-size:15px;font-weight:500;color:var(--amarelo)}
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:280px;gap:16px;margin-top:16px}
-.bento>div{border-radius:var(--r-l);overflow:hidden}
-.bento .ft{background-size:cover;background-position:center}
-.bento .a{grid-column:span 2;grid-row:span 2}
-.bento .b,.bento .l2{grid-column:span 2}
-.bento .ct{display:flex;align-items:flex-end;padding:28px;font-size:15.5px;line-height:1.5}
-.bento .br{background:#fff;border:1px solid var(--linha);color:var(--muted)}
-.bento .am{background:var(--amarelo);color:var(--noite);font-size:clamp(17px,1.5vw,21px);line-height:1.4}
-.escr{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:32px;align-items:center;margin-top:16px;padding:clamp(28px,4vw,52px);border-radius:var(--r-l);color:#D8EBE7;background:radial-gradient(60% 90% at 0% 0%,rgba(92,222,186,.34),transparent 72%),var(--noite)}
-.escr h3{font-size:clamp(28px,2.8vw,40px);font-weight:300;color:#fff;margin-bottom:14px}
-.escr p{line-height:1.55;max-width:600px}
-.escr ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.escr li{padding:7px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.2);font-size:13.5px;color:#fff}
-.escr li.mt{background:var(--amarelo);border-color:var(--amarelo);color:var(--noite);font-weight:500}
-.escr img{display:block;width:100%;max-width:400px;height:auto;margin:0 auto}
-@media (max-width:1000px){
-  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:220px}
-  .bento .a{grid-row:span 1}
-  .bento .ct{grid-column:span 2;height:auto}
-  .bento{grid-auto-rows:auto}
-  .bento .ft{min-height:220px}
-  .bento .ft:nth-child(4){grid-column:span 2}
-  .escr{grid-template-columns:1fr}
-  .escr img{max-width:300px}
-}
-@media (max-width:640px){
-  .quadro{aspect-ratio:auto;height:520px}
-  .quadro::after{background:linear-gradient(0deg,rgba(6,43,40,.95) 12%,rgba(6,43,40,.35) 62%,rgba(6,43,40,.6) 100%)}
-  .quadro .tx{bottom:68px}
-  .quadro .ver{left:24px;right:auto;bottom:28px}
-  .bento .ft,.bento .l2{grid-column:span 2}
-}
-.addr{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center;border-radius:var(--r);border:1px solid var(--linha);background:#fff;padding:24px 28px;margin-top:16px}
-.addr b{font-weight:500}
-.addr span{color:var(--muted);font-size:15px}
-/* usinas: dois vídeos lado a lado que abrem no YouTube */
-.usinas{margin-top:96px}
-.usinas h3{font-size:clamp(30px,3vw,44px);font-weight:300;margin-bottom:28px}
-.usinas-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.usina{position:relative;display:block;aspect-ratio:16/9;border-radius:var(--r-l);overflow:hidden;background:var(--noite);color:#fff}
-.usina img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.usina:hover img{transform:scale(1.04)}
-.usina::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,43,40,.88),rgba(6,43,40,0) 55%)}
-.usina .play{position:absolute;z-index:1;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:var(--amarelo);color:var(--noite);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(249,181,25,.22),0 14px 34px rgba(6,43,40,.4);transition:scale .4s var(--ease)}
-.usina:hover .play{scale:1.12}
-.usina .nome{position:absolute;z-index:1;left:28px;right:28px;bottom:24px;display:flex;justify-content:space-between;align-items:end;gap:16px}
-.usina .nome b{font-size:clamp(20px,1.9vw,26px);font-weight:400;letter-spacing:-.01em}
-.usina .nome span{font-size:14px;color:var(--amarelo);white-space:nowrap}
-.escr .link{display:inline-block;margin-top:26px;color:var(--amarelo)}
-@media (max-width:760px){.usinas{margin-top:64px}.usinas-g{grid-template-columns:1fr}.usina .nome{left:20px;right:20px;bottom:18px}.usina .nome span{display:none}}
+/* estrutura: números, cidades e mapa com escritórios e geração */
+.est{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(32px,5vw,72px);align-items:center}
+.est-num strong{display:block;font-size:clamp(96px,11vw,168px);font-weight:600;letter-spacing:-.05em;line-height:.9;color:var(--verde)}
+.est-num h3{font-size:clamp(28px,2.6vw,38px);font-weight:300;margin-top:10px}
+.est-num p{color:var(--muted);line-height:1.6;margin-top:14px;max-width:420px}
+.cid{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;list-style:none}
+.cid button{font:inherit;cursor:pointer}
+.cid .mt{background:var(--amarelo);border-color:var(--amarelo);color:var(--noite);font-weight:500}
+.cid .mt:hover,.cid .mt.on{background:var(--verde);border-color:var(--verde);color:#fff}
+.mapa{position:relative;padding:clamp(20px,3vw,40px);border-radius:40px;background:radial-gradient(90% 70% at 100% 100%,rgba(92,222,186,.5),transparent 72%),linear-gradient(160deg,var(--verde),var(--noite));box-shadow:0 28px 54px rgba(6,43,40,.28)}
+.mapa-in{position:relative;width:min(100%,640px);margin:0 auto}
+.mapa-in>img{display:block;width:100%;height:auto}
+.pin{position:absolute;left:var(--x);top:var(--y);z-index:2;width:16px;height:16px;margin:-8px 0 0 -8px;padding:0;border:0;border-radius:50%;background:var(--amarelo);box-shadow:0 0 0 4px rgba(249,181,25,.28);cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s}
+.pin::before{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--amarelo);opacity:0;animation:pinPulsa 2.6s ease-out infinite;animation-delay:var(--d,0s)}
+@keyframes pinPulsa{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+.pin span{position:absolute;left:24px;top:50%;transform:translate(-6px,-50%);white-space:nowrap;padding:6px 12px;border-radius:99px;background:var(--amarelo);color:var(--noite);font-size:12.5px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .3s,transform .4s var(--ease)}
+.pin.esq span{left:auto;right:24px;transform:translate(6px,-50%)}
+.pin:hover,.pin:focus-visible,.pin.on{transform:scale(1.35);z-index:4;outline:0}
+.pin:hover span,.pin:focus-visible span,.pin.on span{opacity:1;transform:translate(0,-50%) scale(.74)}
+.pin.mt{width:22px;height:22px;margin:-11px 0 0 -11px;background:#fff;box-shadow:0 0 0 5px var(--amarelo),0 0 0 11px rgba(249,181,25,.25)}
+.pin.mt span{opacity:1;transform:translate(0,-50%);left:auto;right:30px;padding:8px 14px;font-size:13px}
+.pin.mt span b{display:block;font-size:11px;font-weight:600;letter-spacing:.06em}
+.ger{position:absolute;left:var(--x);top:var(--y);z-index:1;display:flex;flex-direction:column;align-items:center;gap:0;padding:3px 5px;border-radius:9px;background:rgba(6,43,40,.6);transform:translate(-50%,-50%)}
+.ger>span{display:flex;gap:0}
+.ger svg{width:12px;height:12px}
+.leg svg{display:block;width:14px;height:14px}
+.ger svg{display:block}
+.h{color:#6FB6FF}.s{color:#FF8A3D}.g{color:var(--amarelo)}.d{color:#A8E35E}
+.leg{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);color:#D8EBE7;font-size:13px;line-height:1.25}
+.leg li{display:flex;align-items:center;gap:8px}
+.leg .pt{flex:none;width:12px;height:12px;margin:0 1px;border-radius:50%;background:var(--amarelo);box-shadow:0 0 0 3px rgba(249,181,25,.28)}
+@media (max-width:1000px){.est{grid-template-columns:1fr}}
+@media (max-width:640px){.mapa{border-radius:28px}.leg{justify-content:flex-start;gap:10px 16px}.pin.mt span{display:none}}
+/* álbum (escritórios e usinas): foto em destaque e as vizinhas atrás */
+.alb-tit{font-size:clamp(28px,2.8vw,40px);font-weight:300;margin:110px 0 36px}
+#usinas .intro .alb-tit{font-size:clamp(28px,2.8vw,40px);margin:0}
+#usinas .intro{grid-template-columns:1fr;gap:16px;margin-bottom:48px}
+#usinas .intro p{max-width:760px}
+.alb{position:relative}
+.alb-quadro{position:relative}
+.alb-palco{position:relative;aspect-ratio:100/37;touch-action:pan-y;user-select:none}
+.alb-it{position:absolute;left:50%;top:50%;width:62%;aspect-ratio:16/9;border-radius:var(--r-l);overflow:hidden;background:var(--noite);color:#fff;transition:transform .9s var(--ease),opacity .6s var(--ease),filter .6s;will-change:transform}
+.alb-it img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.alb-it::after{content:"";position:absolute;inset:0;background:var(--noite);opacity:var(--escuro,0);transition:opacity .6s}
+.alb-it.on{box-shadow:0 30px 60px rgba(6,43,40,.22)}
+.alb-it .play{position:absolute;z-index:1;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:var(--amarelo);color:var(--noite);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(249,181,25,.22),0 14px 34px rgba(6,43,40,.4);transition:scale .4s var(--ease)}
+.alb-it:hover .play{scale:1.12}
+.alb-it:focus-visible{outline:3px solid var(--amarelo);outline-offset:-6px}
+button.alb-it{padding:0;border:0;font:inherit;cursor:pointer}
+.alb-seta{position:absolute;top:50%;z-index:20;width:60px;height:60px;margin-top:-30px;border:0;border-radius:50%;background:#fff;color:var(--verde);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 30px rgba(6,43,40,.18);transition:background .3s,color .3s,transform .4s var(--ease)}
+.alb-seta svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.alb-seta.ant{left:clamp(0px,1.5vw,24px)}
+.alb-seta.prox{right:clamp(0px,1.5vw,24px)}
+.alb-seta:hover{background:var(--amarelo);color:var(--noite)}
+.alb-seta.ant:hover{transform:translateX(-4px)}
+.alb-seta.prox:hover{transform:translateX(4px)}
+.alb-seta:focus-visible{outline:2px solid var(--verde);outline-offset:3px}
+.alb-info{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:30px}
+.alb-local{display:flex;align-items:center;gap:14px;min-height:56px;transition:opacity .35s,transform .45s var(--ease)}
+.alb-local.troca{opacity:0;transform:translateY(8px)}
+.alb-local .pino{flex:none;width:46px;height:46px;border-radius:50%;background:var(--amarelo);color:var(--noite);display:grid;place-items:center}
+.alb-local .pino svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.alb-local .tx{text-align:left}
+.alb-local b{display:block;font-size:clamp(20px,1.8vw,26px);font-weight:500;letter-spacing:-.015em;line-height:1.15;color:var(--verde)}
+.alb-local span{display:block;margin-top:3px;font-size:15px;color:var(--muted)}
+.alb-local.so b{font-weight:400}
+.alb-tl{display:flex;gap:6px;width:min(560px,100%);margin-top:24px}
+.alb-tl button{position:relative;flex:1;height:22px;padding:0;border:0;background:none;cursor:pointer}
+.alb-tl button::before,.alb-tl button::after{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:2px;background:var(--linha)}
+.alb-tl button::after{background:var(--verde);transform-origin:left;transform:scaleX(0)}
+.alb-tl button.foi::after{transform:scaleX(1)}
+.alb-tl button.on::after{background:var(--amarelo);animation:tlEnche var(--t,6s) linear forwards}
+.alb-tl.parado button.on::after{animation:none;transform:scaleX(1)}
+.alb-tl button:hover::before{background:#C5CEC9}
+@keyframes tlEnche{to{transform:scaleX(1)}}
+@media (max-width:760px){.alb-palco{aspect-ratio:100/52}.alb-it{width:84%}.alb-seta{width:46px;height:46px;margin-top:-23px}.alb-tit{margin-top:80px}}
+/* escritórios e usinas no mesmo padrão da LudforU (texto, foto vertical e cartão de números);
+   .lu-inv inverte os lados: números à esquerda e texto à direita */
+.lu-bloco{margin-top:110px}
+.lu-bloco .lu-tx{grid-row:1/3;align-self:stretch;display:flex;flex-direction:column}
+/* galeria de miniaturas: ocupa do fim do texto até a base da foto */
+.gal{flex:1;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(96px,1fr);gap:10px;margin-top:28px;min-height:220px}
+.gal-esc li:first-child{grid-column:span 2}
+.gal-it{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--noite);cursor:zoom-in}
+.gal-it img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),opacity .4s}
+.gal-it:hover img{transform:scale(1.06)}
+.gal-it::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 0 var(--amarelo);transition:box-shadow .3s}
+.gal-it:hover::after,.gal-it:focus-visible::after{box-shadow:inset 0 0 0 3px var(--amarelo)}
+.gal-it:focus-visible{outline:0}
+.gal-it[data-tour]{cursor:pointer}
+.gal-play{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:var(--amarelo);color:var(--noite);display:grid;place-items:center;box-shadow:0 0 0 8px rgba(249,181,25,.22)}
+.gal-play svg{width:18px;height:18px}
+/* foto ampliada */
+.lb{width:min(1200px,calc(100vw - 32px));max-width:none;max-height:none;margin:auto;padding:0;border:0;background:none;overflow:visible}
+.lb::backdrop{background:rgba(3,22,20,.9)}
+.lb figure{margin:0}
+.lb img{display:block;width:100%;max-height:calc(100vh - 170px);object-fit:contain;border-radius:var(--r)}
+.lb figcaption{display:flex;align-items:center;gap:14px;margin-top:16px;color:#fff}
+.lb-pino{flex:none;width:42px;height:42px;border-radius:50%;background:var(--amarelo);color:var(--noite);display:grid;place-items:center}
+.lb-pino svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lb figcaption b{display:block;font-size:20px;font-weight:500}
+.lb figcaption span span{display:block;margin-top:2px;font-size:14px;color:#B9D3CE}
+.lb figcaption small{margin-left:auto;font-size:13px;color:#B9D3CE;font-variant-numeric:tabular-nums}
+.lb-x{position:absolute;right:0;top:-52px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.lb-x:hover{background:var(--amarelo);color:var(--noite)}
+.lb-seta{position:absolute;top:calc(50% - 40px);width:52px;height:52px;margin-top:-26px;border:0;border-radius:50%;background:#fff;color:var(--verde);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.lb-seta:hover{background:var(--amarelo);color:var(--noite)}
+.lb-seta svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lb-seta.ant{left:-26px}.lb-seta.prox{right:-26px}
+@media (max-width:1000px){.gal{flex:none;grid-auto-rows:auto}.gal-it{aspect-ratio:4/3;height:auto}.lb-seta.ant{left:8px}.lb-seta.prox{right:8px}}
+@media (max-width:520px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal-esc li:first-child{grid-column:span 2}}
+.lu-bloco .lu-tx h2{font-size:clamp(34px,3.4vw,50px);font-weight:300;letter-spacing:-.035em;line-height:1.05;margin-bottom:22px}
+.lu-inv{grid-template-columns:310px 400px minmax(0,1fr);grid-template-areas:"dir foto tx" "dir foto tx"}
+.lu-inv .lu-dir{margin:0 -86px 0 0;align-items:flex-end}
+.lu-bloco .lu-foto{min-height:600px}
+.lu-nums.compacto li{padding:13px 0;gap:14px}
+.lu-nums.compacto .ic2{width:38px;height:38px}
+.lu-nums.compacto li{grid-template-columns:38px minmax(0,1fr)}
+.lu-nums.compacto strong{font-size:32px}
+.lu-nums.compacto span{font-size:13.5px;margin-top:3px}
+.ic2 .a-pulse{fill:#fff;stroke:#fff;transform-box:fill-box;transform-origin:center;animation:bnZap 3s ease-in-out infinite}
+.ic2 .a-draw{stroke:#fff;stroke-dasharray:100;animation:drawLoop 3s ease-in-out infinite}
+.ic2 .a-dot{fill:#fff;stroke:none;animation:bnDot 1.8s ease-in-out infinite}
+.ic2 .a-dot.d2{animation-delay:.3s}.ic2 .a-dot.d3{animation-delay:.6s}.ic2 .a-dot.d4{animation-delay:.9s}
+.ic2 .a-spin{transform-box:view-box;transform-origin:12px 12px;animation:bnGira 9s linear infinite}
+.ic2 .a-swing{stroke:#fff;transform-box:view-box;transform-origin:17px 6.5px;animation:unBalanca 2.8s ease-in-out infinite}
+.ic2 .a-agulha{stroke:#fff;transform-box:view-box;transform-origin:12px 17px;animation:unAgulha 3.2s ease-in-out infinite}
+.ic2 .a-quica{animation:luCabeca 2s ease-in-out infinite}
+.ic2 .a-bussola{stroke:#fff;transform-box:view-box;transform-origin:12px 12px;animation:unBussola 4s ease-in-out infinite}
+@keyframes bnGira{to{transform:rotate(360deg)}}
+@keyframes bnZap{0%,100%{transform:scale(.88)}50%{transform:scale(1.08)}}
+@keyframes bnDot{0%,100%{opacity:.15}40%{opacity:1}}
+@keyframes unBalanca{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes unAgulha{0%,100%{transform:rotate(-70deg)}55%,75%{transform:rotate(8deg)}}
+@keyframes unBussola{0%,100%{transform:rotate(-25deg)}50%{transform:rotate(35deg)}}
+@media (max-width:1180px){.lu-inv{grid-template-columns:290px 300px minmax(0,1fr)}.lu-inv .lu-dir{margin-right:-64px}}
+@media (max-width:1000px){.lu-bloco{margin-top:80px}.lu-bloco .lu-foto{height:420px;min-height:0}.lu-inv .lu-dir{margin:0}}
+/* "ver todas as filiais" com o mesmo formato das cidades */
+.est .ver-fil{display:inline-flex;align-items:center;gap:6px;margin:20px 0 0 17px;font-size:16px;font-weight:500;color:var(--amarelo);transition:gap .3s var(--ease)}
+.est .ver-fil:hover{gap:10px}
+@media (prefers-reduced-motion:reduce){.alb-it,.alb-it::after,.alb-local{transition:none}.pin::before{animation:none}}
 /* LudforU */
 .pend{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--amarelo);border:1px dashed var(--amarelo);border-radius:99px;padding:6px 14px;margin-top:20px}
 /* trabalhe conosco */
@@ -191,47 +245,86 @@
   </div>
 </header>
 
-<!-- ESTRUTURA (MATRIZ) -->
+<!-- NOSSA ESTRUTURA: escritórios e geração própria -->
 <section class="sec" id="estrutura">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="raio" viewBox="0 0 24 24"><path fill="currentColor" d="M14.2 1.8 4.6 13.4h6.1l-1.3 8.8 9.8-12.1h-6.3z"/></symbol></svg>
   <div class="wrap">
     <div class="intro">
-      <div><h2 class="lines"><span>Nossa sede em</span><span>Bento Gonçalves</span></h2></div>
+      <div><h2 class="t-sec lines"><span><b>Nossa</b></span><span>estrutura</span></h2></div>
       <div data-reveal>
-        <p>Nossa sede fica em Bento Gonçalves (RS), em um ambiente agradável para nossos colaboradores e estrategicamente disposta para bem receber nossos clientes.</p>
+        <p>A Ludfor está presente em todas as regiões do Brasil, com escritórios estrategicamente localizados nos principais polos para garantir proximidade e celeridade no atendimento aos nossos clientes.</p>
       </div>
     </div>
-    <div class="quadro-w wipe">
-      <button type="button" class="quadro" id="tourAbre" aria-label="Assistir ao tour pela estrutura da Ludfor">
-        <img src="assets/sobre/sede-quadro.webp" alt="" width="2200" height="928">
-        <span class="tx"><img class="lg" src="assets/logo_branco.svg" alt=""><span class="frase">Faça um tour pela estrutura da Ludfor e compartilhe da nossa energia.</span></span>
-        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:1.3em;height:1.3em;display:block"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></span>
-        <span class="ver">Assistir ao vídeo</span>
-      </button>
-    </div>
-    <div class="bento">
-      <div class="ft a wipe" style="background-image:url(assets/4716e56051ee94e661395a56a7b7d806dcb5da83.jpg)"></div>
-      <div class="ft b wipe" style="background-image:url(assets/sobre/sede-jardim.webp)"></div>
-      <div class="ct br" data-reveal><p>A partir dela, o grupo se expandiu para as regiões Sul, Sudeste, Centro-Oeste, Nordeste e Norte do país, com equipes atuando com o mesmo comprometimento em resultados e foco no cliente.</p></div>
-      <div class="ft wipe" style="background-image:url(assets/sobre/sede-escritorio.webp)"></div>
-      <div class="ft wipe" style="background-image:url(assets/marcas/6690a2d664a5db1148be3180c84e103eccb50f55.png)"></div>
-      <div class="ft wipe" style="background-image:url(assets/sobre/05e9b2990e358668bb7dc2cdd6b7435a4341b05a.jpg)"></div>
-      <div class="ct am l2" data-reveal><p>O Grupo conta com uma estrutura própria de geração de energia, em diversos submercados, fortalecendo sua atuação em toda a cadeia do setor elétrico.</p></div>
-    </div>
-    <div class="usinas" id="usinas">
-      <h3 data-reveal>Conheça algumas de nossas usinas</h3>
-      <div class="usinas-g">
-        <a class="usina" href="https://youtu.be/vdCjyKMlPWM" target="_blank" rel="noopener" aria-label="Assistir ao vídeo da PCH Campo Belo no YouTube"><img src="https://i.ytimg.com/vi/vdCjyKMlPWM/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/vdCjyKMlPWM/hqdefault.jpg'" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:1.3em;height:1.3em;display:block"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></span><span class="nome"><b>PCH Campo Belo</b><span>Assistir no YouTube ↗</span></span></a>
-        <a class="usina" href="https://youtu.be/qeXQ8rAFkH0" target="_blank" rel="noopener" aria-label="Assistir ao vídeo da CGH São Clemente no YouTube"><img src="https://i.ytimg.com/vi/qeXQ8rAFkH0/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/qeXQ8rAFkH0/hqdefault.jpg'" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:1.3em;height:1.3em;display:block"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></span><span class="nome"><b>CGH São Clemente</b><span>Assistir no YouTube ↗</span></span></a>
+
+    <div class="est">
+      <div class="est-num" data-reveal>
+        <strong data-count="15">15</strong>
+        <h3>escritórios pelo Brasil</h3>
+        <p>Uma matriz e 14 filiais com o mesmo compromisso em resultados e foco no cliente.</p>
+        <ul class="cid" id="cid"><li><button type="button" class="chip mt" data-c="Bento Gonçalves">Matriz: Bento Gonçalves - RS</button></li><li><button type="button" class="chip" data-c="Porto Alegre">Porto Alegre - RS</button></li><li><button type="button" class="chip" data-c="Florianópolis">Florianópolis - SC</button></li><li><button type="button" class="chip" data-c="Curitiba">Curitiba - PR</button></li><li><button type="button" class="chip" data-c="Maringá">Maringá - PR</button></li><li><button type="button" class="chip" data-c="São Paulo">São Paulo - SP</button></li><li><button type="button" class="chip" data-c="Rio de Janeiro">Rio de Janeiro - RJ</button></li><li><button type="button" class="chip" data-c="Uberlândia">Uberlândia - MG</button></li><li><button type="button" class="chip" data-c="Belo Horizonte">Belo Horizonte - MG</button></li><li><button type="button" class="chip" data-c="Goiânia">Goiânia - GO</button></li><li><button type="button" class="chip" data-c="Salvador">Salvador - BA</button></li><li><button type="button" class="chip" data-c="Maceió">Maceió - AL</button></li><li><button type="button" class="chip" data-c="Recife">Recife - PE</button></li><li><button type="button" class="chip" data-c="Fortaleza">Fortaleza - CE</button></li><li><button type="button" class="chip" data-c="Santarém">Santarém - PA</button></li></ul>
+        <a href="fale-conosco.html#filiais" class="ver-fil">Ver todas as filiais <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="mapa wipe">
+        <div class="mapa-in" id="mapa">
+          <img src="assets/sobre/mapa-brasil.webp" width="900" height="905" alt="Mapa do Brasil com os escritórios e a geração do Grupo Ludfor" loading="lazy">
+          <span class="ger" style="--x:47.5%;--y:92.2%" role="img" aria-label="Rio Grande do Sul: 3 hidrelétrica, 7 gestão de consumidores e geradores, 2 geração distribuída" title="Rio Grande do Sul: 3 hidrelétrica, 7 gestão de consumidores e geradores, 2 geração distribuída"><span><i class="h"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="h"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="h"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i></span><span><i class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="d"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="d"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i></span></span><span class="ger" style="--x:54.6%;--y:80.6%" role="img" aria-label="Santa Catarina: 6 hidrelétrica, 4 geração distribuída" title="Santa Catarina: 6 hidrelétrica, 4 geração distribuída"><span><i class="h"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="h"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="h"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="h"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i></span><span><i class="d"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="d"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="d"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="d"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="h"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="h"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i></span></span><span class="ger" style="--x:71.0%;--y:55.4%" role="img" aria-label="Minas Gerais: 11 solar, 1 geração distribuída" title="Minas Gerais: 11 solar, 1 geração distribuída"><span><i class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i></span><span><i class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i></span><span><i class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="d"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i></span></span><span class="ger" style="--x:68.3%;--y:70.6%" role="img" aria-label="São Paulo: 1 geração distribuída" title="São Paulo: 1 geração distribuída"><span><i class="d"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i></span></span><span class="ger" style="--x:76.0%;--y:71.0%" role="img" aria-label="Rio de Janeiro: 1 geração distribuída" title="Rio de Janeiro: 1 geração distribuída"><span><i class="d"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i></span></span><span class="ger" style="--x:64.6%;--y:50.4%" role="img" aria-label="Goiás: 1 geração distribuída" title="Goiás: 1 geração distribuída"><span><i class="d"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i></span></span><span class="ger" style="--x:81.6%;--y:43.2%" role="img" aria-label="Bahia: 1 geração distribuída" title="Bahia: 1 geração distribuída"><span><i class="d"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i></span></span><span class="ger" style="--x:89.0%;--y:33.6%" role="img" aria-label="Pernambuco: 2 gestão de consumidores e geradores, 2 solar" title="Pernambuco: 2 gestão de consumidores e geradores, 2 solar"><span><i class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i><i class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i></span></span><span class="ger" style="--x:86.4%;--y:28.6%" role="img" aria-label="Ceará: 1 gestão de consumidores e geradores" title="Ceará: 1 gestão de consumidores e geradores"><span><i class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i></span></span>
+          <button type="button" class="pin mt" style="--x:53.0%;--y:85.1%" data-c="Bento Gonçalves" aria-label="Matriz: Bento Gonçalves - RS"><span><b>MATRIZ</b>Bento Gonçalves</span></button><button type="button" class="pin" style="--x:56.3%;--y:87.7%;--d:0.5s" data-c="Porto Alegre" aria-label="Porto Alegre - RS"><span>Porto Alegre - RS</span></button><button type="button" class="pin" style="--x:64.0%;--y:82.9%;--d:1.0s" data-c="Florianópolis" aria-label="Florianópolis - SC"><span>Florianópolis - SC</span></button><button type="button" class="pin" style="--x:61.9%;--y:75.8%;--d:1.5s" data-c="Curitiba" aria-label="Curitiba - PR"><span>Curitiba - PR</span></button><button type="button" class="pin" style="--x:56.1%;--y:72.0%;--d:2.0s" data-c="Maringá" aria-label="Maringá - PR"><span>Maringá - PR</span></button><button type="button" class="pin" style="--x:66.2%;--y:67.8%;--d:0.0s" data-c="São Paulo" aria-label="São Paulo - SP"><span>São Paulo - SP</span></button><button type="button" class="pin" style="--x:78.0%;--y:67.7%;--d:0.5s" data-c="Rio de Janeiro" aria-label="Rio de Janeiro - RJ"><span>Rio de Janeiro - RJ</span></button><button type="button" class="pin" style="--x:63.9%;--y:60.0%;--d:1.0s" data-c="Uberlândia" aria-label="Uberlândia - MG"><span>Uberlândia - MG</span></button><button type="button" class="pin" style="--x:78.6%;--y:56.9%;--d:1.5s" data-c="Belo Horizonte" aria-label="Belo Horizonte - MG"><span>Belo Horizonte - MG</span></button><button type="button" class="pin" style="--x:61.0%;--y:50.9%;--d:2.0s" data-c="Goiânia" aria-label="Goiânia - GO"><span>Goiânia - GO</span></button><button type="button" class="pin esq" style="--x:86.8%;--y:42.5%;--d:0.0s" data-c="Salvador" aria-label="Salvador - BA"><span>Salvador - BA</span></button><button type="button" class="pin esq" style="--x:92.2%;--y:38.0%;--d:0.5s" data-c="Maceió" aria-label="Maceió - AL"><span>Maceió - AL</span></button><button type="button" class="pin esq" style="--x:95.1%;--y:33.9%;--d:1.0s" data-c="Recife" aria-label="Recife - PE"><span>Recife - PE</span></button><button type="button" class="pin esq" style="--x:86.4%;--y:24.5%;--d:1.5s" data-c="Fortaleza" aria-label="Fortaleza - CE"><span>Fortaleza - CE</span></button><button type="button" class="pin" style="--x:49.1%;--y:20.8%;--d:2.0s" data-c="Santarém" aria-label="Santarém - PA"><span>Santarém - PA</span></button>
+        </div>
+        <ul class="leg">
+          <li><span class="pt"></span>Escritórios</li>
+          <li><i class="h"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i>Geração hidrelétrica</li>
+          <li><i class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i>Geração solar</li>
+          <li><i class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i>Gestão de consumidores e geradores</li>
+          <li><i class="d"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#raio"/></svg></i>Geração distribuída</li>
+        </ul>
       </div>
     </div>
-    <div class="escr" data-reveal style="margin-top:96px">
-      <div>
-        <h3>Escritórios pelo Brasil</h3>
-        <p>A Ludfor está presente em todas as regiões do Brasil, com escritórios estrategicamente localizados nos principais polos para garantir proximidade e celeridade no atendimento aos clientes.</p>
-        <ul><li class="mt">Matriz: Bento Gonçalves - RS</li><li>Porto Alegre - RS</li><li>Florianópolis - SC</li><li>Curitiba - PR</li><li>São Paulo - SP</li><li>Uberlândia - MG</li><li>Rio de Janeiro - RJ</li><li>Belo Horizonte - MG</li><li>Goiânia - GO</li><li>Salvador - BA</li><li>Maceió - AL</li><li>Recife - PE</li><li>Fortaleza - CE</li><li>Santarém - PA</li></ul>
-        <a href="fale-conosco.html#filiais" class="link">Ver todas as filiais</a>
+
+    <div class="lu lu-bloco">
+      <div class="lu-tx">
+        <h2 data-reveal class="t-sec">Veja alguns de nossos escritórios</h2>
+        <div data-reveal>
+          <p>Da matriz em Bento Gonçalves às filiais espalhadas pelo país, nossos escritórios foram pensados para aproximar as equipes dos clientes e garantir um atendimento ágil em cada região.</p>
+        </div>
+        <ul class="gal gal-esc" data-gal aria-label="Fotos dos escritórios">
+          <li><button type="button" class="gal-it on" data-tour aria-label="Assistir ao tour pela matriz da Ludfor"><img src="assets/sobre/sede-quadro.webp" width="2200" height="928" alt="" loading="lazy"><span class="gal-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></span></button></li>
+          <li><button type="button" class="gal-it" data-nome="Bento Gonçalves - RS" data-local="" aria-label="Ampliar foto: Bento Gonçalves - RS"><img src="assets/sobre/sede-jardim.webp" width="1400" height="787" alt="Bento Gonçalves - RS" loading="lazy"></button></li>
+          <li><button type="button" class="gal-it" data-nome="Bento Gonçalves - RS" data-local="" aria-label="Ampliar foto: Bento Gonçalves - RS"><img src="assets/sobre/sede-escritorio.webp" width="1000" height="563" alt="Bento Gonçalves - RS" loading="lazy"></button></li>
+          <li><button type="button" class="gal-it" data-nome="Bento Gonçalves - RS" data-local="" aria-label="Ampliar foto: Bento Gonçalves - RS"><img src="assets/marcas/6690a2d664a5db1148be3180c84e103eccb50f55.png" width="1241" height="827" alt="Bento Gonçalves - RS" loading="lazy"></button></li>
+          <li><button type="button" class="gal-it" data-nome="Bento Gonçalves - RS" data-local="" aria-label="Ampliar foto: Bento Gonçalves - RS"><img src="assets/sobre/05e9b2990e358668bb7dc2cdd6b7435a4341b05a.jpg" width="1644" height="924" alt="Bento Gonçalves - RS" loading="lazy"></button></li>
+        </ul>
       </div>
-      <img src="assets/sobre/mapa-brasil.webp" width="900" height="905" alt="Mapa do Brasil com a presença da Ludfor" loading="lazy">
+      <div class="lu-foto wipe"><img src="assets/4716e56051ee94e661395a56a7b7d806dcb5da83.jpg" width="1809" height="774" alt="Prédio da Ludfor" loading="lazy" style="object-position:57% 50%"></div>
+      <div class="lu-dir">
+        <ul class="lu-nums" data-reveal><li><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><circle class="cabeca" cx="12" cy="7" r="4.8"/><path d="M2.5 22.5v-3.2a4.5 4.5 0 0 1 4.5-4.5h10a4.5 4.5 0 0 1 4.5 4.5v3.2"/><path class="a-pulse" d="M12 15.6l1.3 1.6-1.3 3.2-1.3-3.2z"/></svg><div><strong data-count="350" data-pre="+">+350</strong><b>ESPECIALISTAS</b><span>no time do Grupo Ludfor</span></div></li><li><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><g class="a-quica"><path d="M12 22s-7-6.2-7-11.7a7 7 0 0 1 14 0C19 15.8 12 22 12 22z"/><circle cx="12" cy="10.3" r="2.6"/></g></svg><div><strong data-count="15">15</strong><b>ESCRITÓRIOS</b><span>pelo Brasil</span></div></li><li><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21.5h18M5 21.5V9l7-5.5L19 9v12.5"/><path d="M9.5 21.5v-5h5v5"/><path class="a-pulse" d="M13 7.5 10.6 11h2l-.6 2.5 2.4-3.5h-2z"/></svg><div><strong data-count="10" data-pre="+">+10</strong><b>MIL</b><span>unidades consumidoras atendidas</span></div></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USINAS -->
+<section class="sec" id="usinas">
+  <div class="wrap">
+    <div class="lu lu-bloco lu-inv" style="margin-top:0">
+      <div class="lu-tx">
+        <h2 data-reveal class="t-sec">Conheça algumas de nossas usinas</h2>
+        <div data-reveal>
+          <p>Além disso, o Grupo conta com uma estrutura própria de geração de energia, em diversos submercados, fortalecendo sua atuação em toda a cadeia do setor elétrico.</p>
+          <p>São usinas hidrelétricas e solares em diferentes estados, com projetos em operação, em construção e em desenvolvimento.</p>
+        </div>
+        <ul class="gal" data-gal aria-label="Fotos das usinas">
+          <li><button type="button" class="gal-it" data-nome="CGH Pedra Branca 1" data-local="Campestre da Serra - RS" aria-label="Ampliar foto: CGH Pedra Branca 1, Campestre da Serra - RS"><img src="assets/usinas/cgh-pedra-branca-1.webp" width="1600" height="900" alt="CGH Pedra Branca 1, Campestre da Serra - RS" loading="lazy"></button></li>
+          <li><button type="button" class="gal-it" data-nome="CGH Salto Piquirizinho" data-local="Corbélia - PR" aria-label="Ampliar foto: CGH Salto Piquirizinho, Corbélia - PR"><img src="assets/usinas/cgh-salto-piquirizinho.webp" width="1600" height="1200" alt="CGH Salto Piquirizinho, Corbélia - PR" loading="lazy"></button></li>
+          <li><button type="button" class="gal-it" data-nome="CGH São Clemente" data-local="Irani - SC" aria-label="Ampliar foto: CGH São Clemente, Irani - SC"><img src="assets/usinas/cgh-sao-clemente.webp" width="1600" height="1066" alt="CGH São Clemente, Irani - SC" loading="lazy"></button></li>
+          <li><button type="button" class="gal-it" data-nome="PCH Âmbar" data-local="Romelândia - SC" aria-label="Ampliar foto: PCH Âmbar, Romelândia - SC"><img src="assets/usinas/pch-ambar.webp" width="1600" height="1199" alt="PCH Âmbar, Romelândia - SC" loading="lazy"></button></li>
+          <li><button type="button" class="gal-it" data-nome="UFV Minas Novas" data-local="Minas Novas - MG" aria-label="Ampliar foto: UFV Minas Novas, Minas Novas - MG"><img src="assets/usinas/ufv-minas-novas.webp" width="1600" height="1066" alt="UFV Minas Novas, Minas Novas - MG" loading="lazy"></button></li>
+          <li><button type="button" class="gal-it" data-nome="CGH Bandiera Ronfim" data-local="Corbélia - PR" aria-label="Ampliar foto: CGH Bandiera Ronfim, Corbélia - PR"><img src="assets/usinas/cgh-bandiera-ronfim.webp" width="1600" height="1200" alt="CGH Bandiera Ronfim, Corbélia - PR" loading="lazy"></button></li>
+        </ul>
+      </div>
+      <div class="lu-foto wipe"><img src="assets/usinas/pch-ambar-vertical.webp" width="1000" height="1333" alt="PCH Âmbar, em Romelândia - SC" loading="lazy"></div>
+      <div class="lu-dir">
+        <ul class="lu-nums compacto" data-reveal><li><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 21.5h19M4 21.5V11l5 3v-3l5 3V6.5h4.5v15"/><path class="a-pulse" d="M17.3 1.6 14.6 5.6h2.1l-.6 2.8 2.8-4h-2.1z"/></svg><div><strong data-count="46">46</strong><b>USINAS</b><span>próprias</span></div></li><li><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><g class="a-spin"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/><circle cx="12" cy="12" r="6.6"/></g></svg><div><strong data-count="24">24</strong><b>USINAS</b><span>em operação</span></div></li><li><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21.5V3.5h1.5M4 6.5h16.5M4 3.5l16.5 3M2.5 21.5h5M8 6.5l-4 4"/><g class="a-swing"><path d="M17 6.5v6"/><path d="M15.2 12.5h3.6l-.6 3h-2.4z"/></g></svg><div><strong data-count="7">7</strong><b>USINAS</b><span>em construção</span></div></li><li><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7.5h8M8 11h5"/><path class="a-draw" pathLength="100" d="m8.5 16 2.3 2.3 4.7-4.6"/></svg><div><strong data-count="15">15</strong><b>PROJETOS</b><span>no pipeline</span></div></li><li><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 6 22M12 2l6 20M6 6h12M4 10h16M9.6 10l4.8 5M14.4 10l-4.8 5M8.1 15h7.8M8.1 15l9.9 7M15.9 15 6 22"/><circle class="a-dot" cx="6" cy="7.4" r=".9"/><circle class="a-dot d2" cx="18" cy="7.4" r=".9"/><circle class="a-dot d3" cx="4" cy="11.4" r=".9"/><circle class="a-dot d4" cx="20" cy="11.4" r=".9"/></svg><div><strong data-count="393">393</strong><b>USINAS</b><span>sob gestão</span></div></li><li><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17a10 10 0 1 1 20 0"/><path d="M4.5 17H6M18 17h1.5M12 7v1.6M6.3 9.6l1.1 1.1M17.7 9.6l-1.1 1.1"/><path class="a-agulha" d="M12 17 16 11"/><circle cx="12" cy="17" r="1.3"/><path d="M2 21.5h20"/></svg><div><strong data-count="600">600</strong><b>MW</b><span>de capacidade instalada</span></div></li><li><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path class="a-pulse" d="M13.2 5 7.5 13.4h4.2L10.8 19l5.7-8.4h-4.2z"/></svg><div><strong data-count="6.1" data-dec="1">6,1</strong><b>TWh</b><span>de energia comercializada</span></div></li></ul>
+      </div>
     </div>
   </div>
 </section>
@@ -260,29 +353,13 @@
   </div>
 </section>
 
-<!-- MARCA EMPREGADORA -->
-<section class="sec dark" id="marca-empregadora">
-  <div class="wrap">
-    <div class="intro">
-      <div><h2 data-reveal><img src="assets/sobre/compartilhamos.svg" width="1755" height="469" alt="Compartilhamos da mesma energia"></h2></div>
-      <div data-reveal><p>Mais do que trabalhar com energia, nós compartilhamos propósito, conexões e a vontade de crescer juntos.</p></div>
-    </div>
-    <div class="ser">
-      <a class="cel" href="https://www.instagram.com/p/DYz__A4k7_8/" target="_blank" rel="noopener" aria-label="Assistir ao vídeo Ser Ludfor no Instagram" data-reveal>
-        <span class="tela"><img src="assets/sobre/compartilhamos.svg" alt=""><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:1.3em;height:1.3em;display:block"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></span><span class="ig">Assistir no Instagram ↗</span></span>
-      </a>
-      <p class="ser-fr" data-reveal>Ser Ludfor é <span class="pal" id="serPal" aria-live="off" data-p="evoluir,crescer,realizar,respeitar,desenvolver,conectar,colaborar,pertencer,transformar,compartilhar"><span>evoluir</span></span></p>
-    </div>
-  </div>
-</section>
-
 <!-- TRABALHE CONOSCO -->
 <section class="sec" id="trabalhe-conosco">
   <div class="wrap">
     <div class="jobs">
       <img src="assets/sobre/time-drone.webp" width="2200" height="1262" alt="" loading="lazy">
       <div class="txt">
-        <h2 class="lines"><span>Venha fazer parte</span><span>do time</span></h2>
+        <h2 class="t-sec lines"><span>Venha fazer parte</span><span>do time</span></h2>
         <div data-reveal>
           <p>Confira as vagas abertas no Grupo Ludfor e candidate-se.</p>
           <a href="https://ludfor.vagas.solides.com.br/" class="btn"><span>Ver vagas abertas</span><i>→</i></a>
@@ -292,35 +369,162 @@
   </div>
 </section>
 
+<dialog class="lb" id="lb" aria-label="Foto ampliada">
+  <button type="button" class="lb-x" id="lbFecha" aria-label="Fechar">×</button>
+  <figure>
+    <img id="lbImg" alt="">
+    <figcaption><span class="lb-pino"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s-7-6.1-7-11.6a7 7 0 0 1 14 0c0 5.5-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg></span><span><b id="lbNome"></b><span id="lbLocal"></span></span><small id="lbPos"></small></figcaption>
+  </figure>
+  <button type="button" class="lb-seta ant" id="lbAnt" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="lb-seta prox" id="lbProx" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</dialog>
 <dialog class="tour-v" id="tourV" aria-label="Tour pela estrutura da Ludfor">
   <button type="button" class="fechar" id="tourFecha" aria-label="Fechar vídeo">×</button>
   <div class="tela" id="tourTela"></div>
 </dialog>
 <script src="js/base.js"></script>
 <script>
-/* "Ser Ludfor é ...": troca só a palavra em destaque */
+/* mapa: a cidade da lista acende o ponto no mapa, e vice-versa */
 (() => {
-  const el = document.getElementById('serPal'), lista = el.dataset.p.split(',');
-  let i = 0;
-  setInterval(() => {
-    if (document.hidden) return;
-    i = (i + 1) % lista.length;
-    const velha = el.firstElementChild, nova = document.createElement('span');
-    nova.textContent = lista[i];
-    if (Ludfor.reduce) { el.replaceChildren(nova); return; }
-    velha.classList.add('sai');
-    setTimeout(() => { nova.className = 'entra'; el.replaceChildren(nova); }, 450);
-  }, 2400);
+  const pins = [...document.querySelectorAll('#mapa .pin')], chips = [...document.querySelectorAll('#cid .chip')];
+  const liga = (c, on) => {
+    pins.forEach(p => p.classList.toggle('on', on && p.dataset.c === c));
+    chips.forEach(b => b.classList.toggle('on', on && b.dataset.c === c));
+  };
+  [...pins, ...chips].forEach(el => {
+    el.addEventListener('mouseenter', () => liga(el.dataset.c, true));
+    el.addEventListener('mouseleave', () => liga(el.dataset.c, false));
+    el.addEventListener('focus', () => liga(el.dataset.c, true));
+    el.addEventListener('blur', () => liga(el.dataset.c, false));
+    el.addEventListener('click', () => liga(el.dataset.c, true));
+  });
+})();
+</script>
+<script>
+/* álbuns (escritórios e usinas): foto do meio em destaque, vizinhas atrás,
+   local abaixo da foto e linha do tempo que avança sozinha */
+(() => {
+  const TEMPO = 6000, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-alb]').forEach(alb => {
+    const palco = alb.querySelector('.alb-palco'), itens = [...palco.children], n = itens.length;
+    const local = alb.querySelector('.alb-local'), tNome = local.querySelector('b'), tSub = local.querySelector('.tx>span');
+    const tl = alb.querySelector('.alb-tl');
+    let at = 0, timer = null, visivel = false, pausado = false, primeiro = true;
+    tl.style.setProperty('--t', TEMPO + 'ms');
+    const marcas = itens.map((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', 'Foto ' + (i + 1));
+      b.onclick = () => vai(i); tl.appendChild(b); return b;
+    });
+    const textos = el => {
+      const nome = el.dataset.nome, lc = el.dataset.local || '';
+      tNome.textContent = nome || lc; tSub.textContent = nome ? lc : '';
+      local.classList.toggle('so', !nome);
+    };
+    const mostra = () => {
+      const estreito = matchMedia('(max-width: 760px)').matches;
+      itens.forEach((el, i) => {
+        let o = i - at;
+        if (o > n / 2) o -= n;
+        if (o < -n / 2) o += n;
+        const d = Math.abs(o), lado = Math.sign(o);
+        const x = d === 0 ? 0 : lado * ((estreito ? 30 : 46) + (d > 1 ? 40 : 0));
+        el.style.transform = `translate(calc(-50% + ${x}%), -50%) scale(${d === 0 ? 1 : d === 1 ? .76 : .55})`;
+        el.style.opacity = d > 1 ? 0 : 1;
+        el.style.zIndex = 10 - d;
+        el.style.visibility = d > 2 ? 'hidden' : '';
+        el.style.cursor = d === 0 ? '' : 'pointer';
+        el.style.setProperty('--escuro', d === 0 ? 0 : .5);
+        el.classList.toggle('on', d === 0);
+        el.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+        el.tabIndex = d === 0 ? 0 : -1;
+      });
+      marcas.forEach((b, i) => {
+        b.classList.toggle('foi', i < at);
+        b.classList.remove('on'); if (i === at) { void b.offsetWidth; b.classList.add('on'); }
+        b.setAttribute('aria-selected', i === at);
+      });
+      if (primeiro || reduce) { textos(itens[at]); primeiro = false; }
+      else {
+        local.classList.add('troca');
+        setTimeout(() => { textos(itens[at]); local.classList.remove('troca'); }, 300);
+      }
+      agenda();
+    };
+    const agenda = () => {
+      clearTimeout(timer);
+      const roda = !reduce && visivel && !pausado;
+      tl.classList.toggle('parado', !roda);
+      if (roda) timer = setTimeout(() => vai(at + 1), TEMPO);
+    };
+    const vai = i => { at = (i + n) % n; mostra(); };
+    alb.querySelector('.ant').onclick = () => vai(at - 1);
+    alb.querySelector('.prox').onclick = () => vai(at + 1);
+    itens.forEach((el, i) => el.addEventListener('click', e => {
+      if (i !== at) { e.preventDefault(); e.stopImmediatePropagation(); vai(i); }
+    }));
+    palco.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') vai(at - 1);
+      if (e.key === 'ArrowRight') vai(at + 1);
+    });
+    /* pausa com o mouse em cima ou foco dentro; recomeça ao sair */
+    alb.addEventListener('mouseenter', () => { pausado = true; agenda(); });
+    alb.addEventListener('mouseleave', () => { pausado = false; mostra(); });
+    /* arrastar para os lados */
+    let x0 = null, arrastou = false;
+    palco.addEventListener('pointerdown', e => { x0 = e.clientX; arrastou = false; });
+    palco.addEventListener('pointerup', e => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { arrastou = true; vai(at + (dx < 0 ? 1 : -1)); }
+    });
+    palco.addEventListener('click', e => { if (arrastou) { e.preventDefault(); e.stopPropagation(); arrastou = false; } }, true);
+    palco.addEventListener('dragstart', e => e.preventDefault());
+    new IntersectionObserver(([e]) => { visivel = e.isIntersecting; agenda(); }, { threshold: .4 }).observe(palco);
+    addEventListener('resize', () => mostra());
+    mostra();
+  });
+})();
+</script>
+<script>
+/* galerias: clicar na miniatura abre a foto ampliada, com setas, teclado e arrastar no celular */
+(() => {
+  const dlg = document.getElementById('lb'), img = document.getElementById('lbImg');
+  const nome = document.getElementById('lbNome'), local = document.getElementById('lbLocal'), pos = document.getElementById('lbPos');
+  let itens = [], at = 0, volta = null;
+  const mostra = () => {
+    const b = itens[at], i = b.querySelector('img');
+    img.src = i.currentSrc || i.src; img.alt = i.alt;
+    nome.textContent = b.dataset.nome; local.textContent = b.dataset.local || '';
+    pos.textContent = (at + 1) + ' / ' + itens.length;
+  };
+  const vai = d => { at = (at + d + itens.length) % itens.length; mostra(); };
+  document.querySelectorAll('[data-gal]').forEach(gal => {
+    const fotos = [...gal.querySelectorAll('.gal-it:not([data-tour])')];
+    fotos.forEach((b, k) => b.addEventListener('click', () => {
+      itens = fotos; at = k; volta = b; mostra(); dlg.showModal();
+    }));
+  });
+  document.getElementById('lbAnt').onclick = () => vai(-1);
+  document.getElementById('lbProx').onclick = () => vai(1);
+  document.getElementById('lbFecha').onclick = () => dlg.close();
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') vai(-1); if (e.key === 'ArrowRight') vai(1); });
+  dlg.addEventListener('close', () => volta && volta.focus());
+  let x0 = null;
+  img.addEventListener('pointerdown', e => { x0 = e.clientX; });
+  img.addEventListener('pointerup', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) vai(e.clientX < x0 ? 1 : -1); x0 = null; });
 })();
 </script>
 <script>
 /* tour pela estrutura: o player do YouTube só carrega ao clicar */
 (() => {
   const dlg = document.getElementById('tourV'), tela = document.getElementById('tourTela');
-  document.getElementById('tourAbre').onclick = () => {
+  const abreTour = () => {
     tela.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/66EcOa73WlA?autoplay=1&rel=0" title="Faça um tour pela estrutura da Ludfor" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
     dlg.showModal();
   };
+  document.querySelectorAll('[data-tour]').forEach(b => b.addEventListener('click', () => { if (b.classList.contains('on')) abreTour(); }));
   document.getElementById('tourFecha').onclick = () => dlg.close();
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => { tela.innerHTML = ''; });

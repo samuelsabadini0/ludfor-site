@@ -171,10 +171,15 @@ footer .wa.open .wa-form{opacity:1;visibility:visible;transform:none}
 footer .wa-form strong{font-size:15px;margin-bottom:4px}
 footer .wa-form input{font:inherit;font-size:14px;border-radius:var(--r-s);border:1px solid var(--linha);padding:10px 12px}
 footer .wa-form button{font:inherit;font-weight:600;border-radius:99px;border:0;background:#25D366;color:#06301E;padding:11px;cursor:pointer}
-footer .big{border-top:1px solid rgba(255,255,255,.1);padding:48px 0 32px;display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:end;overflow:hidden}
-footer .big img{width:100%;transform:translateY(40%);opacity:0;transition:transform 1.4s var(--ease),opacity 1s}
+footer .big{border-top:1px solid rgba(255,255,255,.1);padding:28px 0 30px;display:flex;align-items:center;gap:40px}
+footer .big img{flex:none;width:170px;height:auto;transform:translateY(20px);opacity:0;transition:transform 1s var(--ease),opacity 1s}
 footer .big.in img{transform:none;opacity:1}
-footer .legal{font-size:12px;color:#8FA9A4;display:grid;gap:8px;text-transform:uppercase;letter-spacing:.04em}
+footer .legal{flex:1;min-width:0;overflow:hidden;font-size:12.5px;line-height:1.5;color:#8FA9A4}
+footer .legal p{margin:0 0 6px}
+footer .legal nav{display:flex;flex-wrap:wrap;gap:4px 0;margin-left:-21px}
+footer .legal nav a{white-space:nowrap;transition:color .3s}
+footer .legal nav a:hover{color:var(--amarelo)}
+footer .legal nav a::before{content:"|";display:inline-block;width:21px;text-align:center;color:rgba(255,255,255,.22)}
 
 /* ---------- POP-UP IA (aberto o tempo todo — ref. Esfera Energia) ---------- */
 .ia{position:fixed;right:22px;bottom:22px;z-index:60;width:300px;border-radius:var(--r);overflow:hidden;background:#fff;border:1px solid var(--linha);box-shadow:0 20px 50px rgba(0,0,0,.18);transform:translateY(20px);opacity:0;animation:iaIn .8s var(--ease) 1.4s forwards}
@@ -219,7 +224,9 @@ footer .legal{font-size:12px;color:#8FA9A4;display:grid;gap:8px;text-transform:u
 @media (min-width:1001px){.drawer{display:none}}
 @media (max-width:640px){
   .wrap{padding:0 16px}
-  footer .cols,footer .big,.posts{grid-template-columns:1fr}
+  footer .cols,.posts{grid-template-columns:1fr}
+  footer .big{flex-direction:column;align-items:flex-start;gap:20px}
+  footer .big img{width:140px}
   footer .news{margin-top:48px;padding:28px 22px}
   footer .news-form .campo{flex-direction:column;align-items:stretch;padding:0;background:transparent}
   footer .news-form .campo:focus-within{box-shadow:none}
@@ -231,3 +238,12 @@ footer .legal{font-size:12px;color:#8FA9A4;display:grid;gap:8px;text-transform:u
   .ia.min{left:auto}
   .ia.min header small{display:none}
 }
+/* títulos de seção: mesmo tamanho em todo o site */
+:root{--t-sec:clamp(32px,3.4vw,48px)}
+.t-sec{font-size:var(--t-sec)!important;line-height:1.08!important;letter-spacing:-.03em}
+/* temas do blog: cor de cada categoria (definidas em js/base.js) */
+.post .meta.tema{color:var(--tc);background:var(--tb)}
+.catrow a.tema{display:inline-flex;align-items:center;gap:8px}
+.catrow a.tema::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tc);flex:none}
+.catrow a.tema::after{background:var(--tc)}
+.catrow a.tema:hover,.catrow a.tema.on{color:var(--tc)}

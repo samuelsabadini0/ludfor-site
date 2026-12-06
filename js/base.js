@@ -4,7 +4,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const page = document.body.dataset.page || '';
   const menu = [
-    ['solucoes', 'Soluções', '', [['Gestão', 'solucoes.html#gestao'], ['Autoprodução', 'solucoes.html#autoproducao'], ['Geração', 'solucoes.html#geracao'], ['Comercialização', 'solucoes.html#comercializacao'], ['Geração Distribuída', 'solucoes.html#geracao-distribuida'], ['Engenharia', 'solucoes.html#engenharia'], ['Bess e Grid Zero', 'solucoes.html#bess'], ['Marcas', 'marcas.html', 'sep']]],
+    ['solucoes', 'Soluções', 'solucoes.html', [['Gestão de Energia', 'solucoes.html#gestao'], ['Autoprodução', 'solucoes.html#autoproducao'], ['Geração', 'solucoes.html#geracao'], ['Comercialização', 'solucoes.html#comercializacao'], ['Geração Distribuída', 'solucoes.html#geracao-distribuida'], ['Bess e Grid Zero', 'solucoes.html#bess'], ['Marcas', 'marcas.html', 'sep']]],
     ['a-ludfor', 'A Ludfor', 'a-ludfor.html'],
     ['blog', 'Blog', 'blog.html'],
     ['fale-conosco', 'Fale conosco', 'fale-conosco.html'],
@@ -62,6 +62,24 @@
   const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
   document.querySelectorAll('[data-ic]').forEach(el => { el.innerHTML = ic(el.dataset.ic); });
 
+  /* cores dos temas do blog: cada categoria tem a sua (texto e fundo da etiqueta) */
+  const TEMAS = {
+    'Clima': ['#1F6FB2', '#E2EEF9'],
+    'Energia': ['#A86A00', '#FDF0D3'],
+    'Geral': ['#55635F', '#ECEFEE'],
+    'Economia': ['#1E7A4C', '#E0F2E8'],
+    'Feiras': ['#6B44B8', '#EEE7FA'],
+    'Filiais': ['#C0531F', '#FCE8DD'],
+    'Geração': ['#0E7383', '#DCF0F2'],
+    'Mercado Livre de Energia': ['#00584F', '#E1EFEC'],
+    'Mercado Livre': ['#00584F', '#E1EFEC'],
+    'Varejista': ['#B23A6E', '#FAE5EE'],
+    'Sustentabilidade': ['#3F8A22', '#E7F3DF'],
+  };
+  const pintaTema = (el, nome) => { const c = TEMAS[nome.split(' · ')[0].trim()]; if (c) { el.style.setProperty('--tc', c[0]); el.style.setProperty('--tb', c[1]); el.classList.add('tema'); } };
+  document.querySelectorAll('.post .meta').forEach(el => pintaTema(el, el.textContent));
+  document.querySelectorAll('.catrow a').forEach(el => pintaTema(el, el.textContent));
+
   /* data da última atualização dos números do site: trocar aqui e vale para todas as páginas */
   const ATUALIZACAO = 'xx/xx/xxxx';
   document.querySelectorAll('.atualiz').forEach(el => { el.textContent = 'Última atualização em ' + ATUALIZACAO; });
@@ -76,7 +94,7 @@
   const aqui = location.pathname.split('/').pop();
   const subLink = ([l, h, sep]) => { const c = [sep, h === aqui && 'on'].filter(Boolean).join(' '); return `<a href="${h}"${c ? ` class="${c}"` : ''}${h === aqui ? ' aria-current="page"' : ''}>${l}</a>`; };
   const links = menu.map(([id, label, href, sub]) => sub
-    ? `<li class="has-sub"><a role="button" tabindex="0" aria-haspopup="true"${isOn(id) ? ' class="on"' : ''}>${label}${CHEVRON}</a><div class="sub"><div>${sub.map(subLink).join('')}</div></div></li>`
+    ? `<li class="has-sub"><a href="${href}" aria-haspopup="true"${isOn(id) ? ' class="on"' : ''}>${label}${CHEVRON}</a><div class="sub"><div>${sub.map(subLink).join('')}</div></div></li>`
     : `<li><a href="${href}"${isOn(id) ? ' class="on" aria-current="page"' : ''}>${label}</a></li>`).join('');
   document.body.insertAdjacentHTML('afterbegin', `
 <nav class="nav" id="nav"><div class="wrap">
@@ -85,17 +103,17 @@
   <div class="cta"><a href="${CLIENTE}">Área do Cliente</a></div>
   <button class="burger" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i><i></i></button>
 </div></nav>
-<div class="drawer" id="drawer">${menu.map(([, l, h, sub]) => (sub ? `<span class="grupo">${l}</span>` : `<a href="${h}">${l}</a>`) + (sub ? sub.map(([sl, sh]) => `<a class="subitem" href="${sh}">${sl}</a>`).join('') : '')).join('')}<a class="cliente" href="${CLIENTE}">Área do Cliente</a></div>`);
+<div class="drawer" id="drawer">${menu.map(([, l, h, sub]) => (sub ? `<a class="grupo" href="${h}">${l}</a>` : `<a href="${h}">${l}</a>`) + (sub ? sub.map(([sl, sh]) => `<a class="subitem" href="${sh}">${sl}</a>`).join('') : '')).join('')}<a class="cliente" href="${CLIENTE}">Área do Cliente</a></div>`);
 
   document.body.insertAdjacentHTML('beforeend', `
 <footer><div class="wrap">
   <div class="cols" data-reveal>
     <div class="redes"><h4>Redes sociais</h4>
-      <div class="social"><a href="https://br.linkedin.com/company/ludforenergia" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.450 20.450h-3.550v-5.570c0-1.330-.03-3.040-1.850-3.040-1.850 0-2.140 1.450-2.140 2.940v5.670H9.350V9h3.410v1.560h.05c.48-.9 1.640-1.850 3.370-1.850 3.600 0 4.270 2.370 4.270 5.460v6.280ZM5.340 7.430a2.060 2.060 0 1 1 0-4.120 2.060 2.060 0 0 1 0 4.120Zm1.780 13.020H3.560V9h3.560v11.450Z"/></svg></a><a href="https://www.instagram.com/LudforEnergia/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.500"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.300" cy="6.700" r="1.100" fill="currentColor" stroke="none"/></svg></a><a href="https://www.youtube.com/@ludforenergia9713" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.500 6.190a3.020 3.020 0 0 0-2.120-2.140C19.500 3.550 12 3.550 12 3.550s-7.500 0-9.380.5A3.020 3.020 0 0 0 .5 6.190C0 8.070 0 12 0 12s0 3.930.5 5.810a3.020 3.020 0 0 0 2.120 2.140c1.880.5 9.380.5 9.380.5s7.500 0 9.380-.5a3.020 3.020 0 0 0 2.120-2.140C24 15.930 24 12 24 12s0-3.930-.5-5.810ZM9.550 15.570V8.430L15.820 12l-6.270 3.570Z"/></svg></a><a href="https://www.facebook.com/LudforEnergia/" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.500V6.600c0-.9.600-1.100 1-1.100h2.600V2H14c-3.500 0-4.300 2.600-4.300 4.300v2.200H7.400V12h2.300v10H14V12h3.100l.5-3.500H14Z"/></svg></a><a href="https://open.spotify.com/show/6CMw6QK5NfVB9ylUjSpipZ" aria-label="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.500" fill="currentColor"/><path d="M6.600 9.300c3.700-1.100 7.900-.7 11 1.100M7.100 12.700c3.100-.9 6.400-.5 9 1M7.700 15.900c2.400-.6 4.900-.4 6.900.8" fill="none" style="stroke:var(--sbg)" stroke-width="1.700" stroke-linecap="round"/></svg></a></div>
+      <div class="social"><a href="https://br.linkedin.com/company/ludforenergia" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.450 20.450h-3.550v-5.570c0-1.330-.03-3.040-1.850-3.040-1.850 0-2.140 1.450-2.140 2.940v5.670H9.350V9h3.410v1.560h.05c.48-.9 1.640-1.850 3.370-1.850 3.600 0 4.270 2.370 4.270 5.460v6.280ZM5.340 7.430a2.060 2.060 0 1 1 0-4.120 2.060 2.060 0 0 1 0 4.120Zm1.780 13.020H3.560V9h3.560v11.450Z"/></svg></a><a href="https://www.instagram.com/LudforEnergia/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.500"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.300" cy="6.700" r="1.100" fill="currentColor" stroke="none"/></svg></a><a href="https://www.youtube.com/@ludforenergia9713" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.500 6.190a3.020 3.020 0 0 0-2.120-2.140C19.500 3.550 12 3.550 12 3.550s-7.500 0-9.380.5A3.020 3.020 0 0 0 .5 6.190C0 8.070 0 12 0 12s0 3.930.5 5.810a3.020 3.020 0 0 0 2.120 2.140c1.880.5 9.380.5 9.380.5s7.500 0 9.380-.5a3.020 3.020 0 0 0 2.120-2.140C24 15.930 24 12 24 12s0-3.930-.5-5.810ZM9.550 15.570V8.430L15.820 12l-6.270 3.570Z"/></svg></a><a href="https://www.facebook.com/LudforEnergia/" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.500V6.600c0-.9.600-1.100 1-1.100h2.600V2H14c-3.500 0-4.300 2.600-4.300 4.300v2.200H7.400V12h2.300v10H14V12h3.100l.5-3.500H14Z"/></svg></a><a href="https://www.tiktok.com/@ludforenergia" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.900-2.900c.3 0 .6 0 .9.1V9.100a6.400 6.400 0 0 0-.9-.1 6.300 6.300 0 1 0 6.300 6.300V8.500a7.900 7.900 0 0 0 4.600 1.500V6.600a4.600 4.600 0 0 1-4.600-4.600Z"/></svg></a><a href="https://open.spotify.com/show/6CMw6QK5NfVB9ylUjSpipZ" aria-label="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.500" fill="currentColor"/><path d="M6.600 9.300c3.700-1.100 7.900-.7 11 1.100M7.100 12.700c3.100-.9 6.400-.5 9 1M7.700 15.900c2.400-.6 4.900-.4 6.900.8" fill="none" style="stroke:var(--sbg)" stroke-width="1.700" stroke-linecap="round"/></svg></a></div>
     </div>
     <div><h4>Navegação</h4><ul><li><a href="marcas.html">Marcas</a></li><li><a href="a-ludfor.html">A Ludfor</a></li><li><a href="blog.html">Blog da Energia</a></li><li><a href="https://ludfor.vagas.solides.com.br/">Trabalhe conosco</a></li></ul></div>
     <div><h4>Soluções</h4><ul>
-      <li><a href="solucoes.html#gestao">Gestão</a></li><li><a href="solucoes.html#autoproducao">Autoprodução</a></li><li><a href="solucoes.html#geracao">Geração</a></li><li><a href="solucoes.html#comercializacao">Comercialização</a></li><li><a href="solucoes.html#geracao-distribuida">Geração Distribuída</a></li><li><a href="solucoes.html#engenharia">Engenharia</a></li><li><a href="solucoes.html#bess">Bess e Grid Zero</a></li>
+      <li><a href="solucoes.html#gestao">Gestão de Energia</a></li><li><a href="solucoes.html#autoproducao">Autoprodução</a></li><li><a href="solucoes.html#geracao">Geração</a></li><li><a href="solucoes.html#comercializacao">Comercialização</a></li><li><a href="solucoes.html#geracao-distribuida">Geração Distribuída</a></li><li><a href="solucoes.html#bess">Bess e Grid Zero</a></li>
     </ul></div>
     <div><h4>Contato</h4><ul><li>(54) 3451.1413</li><li>Alameda Fenavinho, 214<br>Bento Gonçalves · RS</li><li><a href="fale-conosco.html#filiais">Filiais</a></li><li><a href="fale-conosco.html">Fale conosco</a></li></ul>
       <div class="wa">
@@ -110,8 +128,12 @@
       </div>
     </div>
   </div>
+  <!-- linha final: logo menor, direitos e links institucionais (trocar os # pelos links do site atual) -->
   <div class="big" id="footBig"><img src="assets/logo_branco.svg" alt="Ludfor">
-    <div class="legal"><a href="#">Política de privacidade</a><a href="${CLIENTE}">Área do Cliente</a><span>© 2026 Grupo Ludfor</span></div>
+    <div class="legal">
+      <p>Copyright © 2026 Ludfor Energia. CNPJ 07.725.608/0001-22. Todos os direitos reservados.</p>
+      <nav aria-label="Links institucionais"><a href="#">Canal de Ética</a><a href="#">Monitoramento CCEE</a><a href="#">Condições Gerais de Contratação - Varejo</a><a href="#">Preços de Referência Comparáveis - Varejo</a><a href="#">Política de Privacidade</a><a href="#">Política de Cordialidade</a><a href="#">Política de Cookies</a><a href="#">Termos de uso</a><a href="#">Relações com Investidores</a><a href="${CLIENTE}">Área do Cliente</a></nav>
+    </div>
   </div>
 </div></footer>
 <aside class="ia" id="ia">
@@ -190,12 +212,12 @@
     iaToggle.setAttribute('aria-label', min ? 'Abrir assistente' : 'Minimizar assistente');
   };
 
-  /* ---------- efeitos de rolagem: o menu fica sempre visível e ganha fundo depois do banner ---------- */
+  /* ---------- efeitos de rolagem: o menu fica sempre visível; transparente no topo e com fundo verde já na primeira rolagem ---------- */
   const nav = document.getElementById('nav'), hero = document.querySelector('body > header');
   const hooks = [];
   function onScroll() {
-    const y = scrollY, heroEnd = hero ? hero.offsetHeight - nav.offsetHeight : 40;
-    nav.classList.toggle('solid', y >= heroEnd);
+    const y = scrollY;
+    nav.classList.toggle('solid', y > 4);
     hooks.forEach(fn => fn(y));
   }
   addEventListener('scroll', onScroll, { passive: true });
